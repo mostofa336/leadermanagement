@@ -1,0 +1,3333 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ফলাফল অনুসন্ধান | LEADER MANAGEMENT    </title>
+
+    <!-- SEO Meta Tags -->
+    <meta name="description"
+        content="আপনার পরীক্ষার ফলাফল অনলাইনে দেখুন। স্বচ্ছ, নির্ভরযোগ্য এবং নিরাপদ ফলাফল যাচাই সিস্টেম।">
+    <meta name="keywords"
+        content="মাদ্রাসা সফটওয়্যার, রেজাল্ট ম্যানেজমেন্ট, মাদ্রাসা অ্যাকাউন্টিং, মুহাসাবা, এসএমএস সিস্টেম, মাদ্রাসা ডিজিটাল সেবা">
+    <meta name="author" content="LEADER MANAGEMENT">
+        <meta name="robots" content="index, follow">
+    <link rel="canonical" href="/result.php">
+
+    <!-- Open Graph (Facebook/Social Media) -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="/result.php">
+    <meta property="og:title"
+        content="ফলাফল অনুসন্ধান">
+    <meta property="og:description"
+        content="আপনার পরীক্ষার ফলাফল অনলাইনে দেখুন। স্বচ্ছ, নির্ভরযোগ্য এবং নিরাপদ ফলাফল যাচাই সিস্টেম।">
+        <meta property="og:image" content="/assets/images/dashboard-mockup.png">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title"
+        content="ফলাফল অনুসন্ধান">
+    <meta name="twitter:description"
+        content="আপনার পরীক্ষার ফলাফল অনলাইনে দেখুন। স্বচ্ছ, নির্ভরযোগ্য এবং নিরাপদ ফলাফল যাচাই সিস্টেম।">
+    <meta name="twitter:image" content="/assets/images/dashboard-mockup.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/plugins/monthSelect/style.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link rel="stylesheet" href="/assets/style.css">
+
+    
+    <!-- PWA Meta & Manifest -->
+    <meta name="theme-color" content="#047857">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="LEADER ERP">
+    
+    
+    
+    
+
+    <!-- Favicon for all browsers -->
+    <link rel="icon" type="image/png" href="/assets/login-logo.png" sizes="32x32">
+    
+    <style>
+        .marksheet-container {
+            max-width: 800px;
+            margin: auto;
+            padding: 2rem;
+            border: 2px solid #006a4e;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .result-table th,
+        .result-table td {
+            border: 1px solid #dee2e6;
+        }
+
+        .result-table th {
+            background-color: #f8f9fa;
+            color: #495057;
+            font-weight: 600;
+        }
+
+        .header-title h2 {
+            color: #006a4e;
+            font-weight: 700;
+        }
+
+        .student-info p {
+            margin-bottom: 0.3rem;
+        }
+
+        .student-info strong {
+            color: #006a4e;
+        }
+
+        .student-info table {
+            margin-top: 0.5rem;
+            border: 1px solid #dee2e6;
+        }
+
+        .student-info table td {
+            padding: 0.3rem 0.5rem;
+            border: 1px solid #dee2e6;
+        }
+
+        .student-info table td:first-child {
+            width: 35%;
+            background-color: #f8f9fa;
+        }
+
+        .student-name {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #006a4e;
+            margin-bottom: 0.5rem;
+            margin-top: -0.5rem;
+        }
+
+        .student-name-label {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #495057;
+        }
+
+        .student-photo-container {
+            text-align: center;
+            margin-bottom: 15px;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .student-photo {
+            width: 120px;
+            height: 150px;
+            object-fit: contain;
+            border: 2px solid #006a4e;
+            border-radius: 8px;
+            background: #f8f9fa;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            margin: 0 auto;
+            display: block;
+        }
+
+        .no-photo-placeholder {
+            width: 80px;
+            height: 100px;
+            border: 2px dashed #dee2e6;
+            border-radius: 8px;
+            background: #f8f9fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: #6c757d;
+            margin: 0 auto;
+        }
+
+        .result-title-container h4 {
+            background: linear-gradient(135deg, #006a4e, #20c997);
+            border: 2px solid #006a4e;
+        }
+
+        .institution-header {
+            display: flex;
+            align-items: center;
+            gap: 0;
+            margin-bottom: 10px;
+            justify-content: center;
+        }
+
+        .institution-logo {
+            margin-right: 8px;
+            display: flex;
+            align-items: center;
+        }
+
+        .institution-logo img {
+            max-width: 70px;
+            max-height: 70px;
+            border-radius: 6px;
+            border: 2px solid #006a4e;
+            background: #f8f9fa;
+            padding: 4px;
+        }
+
+        .institution-info {
+            margin-left: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .result-title-container {
+            text-align: center;
+        }
+
+        @media print {
+            @page {
+                size: portrait;
+                margin: 0;
+                /* Set zero margin for print view */
+                /* Remove headers and footers */
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            body {
+                background-color: #fff !important;
+                color: #000 !important;
+                font-size: 12px;
+                line-height: 1.3;
+                margin: 0 !important;
+                padding: 0 !important;
+                /* Ensure no padding pushes content */
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            /* Hide all non-printable elements including headers and footers */
+            .no-print,
+            header,
+            .top-bar,
+            .offcanvas,
+            .offcanvas-backdrop,
+            .offcanvas.show,
+            .offcanvas-header,
+            .offcanvas-body,
+            .sidebar-nav,
+            .btn,
+            form,
+            .card-header,
+            .alert,
+            nav,
+            .navbar,
+            .menu-btn,
+            .btn-close,
+            footer,
+            .footer,
+            #footer,
+            .templates-footer {
+                display: none !important;
+                visibility: hidden !important;
+                opacity: 0 !important;
+            }
+
+            /* Extra safety: force sidebar completely off-screen */
+            .offcanvas.offcanvas-start,
+            .offcanvas.offcanvas-end {
+                position: fixed !important;
+                left: -9999px !important;
+                top: -9999px !important;
+                width: 0 !important;
+                height: 0 !important;
+                overflow: hidden !important;
+                z-index: -9999 !important;
+                transform: none !important;
+                background: transparent !important;
+            }
+
+            .marksheet-container {
+                border: none !important;
+                padding: 0 !important;
+                box-shadow: none !important;
+                margin: 0 !important;
+                max-width: none !important;
+                width: 100% !important;
+            }
+
+            .result-table,
+            .result-table th,
+            .result-table td {
+                border: 2px solid #000 !important;
+                font-weight: 600;
+            }
+
+            .result-table th {
+                background-color: #f8f9fa !important;
+                font-weight: bold !important;
+                font-size: 13px;
+                padding: 10px 8px;
+            }
+
+            .result-table td {
+                font-size: 12px;
+                padding: 8px 6px;
+                font-weight: 500;
+            }
+
+            /* Make text bolder and more readable */
+            .header-title h2,
+            .institution-info h2 {
+                color: #000 !important;
+                font-weight: bold !important;
+                font-size: 28px;
+                margin-bottom: 8px;
+            }
+
+            .institution-info p {
+                font-size: 16px;
+                font-weight: 500;
+                margin-bottom: 5px;
+            }
+
+            .result-title-container h4 {
+                font-size: 16px;
+                font-weight: bold !important;
+                color: #000 !important;
+                background-color: #f8f9fa !important;
+                border: 2px solid #000 !important;
+                padding: 8px 16px;
+            }
+
+            .student-info p {
+                font-size: 13px;
+                font-weight: 600;
+                margin-bottom: 5px;
+            }
+
+            .student-info table {
+                width: 100%;
+                margin-top: 0.5rem;
+                border: 2px solid #000 !important;
+                font-size: 12px;
+            }
+
+            .student-info table td {
+                padding: 4px 6px;
+                border: 1px solid #000 !important;
+                font-weight: 500;
+            }
+
+            .student-info table td:first-child {
+                width: 35%;
+                background-color: #f8f9fa !important;
+                font-weight: 600;
+            }
+
+            .student-name {
+                font-size: 16px !important;
+                font-weight: bold !important;
+                color: #198754 !important;
+                margin-bottom: 8px !important;
+                margin-top: -3px !important;
+            }
+
+            .student-name-label {
+                font-size: 12px !important;
+                font-weight: 600 !important;
+                color: #495057 !important;
+                margin-bottom: 2px !important;
+            }
+
+            /* Institution header optimization */
+            .institution-header {
+                display: flex;
+                align-items: center;
+                gap: 0;
+                margin-bottom: 20px;
+                justify-content: center;
+                page-break-after: avoid;
+            }
+
+            .institution-logo {
+                margin-right: 10px;
+            }
+
+            .institution-logo img {
+                max-width: 60px;
+                max-height: 60px;
+                border: 2px solid #000;
+                border-radius: 4px;
+            }
+
+            .institution-info {
+                margin-left: 0;
+                text-align: center;
+            }
+
+            .result-title-container {
+                text-align: center;
+                margin-bottom: 20px;
+            }
+
+            /* Ensure proper spacing and prevent breaks */
+            .student-info {
+                page-break-after: avoid;
+                margin-bottom: 20px;
+            }
+
+            .d-flex.justify-content-between {
+                page-break-after: avoid;
+                margin-bottom: 20px;
+                font-size: 13px;
+                font-weight: 600;
+            }
+
+            /* Table optimization */
+            .result-table {
+                width: 100%;
+                margin-bottom: 30px;
+                page-break-inside: avoid;
+            }
+
+            /* Footer signatures */
+            .d-flex.justify-content-between.mt-5 {
+                margin-top: 40px !important;
+                padding-top: 20px !important;
+                page-break-inside: avoid;
+                page-break-before: auto;
+            }
+
+            .d-flex.justify-content-between.mt-5 hr {
+                border: 1px solid #000;
+                width: 80px;
+                margin: 0 auto 10px auto;
+            }
+
+            .d-flex.justify-content-between.mt-5 p {
+                font-size: 12px;
+                font-weight: 600;
+                margin: 0;
+            }
+
+            /* Preserve color coding for pass/fail status */
+            .text-success {
+                color: #198754 !important;
+                font-weight: bold;
+            }
+
+            .text-danger {
+                color: #dc3545 !important;
+                font-weight: bold;
+            }
+
+            /* Preserve institution header colors */
+            .header-title h2,
+            .institution-info h2 {
+                color: #198754 !important;
+                font-weight: bold !important;
+            }
+
+            /* Preserve result title background */
+            .result-title-container h4 {
+                background-color: #198754 !important;
+                color: #fff !important;
+                border: 2px solid #198754 !important;
+            }
+
+            /* Table styling with colors */
+            .result-table th {
+                background-color: #f8f9fa !important;
+                color: #000 !important;
+            }
+
+            .result-table td {
+                color: #000 !important;
+            }
+
+            /* Student info styling */
+            .student-info p {
+                color: #495057 !important;
+            }
+
+            .student-info strong {
+                color: #198754 !important;
+            }
+
+            /* Student photo print styling */
+            .student-photo {
+                width: 100px !important;
+                height: 120px !important;
+                border: 2px solid #000 !important;
+                border-radius: 4px !important;
+                background: #fff !important;
+                box-shadow: none !important;
+                object-fit: contain !important;
+                margin: 0 auto !important;
+                display: block !important;
+            }
+
+            .no-photo-placeholder {
+                width: 60px !important;
+                height: 75px !important;
+                border: 2px dashed #000 !important;
+                border-radius: 4px !important;
+                background: #fff !important;
+                font-size: 10px !important;
+                color: #000 !important;
+            }
+
+            .student-photo-container {
+                margin-bottom: 10px !important;
+                height: 100% !important;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                background-color: #f8f9fa !important;
+                border-radius: 5px !important;
+                box-shadow: none !important;
+            }
+
+            /* Footer signature styling */
+            .d-flex.justify-content-between.mt-5 p {
+                color: #495057 !important;
+                font-weight: 600;
+            }
+
+            .d-flex.justify-content-between.mt-5 hr {
+                border-color: #198754 !important;
+            }
+
+            /* Ensure proper page breaks */
+            .marksheet-container {
+                page-break-inside: auto;
+                overflow: visible !important;
+            }
+
+            /* Make borders more visible */
+            .result-table {
+                border: 3px solid #000 !important;
+            }
+
+            .result-table thead {
+                border-bottom: 3px solid #000 !important;
+            }
+
+            /* Ensure footer prints */
+            .d-flex.justify-content-between.mt-5.pt-5 {
+                position: relative;
+                bottom: 0;
+                width: 100%;
+                margin-top: 50px !important;
+                padding-top: 30px !important;
+            }
+        }
+
+        /* New styles for print footer */
+        .print-footer-info {
+            display: none;
+            /* Hidden by default */
+            margin-top: 30px;
+            padding-top: 15px;
+            border-top: 2px solid #000;
+            text-align: center;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        .print-footer-info img {
+            width: 100px;
+            height: auto;
+            margin-left: 20px;
+            vertical-align: middle;
+        }
+
+        @media print {
+            .print-footer-info {
+                display: flex !important;
+                justify-content: center;
+                align-items: center;
+                margin-top: 10px !important;
+                padding-top: 5px !important;
+                border-top: 1px solid #000 !important;
+                page-break-before: avoid;
+                page-break-inside: avoid;
+            }
+
+            .print-footer-info p {
+                margin: 0;
+                font-size: 10px !important;
+                font-weight: normal !important;
+                color: #000 !important;
+                text-align: left;
+                white-space: nowrap;
+            }
+
+            .print-footer-info img {
+                width: 50px !important;
+                height: auto !important;
+                margin-left: 12px !important;
+            }
+        }
+
+        /* Modern Premium Colors & Red Pop-up Sidebar */
+        :root {
+            --premium-bg: #043927;
+            --premium-gradient: linear-gradient(135deg, #064e3b 0%, #0f766e 100%);
+            --sidebar-green: #033022;
+            --sidebar-red: linear-gradient(135deg, #f42a41 0%, #d90429 100%);
+            --sidebar-hover: rgba(244, 42, 65, 0.95);
+            --header-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+            --accent-green: #00c49a;
+            --accent-red: #f42a41;
+        }
+
+        /* Sidebar Styling */
+        .offcanvas.offcanvas-start {
+            background: linear-gradient(180deg, #033022 0%, #064e3b 48%, #022c22 100%) !important;
+            border-right: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 6px 0 28px rgba(0, 0, 0, 0.18);
+            width: 300px;
+        }
+
+        .offcanvas-header {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+            padding: 1.1rem 1.25rem;
+        }
+
+        .offcanvas-body {
+            scrollbar-width: thin;
+            scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+        }
+        .offcanvas-body::-webkit-scrollbar { width: 5px; }
+        .offcanvas-body::-webkit-scrollbar-track { background: transparent; }
+        .offcanvas-body::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.22); border-radius: 10px; }
+        .offcanvas-body::-webkit-scrollbar-thumb:hover { background: rgba(244, 42, 65, 0.75); }
+
+        .sidebar-brand-box {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .sidebar-brand-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #f42a41 0%, #c9182b 100%);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            box-shadow: 0 6px 14px rgba(244, 42, 65, 0.4);
+            border: 1.5px solid rgba(255, 255, 255, 0.25);
+            flex-shrink: 0;
+        }
+
+        .sidebar-nav {
+            padding: 0.75rem 0.65rem;
+            background: transparent;
+            gap: 0.25rem;
+        }
+
+        .sidebar-nav .nav-link {
+            color: rgba(255, 255, 255, 0.86);
+            padding: 0.78rem 1rem;
+            margin: 2px 0;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        background 0.22s ease,
+                        box-shadow 0.26s ease,
+                        border-color 0.22s ease,
+                        color 0.2s ease;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-left: 4px solid transparent;
+            background: rgba(255, 255, 255, 0.03);
+            font-size: 0.94rem;
+            font-weight: 600;
+            letter-spacing: 0.2px;
+            position: relative;
+        }
+
+        .sidebar-nav .nav-link i.fa-fw,
+        .sidebar-nav .nav-link > span > i {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 0.5rem;
+            font-size: 0.92rem;
+            transition: transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.22s ease, color 0.22s ease;
+        }
+
+        /* Golden Lock Styles */
+        .nav-link.feature-locked {
+            opacity: 0.85;
+            cursor: pointer !important;
+        }
+
+        .fa-lock-golden {
+            color: #ffc107 !important;
+            filter: drop-shadow(0 0 2px rgba(255, 193, 7, 0.4));
+            font-size: 0.8rem !important;
+        }
+
+        .feature-locked span {
+            color: rgba(255, 255, 255, 0.55) !important;
+        }
+
+        .feature-locked i:first-child {
+            color: rgba(255, 255, 255, 0.4) !important;
+        }
+
+        /* Active Link State */
+        .sidebar-nav .nav-link.active {
+            color: #ffffff !important;
+            background: linear-gradient(135deg, rgba(244, 42, 65, 0.32) 0%, rgba(244, 42, 65, 0.14) 100%) !important;
+            border: 1px solid rgba(244, 42, 65, 0.45) !important;
+            border-left: 4px solid #f42a41 !important;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);
+        }
+
+        /* POP-UP + RED COLOR ON MOUSE HOVER (Sections & Options) */
+        .sidebar-nav .nav-link:hover,
+        .sidebar-nav .nav-link:focus-visible,
+        .sidebar-nav .section-toggle:hover,
+        .sidebar-nav .main-link:hover {
+            color: #ffffff !important;
+            background: linear-gradient(135deg, #f42a41 0%, #d90429 100%) !important;
+            border-color: rgba(255, 255, 255, 0.35) !important;
+            border-left: 4px solid #ffffff !important;
+            transform: translateY(-3px) scale(1.03) translateX(4px) !important;
+            box-shadow: 0 12px 24px -4px rgba(244, 42, 65, 0.6), 0 4px 10px rgba(0, 0, 0, 0.28) !important;
+            z-index: 12;
+        }
+
+        .sidebar-nav .nav-link:hover *,
+        .sidebar-nav .section-toggle:hover *,
+        .sidebar-nav .sub-link:hover * {
+            color: #ffffff !important;
+        }
+
+        .sidebar-nav .nav-link:hover i.fa-fw,
+        .sidebar-nav .nav-link:hover > span > i {
+            background: rgba(255, 255, 255, 0.22) !important;
+            color: #ffffff !important;
+            transform: scale(1.14) rotate(-5deg);
+        }
+
+        .sidebar-nav .main-link {
+            font-weight: 700;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 0.35rem;
+        }
+
+        .nav-section {
+            margin-bottom: 3px;
+            border-radius: 13px;
+            transition: background 0.2s ease;
+        }
+
+        /* Highlight parent section toggle subtly when hovering inside its open submenu */
+        .nav-section:hover > .section-toggle:not(:hover) {
+            border-left-color: #f42a41 !important;
+            background: rgba(244, 42, 65, 0.18) !important;
+            color: #ffffff !important;
+        }
+
+        .section-toggle {
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .section-toggle .toggle-icon {
+            font-size: 0.75rem;
+            transition: transform 0.3s ease;
+            opacity: 0.7;
+        }
+
+        .section-toggle:not(.collapsed) {
+            background: rgba(255, 255, 255, 0.08);
+            border-left: 4px solid var(--accent-red);
+            color: #fff !important;
+        }
+
+        .section-toggle:not(.collapsed) .toggle-icon {
+            transform: rotate(90deg);
+            opacity: 1;
+        }
+
+        .section-content {
+            background: rgba(0, 0, 0, 0.22);
+            margin: 4px 0.25rem 6px 0.85rem;
+            padding: 0.35rem 0.4rem;
+            border-radius: 12px;
+            border-left: 2px solid rgba(244, 42, 65, 0.45);
+        }
+
+        .sub-link {
+            padding: 0.6rem 0.9rem 0.6rem 1.15rem !important;
+            font-size: 0.88rem !important;
+            font-weight: 500 !important;
+            color: rgba(255, 255, 255, 0.88) !important;
+            opacity: 1 !important;
+            margin: 3px 0 !important;
+            border-radius: 10px !important;
+            background: transparent !important;
+            border: 1px solid transparent !important;
+            border-left: 3px solid transparent !important;
+            justify-content: flex-start !important;
+            gap: 0.45rem;
+        }
+
+        .sub-link::before {
+            content: "";
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.45);
+            display: inline-block;
+            margin-right: 6px;
+            flex-shrink: 0;
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .sub-link.active {
+            color: #ffffff !important;
+            font-weight: 700 !important;
+            background: linear-gradient(135deg, rgba(244, 42, 65, 0.35) 0%, rgba(244, 42, 65, 0.16) 100%) !important;
+            border-left: 3px solid #f42a41 !important;
+        }
+        .sub-link.active::before {
+            background: #f42a41;
+            transform: scale(1.3);
+        }
+
+        .sub-link:hover,
+        .sub-link:focus-visible {
+            color: #ffffff !important;
+            background: linear-gradient(135deg, #f42a41 0%, #d90429 100%) !important;
+            border-color: rgba(255, 255, 255, 0.3) !important;
+            border-left: 3px solid #ffffff !important;
+            transform: translateY(-2px) scale(1.03) translateX(5px) !important;
+            box-shadow: 0 9px 20px -3px rgba(244, 42, 65, 0.58), 0 3px 8px rgba(0, 0, 0, 0.25) !important;
+            z-index: 12;
+        }
+        .sub-link:hover::before {
+            background: #ffffff !important;
+            transform: scale(1.35);
+        }
+
+                .logout-link {
+            margin-top: auto;
+            border: 1px solid rgba(244, 42, 65, 0.45) !important;
+            background: rgba(244, 42, 65, 0.18) !important;
+            color: #ffffff !important;
+            padding: 0.8rem 1rem !important;
+            margin-bottom: 1.5rem !important;
+            border-radius: 12px !important;
+        }
+        .logout-link:hover {
+            background: linear-gradient(135deg, #f42a41 0%, #d90429 100%) !important;
+            color: #ffffff !important;
+            transform: translateY(-3px) scale(1.03) !important;
+            box-shadow: 0 10px 22px rgba(244, 42, 65, 0.55) !important;
+        }
+
+        /* Top Bar Styling (Executive Emerald Glass matching Footer) */
+        .top-bar {
+            background: linear-gradient(135deg, #064e3b 0%, #047857 52%, #0f766e 100%);
+            box-shadow: 0 10px 28px rgba(6, 78, 59, 0.18);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 0 0 20px 20px;
+            padding: 0.72rem 0.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .top-bar::before {
+            content: '';
+            position: absolute;
+            left: -60px;
+            top: -80px;
+            width: 220px;
+            height: 220px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.12) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .top-bar::after {
+            content: '';
+            position: absolute;
+            right: -50px;
+            bottom: -90px;
+            width: 240px;
+            height: 240px;
+            background: radial-gradient(circle, rgba(167, 243, 208, 0.16) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .top-bar-inner {
+            position: relative;
+            z-index: 1;
+            min-height: 40px;
+        }
+
+        .menu-btn {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(6px);
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .menu-btn:hover {
+            background: linear-gradient(135deg, #be123c 0%, #e11d48 100%);
+            border-color: rgba(255, 255, 255, 0.35);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(190, 18, 60, 0.35);
+        }
+
+        .topbar-home-pill {
+            display: none;
+            align-items: center;
+            gap: 0.48rem;
+            padding: 0.38rem 0.9rem;
+            border-radius: 50px;
+            background: rgba(255, 255, 255, 0.13);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            color: rgba(255, 255, 255, 0.95);
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-decoration: none;
+            backdrop-filter: blur(6px);
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+        .topbar-home-pill:hover {
+            background: #ffffff;
+            color: #064e3b;
+            border-color: #ffffff;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.14);
+        }
+        .topbar-status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #34d399;
+            box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.28);
+            display: inline-block;
+        }
+
+        .navbar-brand {
+            font-weight: 800 !important;
+            letter-spacing: -0.25px;
+            font-size: 1.32rem !important;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+            transition: opacity 0.2s ease;
+        }
+        .navbar-brand:hover {
+            opacity: 0.92;
+        }
+
+        .topbar-icon-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            color: #ffffff !important;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            backdrop-filter: blur(6px);
+            transition: all 0.2s ease;
+        }
+        .topbar-icon-btn:hover {
+            background: #ffffff;
+            color: #064e3b !important;
+            border-color: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+        }
+
+        .topbar-logout-btn {
+            height: 38px;
+            padding: 0 0.95rem;
+            border-radius: 50px;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.26);
+            color: #ffffff !important;
+            font-size: 0.82rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            text-decoration: none;
+            backdrop-filter: blur(6px);
+            transition: all 0.2s ease;
+        }
+        .topbar-logout-btn:hover {
+            background: linear-gradient(135deg, #be123c 0%, #e11d48 100%);
+            border-color: rgba(255, 255, 255, 0.38);
+            color: #ffffff !important;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(190, 18, 60, 0.4);
+        }
+
+        @media (max-width: 991.98px) {
+            .top-bar {
+                border-radius: 0 0 14px 14px;
+                padding: 0.6rem 0.25rem;
+            }
+            .navbar-brand {
+                font-size: 1.04rem !important;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                max-width: calc(100% - 192px);
+                margin-left: 0.6rem;
+                margin-right: 0.45rem;
+            }
+            .topbar-logout-btn {
+                padding: 0;
+                width: 38px;
+                justify-content: center;
+                border-radius: 12px;
+            }
+        }
+
+        .navbar-text {
+            color: rgba(255, 255, 255, 0.85) !important;
+            font-size: 0.9rem;
+        }
+
+        /* Desktop Sidebar Always Open */
+        @media (min-width: 992px) {
+            body {
+                padding-left: 300px;
+            }
+
+            .offcanvas.offcanvas-start {
+                transform: none !important;
+                visibility: visible !important;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 300px;
+                height: 100vh;
+                z-index: 1040;
+                display: flex !important;
+            }
+
+            .offcanvas-backdrop {
+                display: none !important;
+            }
+
+            .menu-btn {
+                display: none !important;
+            }
+
+            .topbar-home-pill {
+                display: inline-flex;
+            }
+
+            #mainMenu .btn-close {
+                display: none !important;
+            }
+
+            .navbar-brand {
+                position: absolute;
+                left: 50%;
+                transform: translateX(-50%);
+                white-space: nowrap;
+                max-width: 52%;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+        }
+
+        /* Guest users: no sidebar, no padding */
+        body.guest-view {
+            padding-left: 0 !important;
+        }
+        @media (min-width: 992px) {
+            body.guest-view {
+                padding-left: 0 !important;
+            }
+            body.guest-view .offcanvas.offcanvas-start {
+                display: none !important;
+            }
+            body.guest-view .menu-btn {
+                display: none !important;
+            }
+        }
+
+        /* Locked Sidebar Items */
+        .nav-link.locked-link {
+            opacity: 0.65;
+            cursor: not-allowed !important;
+            pointer-events: auto !important;
+        }
+
+        .locked-badge {
+            font-size: 0.75rem;
+            color: #ffc107;
+            margin-left: auto;
+        }
+    </style>
+    <link rel="manifest" href="/manifest.json">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+</head>
+
+<body class="guest-view">
+        <header class="top-bar no-print">
+        <div class="container-fluid top-bar-inner d-flex justify-content-between align-items-center">
+                                    <a class="navbar-brand text-white h1 mb-0" href="/" title="LEADER MANAGEMENT">LEADER MANAGEMENT</a>
+            <div class="d-flex align-items-center gap-2 ms-auto">
+                <button type="button" class="topbar-icon-btn" id="topbarReloadBtn" title="পেজ রিলোড করুন" aria-label="Reload page"
+                    onclick="var ic=this.querySelector('i'); if(ic) ic.classList.add('fa-spin'); this.disabled=true; window.location.reload();">
+                    <i class="fas fa-sync-alt"></i>
+                </button>
+                                <a href="/logout.php" class="topbar-logout-btn" title="লগ আউট">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span class="d-none d-lg-inline">লগ আউট</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    
+    <div id="page-container" class="container-fluid">
+        <script>
+            function showLockedMessage() {
+                if (typeof Swal !== 'undefined') {
+                    Swal.fire({
+                        title: "\u09ab\u09bf\u099a\u09be\u09b0\u099f\u09bf \u09b2\u0995 \u0995\u09b0\u09be \u0986\u099b\u09c7!",
+                        text: "\u098f\u0987 \u09ab\u09bf\u099a\u09be\u09b0\u099f\u09bf \u09ac\u09cd\u09af\u09ac\u09b9\u09be\u09b0 \u0995\u09b0\u09a4\u09c7 \u0986\u09aa\u09a8\u09be\u09b0 \u09ac\u09b0\u09cd\u09a4\u09ae\u09be\u09a8 \u09aa\u09cd\u09af\u09be\u0995\u09c7\u099c\u099f\u09bf \u0986\u09aa\u0997\u09cd\u09b0\u09c7\u09a1 \u0995\u09b0\u09c1\u09a8\u0964",
+                        icon: 'warning',
+                        showCancelButton: true,
+                        confirmButtonColor: '#198754',
+                        cancelButtonColor: '#6c757d',
+                        confirmButtonText: "\u09aa\u09cd\u09af\u09be\u0995\u09c7\u099c \u09a6\u09c7\u0996\u09c1\u09a8",
+                        cancelButtonText: "\u09ac\u09be\u09a4\u09bf\u09b2"                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            window.location.href = 'subscription.php';
+                        }
+                    });
+                } else {
+                    if (confirm("\u098f\u0987 \u09ab\u09bf\u099a\u09be\u09b0\u099f\u09bf \u0986\u09aa\u09a8\u09be\u09b0 \u09aa\u09cd\u09af\u09be\u0995\u09c7\u099c\u09c7 \u0985\u09a8\u09cd\u09a4\u09b0\u09cd\u09ad\u09c1\u0995\u09cd\u09a4 \u09a8\u09df\u0964 \u09ab\u09bf\u099a\u09be\u09b0\u099f\u09bf \u099a\u09be\u09b2\u09c1 \u0995\u09b0\u09a4\u09c7 \u09aa\u09cd\u09af\u09be\u0995\u09c7\u099c \u0986\u09aa\u0997\u09cd\u09b0\u09c7\u09a1 \u0995\u09b0\u09a4\u09c7 \u099a\u09be\u09a8?")) {
+                        window.location.href = 'subscription.php';
+                    }
+                }
+            }
+
+            let lastNotificationCount = 0;
+            let isFirstLoad = true;
+
+            function playNotificationSound() {
+                const beep = new Audio('data:audio/mpeg;base64,SUQzBAAAAAABAFRYWFgAAAASAAADbWFqb3JfYnJhbmQAZGFzaABUWFhYAAAAEwAAA21pbm9yX3ZlcnNpb24AMABUWFhYAAAAHAAAA2NvbXBhdGlibGVfYnJhbmRzAGlzbzZtcDQyAFRTU0UAAAAPAAADTGF2ZjYwLjMuMTAwAAAAAAAAAAAAAAD/+00AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABWInRyb2xsAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/+00WAAAAAAAAAAAAAAAgAAAAAEluZm8AAAAPAAAAAgAAAIYAIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyOjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjAAAALUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7SGYAAAcWlIq7p0AKAAADNQAAAAAYV6d+p6uG079T1mP7O879T1/W879T1Y/f//f1u/Vj9f///8uP3////////9f////W///9W///X///2//////////////////////W//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////7SGYAAAb9lIq7p7AKAAADNQAAAAAYAAAZAAAGAAAGAAAAAAAAAAAVq66tX/X//////X/X///////////9f/X///////////+v/X///////////V//////X///////////V//////X////////////////////////V//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////7SGYAAAcBlIkLp7AKAAADNQAAAAAIAAAGAAAGAAAGAAAAAAAAAAAVXVq6v+v//////X/X///////////9f/X///////////+v/X///////////V//////X///////////V//////X////////////////////////V//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////7SGYAAAbRlIkLp7AKAAADNQAAAAAIAAAGAAAGAAAGAAAAAAAAAAAVu66tX/X//////X/X///////////9f/X///////////+v/X///////////V//////X///////////V//////X////////////////////////V//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////7SGYAAAnFlIkLp6AKAAADNQAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFVf/7SGYAAAAAAACAAAAAQAAADSAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/7SGYAAAAAAACAAAAAQAAADSAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/7SGYAAAAAAACAAAAAQAAADSAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/7SGYAAAAAAACAAAAAQAAADSAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/7SGYAAAAAAACAAAAAQAAADSAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/7SGYAAAAAAACAAAAAQAAADSAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/7SGYAAAAAAACAAAAAQAAADSAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/7SGYAAAAAAACAAAAAQAAADSAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/7SGYAAAAAAACAAAAAQAAADSAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/7SGYAAAAAAACAAAAAQAAADSAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/7SGYAAAAAAACAAAAAQAAADSAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/7SGYAAAAAAACAAAAAQAAADSAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/7SGYAAAAAAACAAAAAQAAADSAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/7SGYAAAAAAACAAAAAQAAADSAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/7SGYAAAAAAACAAAAAQAAADSAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/7SGYAAAAAAACAAAAAQAAADSAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/7SGYAAAAAAACAAAAAQAAADSAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/7SGYAAAAAAACAAAAAQAAADSAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/7SGYAAAAAAACAAAAAQAAADSAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/7SGYAAAAAAACAAAAAQAAADSAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/7SGYAAAAAAACAAAAAQAAADSAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/7SGYAAAAAAACAAAAAQAAADSAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/7SGYAAAAAAACAAAAAQAAADSAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/7SGYAAAAAAACAAAAAQAAADSAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/7SGYAAAAAAACAAAAAQAAADSAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/7SGYAAAAAAACAAAAAQAAADSAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/7SGYAAAAAAACAAAAAQAAADSAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/7SGYAAAAAAACAAAAAQAAADSAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/7SGYAAAAAAACAAAAAQAAADSAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/7SGYAAAAAAACAAAAAQAAADSAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/7SGYAAAAAAACAAAAAQAAADSAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/7SGYAAAAAAACAAAAAQAAADSAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/7SGYAAAAAAACAAAAAQAAADSAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/7SGYAAAAAAACAAAAAQAAADSAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA');
+                beep.play().catch(e => console.log('Audio playback prevented:', e));
+            }
+
+            function showAdminLivePushAlert(notif) {
+                if (!notif || !notif.id) return;
+                try {
+                    const lastPushedId = parseInt(localStorage.getItem('mms_last_pushed_notif_id') || '0', 10);
+                    if (notif.id <= lastPushedId) return;
+                    localStorage.setItem('mms_last_pushed_notif_id', String(notif.id));
+                } catch (e) {}
+
+                playNotificationSound();
+
+                // 1. Native Browser / OS Push Notification (Desktop & Mobile Web)
+                if ('Notification' in window && Notification.permission === 'granted') {
+                    const pushOpts = {
+                        body: notif.body || '',
+                        icon: '/assets/login-logo.png',
+                        badge: '/assets/login-logo.png',
+                        data: { url: notif.url || 'view_notifications.php' },
+                        tag: 'mms-notif-' + notif.id
+                    };
+                    if ('serviceWorker' in navigator) {
+                        navigator.serviceWorker.ready.then(function(reg) {
+                            reg.showNotification(notif.title || 'নতুন ঘোষণা', pushOpts);
+                        }).catch(function() {
+                            const n = new Notification(notif.title || 'নতুন ঘোষণা', pushOpts);
+                            n.onclick = function() { window.open(notif.url || 'view_notifications.php', '_blank'); n.close(); };
+                        });
+                    } else {
+                        const n = new Notification(notif.title || 'নতুন ঘোষণা', pushOpts);
+                        n.onclick = function() { window.open(notif.url || 'view_notifications.php', '_blank'); n.close(); };
+                    }
+                }
+
+                // 2. Sleek In-App Push Toast Banner (guaranteed visibility even without OS permission)
+                const existing = document.getElementById('mmsLivePushToast');
+                if (existing) existing.remove();
+
+                const toast = document.createElement('div');
+                toast.id = 'mmsLivePushToast';
+                toast.className = 'no-print';
+                toast.style.cssText = 'position:fixed;top:72px;right:18px;z-index:1095;max-width:370px;width:calc(100% - 36px);background:#ffffff;border-left:5px solid #059669;border-radius:14px;box-shadow:0 14px 36px rgba(15,23,42,0.22);padding:14px 16px;transition:all 0.3s ease;';
+
+                const esc = function(s) {
+                    const d = document.createElement('div');
+                    d.textContent = s || '';
+                    return d.innerHTML;
+                };
+                const safeUrl = (notif.url && /^(https?:\/\/|view_notifications\.php|announcements)/i.test(notif.url)) ? notif.url : 'view_notifications.php';
+
+                toast.innerHTML =
+                    '<div class="d-flex justify-content-between align-items-start gap-2 mb-1">' +
+                        '<span class="badge bg-success-subtle text-success rounded-pill px-2 py-1" style="font-size:0.72rem;"><i class="fas fa-bullhorn me-1"></i>' + "নতুন ঘোষণা" + '</span>' +
+                        '<button type="button" class="btn-close" style="font-size:0.7rem;" aria-label="Close"></button>' +
+                    '</div>' +
+                    '<div class="fw-bold text-dark small mb-1">' + esc(notif.title) + '</div>' +
+                    '<div class="text-secondary mb-2" style="font-size:0.82rem;line-height:1.45;">' + esc(notif.body) + '</div>' +
+                    '<div class="d-flex justify-content-end gap-2">' +
+                        '<a href="' + esc(safeUrl) + '" target="_blank" rel="noopener" class="btn btn-sm btn-success rounded-pill px-3 py-1 fw-bold" style="font-size:0.78rem;">' + "বিস্তারিত দেখুন" + ' <i class="fas fa-arrow-right ms-1"></i></a>' +
+                    '</div>';
+
+                toast.querySelector('.btn-close').addEventListener('click', function() { toast.remove(); });
+                document.body.appendChild(toast);
+                setTimeout(function() { if (toast.parentNode) toast.remove(); }, 18000);
+            }
+
+            function fetchUnreadNotifications() {
+                fetch('/ajax_get_unread_notifications.php')
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.status === 'success') {
+                            const badge = document.getElementById('unread_notification_count');
+                            if (badge) {
+                                if (data.unread_count > 0) {
+                                    badge.style.display = 'inline-block';
+                                    badge.textContent = data.unread_count > 99 ? '99+' : data.unread_count;
+
+                                    if (data.latest && data.latest.sender_role === 'super_admin') {
+                                        showAdminLivePushAlert(data.latest);
+                                    } else if (!isFirstLoad && data.unread_count > lastNotificationCount) {
+                                        playNotificationSound();
+                                    }
+                                } else {
+                                    badge.style.display = 'none';
+                                }
+                                lastNotificationCount = data.unread_count;
+                                isFirstLoad = false;
+                            }
+                        }
+                    })
+                    .catch(error => console.error('Error fetching notifications:', error));
+            }
+
+            document.addEventListener("DOMContentLoaded", function () {
+                // Request browser push permission gently on first interaction for Madrasa Admins
+                
+                // Fetch notifications initially and then every 30 seconds
+                fetchUnreadNotifications();
+                setInterval(fetchUnreadNotifications, 30000);
+
+                var offcanvasBody = document.querySelector('#mainMenu .offcanvas-body');
+
+                // 1. Restore Sidebar Scroll Position immediately
+                if (offcanvasBody) {
+                    var savedScrollTop = sessionStorage.getItem('sidebar_scroll_top');
+                    if (savedScrollTop !== null) {
+                        offcanvasBody.scrollTop = parseInt(savedScrollTop, 10);
+                    }
+
+                    // Save on scrolling
+                    offcanvasBody.addEventListener('scroll', function () {
+                        sessionStorage.setItem('sidebar_scroll_top', offcanvasBody.scrollTop);
+                    }, { passive: true });
+
+                    // Save on link click
+                    document.querySelectorAll('#mainMenu a').forEach(function (a) {
+                        a.addEventListener('click', function () {
+                            sessionStorage.setItem('sidebar_scroll_top', offcanvasBody.scrollTop);
+                        });
+                    });
+
+                    // Save on beforeunload
+                    window.addEventListener('beforeunload', function () {
+                        sessionStorage.setItem('sidebar_scroll_top', offcanvasBody.scrollTop);
+                    });
+                }
+
+                // 2. Current page URL detection to auto-open sidebar sections
+                var currentUrl = window.location.pathname.split("/").pop();
+                if (currentUrl === "") currentUrl = "index.php";
+
+                var allSubLinks = document.querySelectorAll('.sub-link');
+                var activeFound = false;
+
+                allSubLinks.forEach(function (link) {
+                    var linkUrl = link.getAttribute('href');
+                    if (linkUrl === currentUrl || (currentUrl === 'index.php' && linkUrl === 'index.php')) {
+                        link.classList.add('active');
+                        activeFound = true;
+                        var parentCollapse = link.closest('.collapse');
+                        if (parentCollapse) {
+                            setTimeout(function () {
+                                if (typeof bootstrap !== 'undefined' && bootstrap.Collapse) {
+                                    var bsCollapse = bootstrap.Collapse.getInstance(parentCollapse);
+                                    if (!bsCollapse) {
+                                        bsCollapse = new bootstrap.Collapse(parentCollapse, { toggle: false });
+                                    }
+                                    bsCollapse.show();
+
+                                    var toggleBtn = document.querySelector('[href="#' + parentCollapse.id + '"]');
+                                    if (toggleBtn) {
+                                        toggleBtn.classList.remove('collapsed');
+                                        toggleBtn.setAttribute('aria-expanded', 'true');
+                                    }
+                                }
+                            }, 80);
+                        }
+                    }
+                });
+
+                // Handle single links (not in sections)
+                var allMainLinks = document.querySelectorAll('.sidebar-nav > .nav-link');
+                allMainLinks.forEach(function (link) {
+                    var linkUrl = link.getAttribute('href');
+                    if (linkUrl === currentUrl) {
+                        link.classList.add('active');
+                        activeFound = true;
+                    }
+                });
+
+                // 3. Post-load scroll adjustment: keep active section or saved position in view
+                setTimeout(function () {
+                    if (offcanvasBody) {
+                        var savedScroll = sessionStorage.getItem('sidebar_scroll_top');
+                        if (savedScroll !== null) {
+                            offcanvasBody.scrollTop = parseInt(savedScroll, 10);
+                        } else {
+                            var activeItem = document.querySelector('#mainMenu .sub-link.active, #mainMenu .nav-link.active:not(.main-link)');
+                            if (activeItem) {
+                                activeItem.scrollIntoView({ block: 'center', behavior: 'smooth' });
+                            }
+                        }
+                    }
+                }, 220);
+            });
+        </script>
+
+        <!-- Golden Lock Modal -->
+        <div class="modal fade" id="packageLockModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content border-0 shadow-lg" style="border-radius: 20px; overflow: hidden;">
+                    <div
+                        class="modal-header border-0 bg-warning text-dark py-4 justify-content-center position-relative">
+                        <div class="lock-icon-wrapper bg-white rounded-circle d-flex align-items-center justify-content-center shadow"
+                            style="width: 80px; height: 80px; margin-top: -20px; position: absolute; top: 0;">
+                            <i class="fas fa-lock text-warning fs-1"></i>
+                        </div>
+                        <button type="button" class="btn-close position-absolute end-0 me-3" data-bs-dismiss="modal"
+                            aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body text-center pt-5 pb-4 px-4">
+                        <h4 class="fw-bold mb-3 mt-3">ফিচারটি আপনার প্যাকেজে নেই</h4>
+                        <p class="text-muted mb-4">এই মডিউলটি ব্যবহার করতে হলে আপনাকে বর্তমান প্যাকেজটি আপডেট করতে হবে। প্রিমিয়াম ফিচারের মাধ্যমে আপনার মাদরাসাকে আরও স্মার্টলি পরিচালনা করুন।</p>
+                        <div class="d-grid gap-2">
+                            <a href="/subscription.php" class="btn btn-warning fw-bold py-2 shadow-sm"
+                                style="border-radius: 10px;">
+                                <i class="fas fa-rocket me-2"></i> প্যাকেজ আপডেট করুন                            </a>
+                            <button type="button" class="btn btn-light text-muted py-2" data-bs-dismiss="modal"
+                                style="border-radius: 10px;">পরে করব</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <style>
+            .lock-icon-wrapper {
+                animation: pulse-gold 2s infinite;
+            }
+
+            @keyframes pulse-gold {
+                0% {
+                    transform: scale(1);
+                    box-shadow: 0 0 0 0 rgba(255, 193, 7, 0.4);
+                }
+
+                70% {
+                    transform: scale(1.05);
+                    box-shadow: 0 0 0 15px rgba(255, 193, 7, 0);
+                }
+
+                100% {
+                    transform: scale(1);
+                    box-shadow: 0 0 0 0 rgba(255, 193, 7, 0);
+                }
+            }
+        </style>
+
+        <script>
+            // Ensure the modal can be triggered manually if needed
+            function showLockedMessage() {
+                var myModal = new bootstrap.Modal(document.getElementById('packageLockModal'));
+                myModal.show();
+            }
+        </script><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+    @font-face {
+        font-family: 'Kalpurush';
+        src: url('assets/fonts/kalpurush.ttf') format('truetype');
+        font-weight: normal;
+        font-style: normal;
+    }
+
+    :root {
+        --ms-primary: #047857;
+        --ms-secondary: #059669;
+        --ms-accent: #d97706;
+        --ms-tint: #f0fdf4;
+        --ms-row-alt: #f8fafc;
+        --ms-border: #cbd5e1;
+        --ms-border-strong: #047857;
+        --ms-grad: linear-gradient(135deg, #064e3b 0%, #047857 55%, #10b981 100%);
+        --ms-font-size: 15px;
+    }
+
+    /* ===== 6 PROFESSIONAL COLOR THEMES ===== */
+    .marksheet-container[data-theme="emerald"] {
+        --ms-primary: #047857;
+        --ms-secondary: #059669;
+        --ms-accent: #d97706;
+        --ms-tint: #f0fdf4;
+        --ms-row-alt: #f8fafc;
+        --ms-border: #cbd5e1;
+        --ms-border-strong: #047857;
+        --ms-grad: linear-gradient(135deg, #064e3b 0%, #047857 55%, #10b981 100%);
+    }
+    .marksheet-container[data-theme="navy"] {
+        --ms-primary: #1e3a8a;
+        --ms-secondary: #2563eb;
+        --ms-accent: #d97706;
+        --ms-tint: #eff6ff;
+        --ms-row-alt: #f8fafc;
+        --ms-border: #cbd5e1;
+        --ms-border-strong: #1e3a8a;
+        --ms-grad: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #2563eb 100%);
+    }
+    .marksheet-container[data-theme="maroon"] {
+        --ms-primary: #881337;
+        --ms-secondary: #be123c;
+        --ms-accent: #d97706;
+        --ms-tint: #fff1f2;
+        --ms-row-alt: #fdf2f8;
+        --ms-border: #cbd5e1;
+        --ms-border-strong: #881337;
+        --ms-grad: linear-gradient(135deg, #4c0519 0%, #881337 55%, #be123c 100%);
+    }
+    .marksheet-container[data-theme="teal"] {
+        --ms-primary: #0f766e;
+        --ms-secondary: #0d9488;
+        --ms-accent: #d97706;
+        --ms-tint: #f0fdfa;
+        --ms-row-alt: #f8fafc;
+        --ms-border: #cbd5e1;
+        --ms-border-strong: #0f766e;
+        --ms-grad: linear-gradient(135deg, #134e4a 0%, #0f766e 55%, #14b8a6 100%);
+    }
+    .marksheet-container[data-theme="indigo"] {
+        --ms-primary: #3730a3;
+        --ms-secondary: #4f46e5;
+        --ms-accent: #d97706;
+        --ms-tint: #eef2ff;
+        --ms-row-alt: #f8fafc;
+        --ms-border: #cbd5e1;
+        --ms-border-strong: #3730a3;
+        --ms-grad: linear-gradient(135deg, #1e1b4b 0%, #3730a3 55%, #4f46e5 100%);
+    }
+    .marksheet-container[data-theme="bronze"] {
+        --ms-primary: #78350f;
+        --ms-secondary: #b45309;
+        --ms-accent: #d97706;
+        --ms-tint: #fffbeb;
+        --ms-row-alt: #fefce8;
+        --ms-border: #cbd5e1;
+        --ms-border-strong: #78350f;
+        --ms-grad: linear-gradient(135deg, #451a03 0%, #78350f 55%, #b45309 100%);
+    }
+
+    .kalpurush {
+        font-family: 'Kalpurush', 'Hind Siliguri', sans-serif !important;
+    }
+
+    /* === ISLAMIC PUBLIC RESULT SEARCH VIEW === */
+    .result-hero {
+        background: radial-gradient(circle at 50% 15%, rgba(16, 185, 129, 0.35) 0%, rgba(4, 120, 87, 0) 65%), linear-gradient(135deg, #022c22 0%, #064e3b 45%, #047857 100%);
+        position: relative;
+        overflow: hidden;
+        padding: 3.5rem 1rem 5.5rem;
+        text-align: center;
+    }
+    .result-hero::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M40 0l40 40-40 40L0 40 40 0zm0 8L8 40l32 32 32-32L40 8z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        pointer-events: none;
+    }
+    .result-hero .bismillah {
+        font-family: 'Amiri', serif;
+        font-size: 2.1rem;
+        color: #fef08a;
+        margin-bottom: 0.6rem;
+        line-height: 1.5;
+        text-shadow: 0 2px 14px rgba(0,0,0,0.4);
+        letter-spacing: 0.5px;
+    }
+    .result-hero .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: rgba(255, 255, 255, 0.12);
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        padding: 4px 14px;
+        border-radius: 999px;
+        color: #a7f3d0;
+        font-size: 0.82rem;
+        font-weight: 600;
+        margin-bottom: 0.8rem;
+    }
+    .result-hero .hero-heading {
+        font-size: 2rem;
+        font-weight: 800;
+        color: #ffffff;
+        margin-bottom: 0.4rem;
+        text-shadow: 0 2px 10px rgba(0,0,0,0.25);
+    }
+    .result-hero .hero-sub {
+        font-size: 1.05rem;
+        color: rgba(255,255,255,0.85);
+        max-width: 620px;
+        margin: 0 auto 1.2rem auto;
+        line-height: 1.6;
+    }
+    .result-hero .trust-badges {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    .result-hero .trust-badges span {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 14px;
+        background: rgba(255,255,255,0.08);
+        border: 1px solid rgba(255,255,255,0.2);
+        border-radius: 999px;
+        font-size: 0.82rem;
+        color: rgba(255,255,255,0.9);
+        backdrop-filter: blur(4px);
+    }
+    .result-hero .trust-badges span i { font-size: 0.8rem; }
+
+    .result-search-floating {
+        max-width: 720px;
+        margin: -45px auto 0;
+        border-radius: 20px;
+        box-shadow: 0 20px 50px -10px rgba(2, 44, 34, 0.2), 0 0 0 1px rgba(0,0,0,0.05);
+        border: none;
+        position: relative;
+        z-index: 10;
+        background: #ffffff;
+    }
+    .result-search-floating .card-body { padding: 1.8rem 2.2rem; }
+    .result-search-floating .form-label { font-size: 0.88rem; font-weight: 700; color: #1e293b; margin-bottom: 6px; }
+    .result-search-floating .form-control-lg { border-radius: 12px; border: 1.5px solid #e2e8f0; font-size: 1.05rem; padding: 0.75rem 1rem; transition: all 0.25s ease; }
+    .result-search-floating .form-control-lg:focus { border-color: #059669; box-shadow: 0 0 0 0.25rem rgba(5, 150, 105, 0.15); }
+    .result-search-floating .input-group-text { border-radius: 12px 0 0 12px; border: 1.5px solid #e2e8f0; border-right: none; background: #f8fafc; color: #047857; font-size: 1.15rem; }
+    .result-search-floating .btn-verify { border-radius: 12px; background: linear-gradient(135deg, #047857, #065f46); border: none; color: #fff; font-weight: 600; padding: 0.65rem 1.4rem; transition: all 0.25s ease; }
+    .result-search-floating .btn-verify:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(4, 120, 87, 0.3); color: #fff; }
+    .result-search-floating .btn-submit { border-radius: 12px; background: linear-gradient(135deg, #047857, #022c22); border: none; color: #fff; font-weight: 700; font-size: 1.1rem; padding: 0.8rem; width: 100%; transition: all 0.25s ease; letter-spacing: 0.3px; }
+    .result-search-floating .btn-submit:hover { box-shadow: 0 8px 24px rgba(4, 120, 87, 0.35); transform: translateY(-2px); color: #fff; }
+    .result-search-floating .form-select { border-radius: 10px; border: 1.5px solid #e2e8f0; font-size: 0.95rem; padding: 0.65rem 0.9rem; transition: all 0.25s ease; }
+    .result-search-floating .form-select:focus { border-color: #059669; box-shadow: 0 0 0 0.2rem rgba(5, 150, 105, 0.12); }
+    .result-search-floating .filter-divider { border: none; border-top: 1px dashed #cbd5e1; margin: 1rem 0 1.2rem; }
+
+    .result-steps-nav { font-size: 13px; }
+    .result-steps-nav span { display: inline-flex; align-items: center; }
+
+    .result-security-notice {
+        max-width: 720px;
+        margin: 1.2rem auto 0;
+        text-align: center;
+        padding: 0.75rem 1.2rem;
+        background: #f0fdf4;
+        border: 1px solid #bbf7d0;
+        border-radius: 12px;
+        font-size: 0.85rem;
+        color: #166534;
+    }
+    .result-security-notice i { color: #059669; margin-right: 6px; }
+
+    /* ===== KPI SNAPSHOT DECK (SCREEN ONLY) ===== */
+    .result-kpi-grid {
+        max-width: 210mm;
+        margin: 1.6rem auto 1rem auto;
+    }
+    .result-kpi-card {
+        background: #ffffff;
+        border-radius: 14px;
+        padding: 14px 16px;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        height: 100%;
+    }
+    .result-kpi-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
+    }
+    .kpi-icon-wrap {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        flex-shrink: 0;
+    }
+    .kpi-icon-rank { background: #fef3c7; color: #d97706; }
+    .kpi-icon-grade { background: #dcfce7; color: #059669; }
+    .kpi-icon-marks { background: #e0e7ff; color: #4338ca; }
+    .kpi-icon-status { background: #f1f5f9; color: #0f766e; }
+    .kpi-body {
+        flex-grow: 1;
+        min-width: 0;
+    }
+    .kpi-title {
+        font-size: 11.5px;
+        font-weight: 700;
+        color: #64748b;
+        margin-bottom: 2px;
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+    }
+    .kpi-val {
+        font-size: 18px;
+        font-weight: 800;
+        color: #0f172a;
+        line-height: 1.2;
+    }
+    .kpi-sub {
+        font-size: 12px;
+        color: #94a3b8;
+        margin-top: 2px;
+    }
+
+    /* ===== TOOLBAR CONTROLS (NO-PRINT) ===== */
+    .ms-toolbar-card {
+        max-width: 210mm;
+        margin: 18px auto 14px auto;
+        background: rgba(255, 255, 255, 0.98);
+        border-radius: 16px;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 8px 25px rgba(15, 23, 42, 0.07);
+        padding: 16px 20px;
+        font-family: 'Hind Siliguri', sans-serif;
+    }
+    .ms-ctrl-label {
+        font-size: 13px;
+        font-weight: 700;
+        color: #1e293b;
+        margin-right: 4px;
+    }
+    .ms-theme-btn,
+    .ms-frame-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 12px;
+        border-radius: 999px;
+        border: 1.5px solid #cbd5e1;
+        background: #f8fafc;
+        color: #334155;
+        font-size: 12.5px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+    .ms-theme-btn:hover,
+    .ms-frame-btn:hover {
+        border-color: #64748b;
+        background: #ffffff;
+    }
+    .ms-theme-btn.active {
+        background: #0f172a;
+        color: #ffffff;
+        border-color: #0f172a;
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.25);
+    }
+    .ms-frame-btn.active {
+        background: #047857;
+        color: #ffffff;
+        border-color: #047857;
+        box-shadow: 0 2px 8px rgba(4, 120, 87, 0.25);
+    }
+    .ms-swatch {
+        width: 13px;
+        height: 13px;
+        border-radius: 50%;
+        display: inline-block;
+        border: 1.5px solid #fff;
+    }
+
+    /* ===== A4 MARKSHEET VIEWPORT WRAPPER ===== */
+    .ms-preview-wrapper {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding: 0 0 10px 0;
+    }
+    .ms-mobile-scroll-hint {
+        max-width: 210mm;
+        margin: 0 auto 10px auto;
+        padding: 7px 14px;
+        background: #f8fafc;
+        border: 1px dashed #cbd5e1;
+        border-radius: 10px;
+        font-size: 12.5px;
+        color: #64748b;
+        text-align: center;
+    }
+
+    /* ===== A4 MARKSHEET CONTAINER ===== */
+    .marksheet-container {
+        width: 210mm;
+        max-width: 210mm;
+        min-height: 282mm;
+        margin: 0 auto;
+        padding: 10mm 12mm;
+        background: #ffffff;
+        border-radius: 8px;
+        box-shadow: 0 12px 34px rgba(15, 23, 42, 0.12);
+        font-family: 'Kalpurush', 'Hind Siliguri', sans-serif !important;
+        font-size: var(--ms-font-size, 15px);
+        color: #0f172a;
+        position: relative;
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        border: 2.5px solid var(--ms-primary);
+        overflow: hidden;
+    }
+
+    .marksheet-container::before {
+        content: '';
+        position: absolute;
+        inset: 5px;
+        border: 1.2px solid var(--ms-accent);
+        border-radius: 4px;
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    .marksheet-container[data-frame="frame-double"] {
+        border: 5px double var(--ms-primary);
+    }
+    .marksheet-container[data-frame="frame-clean"] {
+        border: 2px solid var(--ms-primary);
+    }
+    .marksheet-container[data-frame="frame-clean"]::before,
+    .marksheet-container[data-frame="frame-clean"] .ms-corner,
+    .marksheet-container[data-frame="frame-double"] .ms-corner {
+        display: none !important;
+    }
+
+    .ms-corner {
+        position: absolute;
+        width: 36px;
+        height: 36px;
+        color: var(--ms-primary);
+        z-index: 2;
+        pointer-events: none;
+    }
+    .ms-corner svg { width: 100%; height: 100%; display: block; }
+    .ms-corner-tl { top: 8px; left: 8px; }
+    .ms-corner-tr { top: 8px; right: 8px; }
+    .ms-corner-bl { bottom: 8px; left: 8px; }
+    .ms-corner-br { bottom: 8px; right: 8px; }
+
+    .ms-watermark {
+        position: absolute;
+        top: 52%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        opacity: 0.05;
+        z-index: 0;
+        pointer-events: none;
+    }
+    .ms-watermark img {
+        width: 300px;
+        height: auto;
+    }
+
+    .ms-inner-body {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
+    }
+
+    /* ===== HEADER SECTION ===== */
+    .result-header {
+        margin-bottom: 12px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid var(--ms-primary);
+        position: relative;
+    }
+    .institution-header {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        text-align: center;
+    }
+    .institution-logo-wrap {
+        width: 64px;
+        height: 64px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .institution-logo-wrap img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+    }
+    .institution-name {
+        font-size: 27px !important;
+        margin-bottom: 2px !important;
+        font-weight: 800;
+        color: var(--ms-primary);
+        line-height: 1.2;
+    }
+    .institution-address {
+        font-size: 16px !important;
+        margin-bottom: 3px !important;
+        color: #334155;
+        font-weight: 600;
+    }
+    .result-title-container {
+        margin-top: 8px !important;
+    }
+    .result-title-container h4 {
+        font-size: 17px !important;
+        font-weight: 700;
+        padding: 5px 22px !important;
+        margin: 0 !important;
+        background: var(--ms-grad);
+        color: #ffffff;
+        border-radius: 999px;
+        border: 2px solid #ffffff;
+        box-shadow: 0 0 0 1.5px var(--ms-accent), 0 3px 10px rgba(0, 0, 0, 0.1);
+        letter-spacing: 0.3px;
+    }
+
+    /* ===== STUDENT PROFILE & PHOTO SECTION ===== */
+    .student-info {
+        margin-bottom: 14px !important;
+        align-items: stretch;
+    }
+    .student-photo-card {
+        height: 100%;
+        background: linear-gradient(180deg, #ffffff 0%, var(--ms-tint) 100%);
+        border: 1.5px solid var(--ms-border-strong);
+        border-radius: 10px;
+        padding: 8px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+    .student-info .student-photo {
+        width: 112px !important;
+        height: 132px !important;
+        max-width: 100% !important;
+        border: 2.5px solid var(--ms-primary);
+        box-shadow: 0 0 0 2px #ffffff, 0 0 0 3.5px var(--ms-accent);
+        border-radius: 8px;
+        object-fit: cover;
+        background: #ffffff;
+    }
+
+    .student-info-table-wrap {
+        border: 1.5px solid var(--ms-border-strong);
+        border-radius: 10px;
+        overflow: hidden;
+        height: 100%;
+        background: #ffffff;
+    }
+    .student-info table {
+        margin: 0 !important;
+        width: 100%;
+        height: 100%;
+        border-collapse: collapse !important;
+        border: none !important;
+    }
+    .student-info table tr {
+        border-bottom: 1px solid var(--ms-border);
+    }
+    .student-info table tr:last-child {
+        border-bottom: none;
+    }
+    .student-info table td {
+        font-family: 'Kalpurush', 'Hind Siliguri', sans-serif !important;
+        font-size: var(--ms-font-size, 15px) !important;
+        line-height: 1.38;
+        padding: 5.5px 12px !important;
+        border: none !important;
+        border-right: 1px solid var(--ms-border) !important;
+        vertical-align: middle;
+        color: #0f172a;
+    }
+    .student-info table td:last-child {
+        border-right: none !important;
+        font-weight: 600;
+    }
+    .student-info table td.info-lbl {
+        width: 24%;
+        background-color: var(--ms-tint) !important;
+        color: var(--ms-primary);
+        font-weight: 700 !important;
+        white-space: nowrap;
+    }
+    .student-info table td.info-val {
+        width: 26%;
+        background-color: #ffffff !important;
+    }
+
+    /* ===== MARKS RESULT TABLE (SMOOTH & PROPORTIONAL, 15PX FONT) ===== */
+    .result-table-wrapper {
+        border: 1.5px solid var(--ms-border-strong);
+        border-radius: 10px;
+        overflow: hidden;
+        background: #ffffff;
+        margin-bottom: 12px;
+    }
+    .result-table {
+        width: 100% !important;
+        margin: 0 !important;
+        border-collapse: collapse !important;
+        border: none !important;
+        font-family: 'Kalpurush', 'Hind Siliguri', sans-serif !important;
+    }
+    .result-table thead th {
+        font-family: 'Kalpurush', 'Hind Siliguri', sans-serif !important;
+        font-size: var(--ms-font-size, 15px) !important;
+        font-weight: 700 !important;
+        background: var(--ms-grad) !important;
+        color: #ffffff !important;
+        padding: 7px 10px !important;
+        border: none !important;
+        border-right: 1px solid rgba(255, 255, 255, 0.25) !important;
+        vertical-align: middle;
+        letter-spacing: 0.2px;
+    }
+    .result-table thead th:last-child {
+        border-right: none !important;
+    }
+    .result-table tbody tr {
+        border-bottom: 1px solid var(--ms-border);
+    }
+    .result-table tbody tr:nth-child(even) {
+        background-color: var(--ms-row-alt);
+    }
+    .result-table tbody td {
+        font-family: 'Kalpurush', 'Hind Siliguri', sans-serif !important;
+        font-size: var(--ms-font-size, 15px) !important;
+        line-height: 1.35;
+        padding: 5.5px 10px !important;
+        border: none !important;
+        border-right: 1px solid var(--ms-border) !important;
+        color: #1e293b;
+        vertical-align: middle;
+    }
+    .result-table tbody td:last-child {
+        border-right: none !important;
+    }
+
+    .result-table .col-idx {
+        width: 72px;
+        text-align: center;
+        font-weight: 600;
+        color: #475569;
+    }
+    .result-table .col-subject {
+        text-align: left;
+        padding-left: 14px !important;
+        font-weight: 600;
+        color: #0f172a;
+    }
+    .result-table .col-num {
+        width: 110px;
+        text-align: center;
+    }
+
+    .mark-cell {
+        font-size: calc(var(--ms-font-size, 15px) + 1px) !important;
+        font-weight: 700 !important;
+        color: var(--ms-primary) !important;
+    }
+    .grade-pill {
+        display: inline-block;
+        min-width: 44px;
+        padding: 1px 8px;
+        border-radius: 999px;
+        background: var(--ms-tint);
+        border: 1px solid var(--ms-border);
+        color: var(--ms-primary);
+        font-weight: 700;
+        font-size: calc(var(--ms-font-size, 15px) - 0.5px);
+    }
+
+    /* Table Footer (Summary Rows) */
+    .result-table tfoot {
+        border-top: 2px solid var(--ms-border-strong);
+        background: #ffffff;
+    }
+    .result-table tfoot tr {
+        border-bottom: 1px solid var(--ms-border);
+    }
+    .result-table tfoot tr:last-child {
+        border-bottom: none;
+    }
+    .result-table tfoot td {
+        font-family: 'Kalpurush', 'Hind Siliguri', sans-serif !important;
+        font-size: var(--ms-font-size, 15px) !important;
+        font-weight: 700 !important;
+        padding: 6px 10px !important;
+        border: none !important;
+        border-right: 1px solid var(--ms-border) !important;
+        vertical-align: middle;
+    }
+    .result-table tfoot td:last-child {
+        border-right: none !important;
+    }
+    .result-table tfoot td.tfoot-label {
+        background-color: var(--ms-tint) !important;
+        color: var(--ms-primary);
+        text-align: right;
+        padding-right: 14px !important;
+    }
+    .result-table tfoot td.tfoot-val {
+        background-color: #ffffff !important;
+        font-size: calc(var(--ms-font-size, 15px) + 0.5px) !important;
+    }
+
+    /* ===== REMARKS & SIGNATURE SECTION ===== */
+    .remarks-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        margin-top: 6px;
+    }
+    .remark-box {
+        border: 1.5px solid var(--ms-border-strong);
+        border-left: 4px solid var(--ms-primary);
+        border-radius: 8px;
+        background: var(--ms-row-alt);
+        padding: 8px 12px;
+        width: 49%;
+        min-height: 64px;
+        font-weight: 700;
+        font-size: var(--ms-font-size, 15px);
+        color: var(--ms-primary);
+        box-sizing: border-box;
+    }
+
+    .signatures-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        margin-top: auto;
+        padding-top: 18px;
+    }
+    .sig-block {
+        width: 44%;
+        text-align: center;
+    }
+    .sig-line {
+        border-top: 1.5px solid var(--ms-primary);
+        margin: 4px auto 4px auto;
+        width: 85%;
+    }
+    .sig-title {
+        font-size: var(--ms-font-size, 15px);
+        font-weight: 700;
+        color: #1e293b;
+        margin: 0;
+    }
+
+    /* Toggle Helper Classes */
+    .marksheet-container.opt-hide-watermark .ms-watermark { display: none !important; }
+    .marksheet-container.opt-hide-photo .student-photo-col { display: none !important; }
+    .marksheet-container.opt-hide-photo .student-table-col { flex: 0 0 100% !important; max-width: 100% !important; }
+    .marksheet-container.opt-hide-remarks .remarks-row { display: none !important; }
+    .marksheet-container.opt-hide-border { border: none !important; box-shadow: none !important; }
+    .marksheet-container.opt-hide-border::before,
+    .marksheet-container.opt-hide-border .ms-corner { display: none !important; }
+
+    @media print {
+        @page { size: A4 portrait; margin: 6mm; }
+        body {
+            background: #fff !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            font-size: var(--ms-font-size, 15px) !important;
+            line-height: 1.35 !important;
+            min-height: auto !important;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+            color-adjust: exact !important;
+        }
+        .no-print, header, footer, .navbar, .btn, .card, .container > .card, .result-hero, .result-search-floating, .result-security-notice, .ms-toolbar-card, .result-kpi-grid, .ms-mobile-scroll-hint, .result-not-found-card, .search-tip-chips, .result-steps-nav, .ms-mobile-swipe-hint {
+            display: none !important;
+        }
+        .modal, .modal-backdrop, .modal-dialog { display: none !important; }
+        .top-bar { box-shadow: none !important; }
+        .main-body-content { padding: 0 !important; }
+        #page-container { padding-top: 0 !important; padding-bottom: 0 !important; }
+        .container { padding: 0 !important; margin: 0 !important; max-width: 100% !important; }
+
+        .ms-preview-wrapper { overflow: visible !important; padding: 0 !important; width: 100% !important; }
+        .marksheet-container {
+            width: 100% !important;
+            max-width: 198mm !important;
+            min-height: 283mm !important;
+            max-height: 285mm !important;
+            padding: 7mm 9mm !important;
+            margin: 0 auto !important;
+            border: 2.5px solid var(--ms-primary) !important;
+            box-shadow: none !important;
+            page-break-inside: avoid !important;
+            break-inside: avoid !important;
+        }
+        .marksheet-container[data-frame="frame-double"] {
+            border: 5px double var(--ms-primary) !important;
+        }
+        .marksheet-container::before {
+            inset: 4px !important;
+            border: 1.2px solid var(--ms-accent) !important;
+        }
+        .institution-header { display: flex !important; flex-direction: row !important; }
+        .institution-name { font-size: 26px !important; color: var(--ms-primary) !important; }
+        .institution-address { font-size: 15.5px !important; }
+        .result-title-container h4 {
+            font-size: 16.5px !important;
+            background: var(--ms-grad) !important;
+            color: #ffffff !important;
+            padding: 4px 20px !important;
+        }
+        .result-header { margin-bottom: 9px !important; padding-bottom: 7px !important; }
+        .result-banner img { max-height: 76px !important; width: 100% !important; object-fit: contain !important; }
+        .student-info {
+            display: flex !important;
+            flex-direction: row !important;
+            margin-bottom: 10px !important;
+        }
+        .student-photo-col {
+            display: block !important;
+            width: 25% !important;
+            max-width: 25% !important;
+            flex: 0 0 25% !important;
+        }
+        .student-table-col {
+            display: block !important;
+            width: 75% !important;
+            max-width: 75% !important;
+            flex: 0 0 75% !important;
+        }
+        .student-photo-card { width: 100% !important; height: 100% !important; }
+        .student-info .student-photo { width: 100px !important; height: 118px !important; }
+        .student-info table td { padding: 4.5px 10px !important; font-size: var(--ms-font-size, 15px) !important; }
+        .result-table-wrapper { overflow: visible !important; box-shadow: none !important; }
+        .result-table { min-width: 100% !important; width: 100% !important; }
+        .col-idx { display: table-cell !important; }
+        .result-table thead th {
+            background: var(--ms-grad) !important;
+            color: #ffffff !important;
+            padding: 5.5px 8px !important;
+            font-size: var(--ms-font-size, 15px) !important;
+        }
+        .result-table tbody td { padding: 4.5px 8px !important; font-size: var(--ms-font-size, 15px) !important; }
+        .result-table tfoot td { padding: 5px 8px !important; font-size: var(--ms-font-size, 15px) !important; }
+        .mark-cell { font-size: calc(var(--ms-font-size, 15px) + 1px) !important; font-weight: 700 !important; }
+        .remarks-row { display: flex !important; flex-direction: row !important; }
+        .remark-box { width: 49% !important; min-height: 54px !important; padding: 6px 10px !important; font-size: var(--ms-font-size, 15px) !important; }
+        .signatures-row { display: flex !important; flex-direction: row !important; padding-top: 12px !important; }
+        .sig-block { width: 44% !important; }
+        .madrasa-signature-img { max-height: 44px !important; }
+    }
+
+    /* ===== MOBILE WEB PREVIEW RESPONSIVENESS ===== */
+    @media screen and (max-width: 768px) {
+        .result-hero { padding: 2.2rem 1rem 3.8rem; }
+        .result-hero .bismillah { font-size: 1.6rem; }
+        .result-hero .hero-heading { font-size: 1.4rem; }
+        .result-search-floating .card-body { padding: 1.3rem 1.1rem; }
+        .result-security-notice { margin: 1rem 8px 0; font-size: 0.8rem; }
+        .ms-toolbar-card {
+            width: 100% !important;
+            max-width: 100% !important;
+            padding: 12px 14px !important;
+            margin: 12px auto !important;
+            border-radius: 12px !important;
+        }
+        .result-kpi-grid {
+            width: 100% !important;
+            max-width: 100% !important;
+        }
+
+        .ms-preview-wrapper {
+            width: 100% !important;
+            max-width: 100% !important;
+            overflow-x: hidden !important;
+            padding: 0 !important;
+        }
+        .marksheet-container {
+            width: 100% !important;
+            max-width: 100% !important;
+            min-height: auto !important;
+            padding: 14px 8px !important;
+            margin: 10px auto !important;
+            border-radius: 12px !important;
+            box-shadow: 0 4px 18px rgba(15, 23, 42, 0.08) !important;
+            font-size: 13px !important;
+            box-sizing: border-box !important;
+            overflow: hidden !important;
+        }
+        .marksheet-container::before {
+            inset: 3px !important;
+        }
+        .ms-corner {
+            width: 20px !important;
+            height: 20px !important;
+        }
+        .ms-corner-tl { top: 4px !important; left: 4px !important; }
+        .ms-corner-tr { top: 4px !important; right: 4px !important; }
+        .ms-corner-bl { bottom: 4px !important; left: 4px !important; }
+        .ms-corner-br { bottom: 4px !important; right: 4px !important; }
+
+        .institution-header {
+            flex-direction: column !important;
+            gap: 6px !important;
+            text-align: center !important;
+        }
+        .institution-logo-wrap {
+            width: 46px !important;
+            height: 46px !important;
+            margin: 0 auto !important;
+        }
+        .institution-name {
+            font-size: 19px !important;
+            line-height: 1.25 !important;
+            margin-bottom: 2px !important;
+        }
+        .institution-address {
+            font-size: 12.5px !important;
+            line-height: 1.3 !important;
+        }
+        .result-title-container {
+            margin-top: 6px !important;
+        }
+        .result-title-container h4 {
+            font-size: 12.5px !important;
+            padding: 4px 10px !important;
+            line-height: 1.4 !important;
+            letter-spacing: 0 !important;
+            white-space: normal !important;
+        }
+
+        .student-info {
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 10px !important;
+            margin-bottom: 10px !important;
+        }
+        .student-photo-col {
+            width: 100% !important;
+            max-width: 100% !important;
+            flex: 0 0 100% !important;
+            display: flex !important;
+            justify-content: center !important;
+            margin-bottom: 0 !important;
+        }
+        .student-photo-card {
+            display: inline-flex !important;
+            width: auto !important;
+            padding: 4px !important;
+            margin: 0 auto !important;
+        }
+        .student-info .student-photo {
+            width: 85px !important;
+            height: 100px !important;
+        }
+        .student-table-col {
+            width: 100% !important;
+            max-width: 100% !important;
+            flex: 0 0 100% !important;
+        }
+        .student-info-table-wrap {
+            width: 100% !important;
+            border-radius: 8px !important;
+            overflow-x: auto !important;
+            -webkit-overflow-scrolling: touch !important;
+        }
+        .student-info table {
+            width: 100% !important;
+            min-width: 100% !important;
+        }
+        .student-info table td {
+            font-size: 12.5px !important;
+            padding: 4px 6px !important;
+            line-height: 1.3 !important;
+        }
+        .student-info table td.info-lbl {
+            width: 30% !important;
+            font-size: 12px !important;
+            white-space: normal !important;
+        }
+
+        .result-table-wrapper {
+            width: 100% !important;
+            overflow-x: auto !important;
+            -webkit-overflow-scrolling: touch !important;
+            border-radius: 8px !important;
+            margin-bottom: 10px !important;
+        }
+        /* Mobile: Hide ক্রম (Serial / Index) column to fit table width */
+        .col-idx {
+            display: none !important;
+        }
+        .result-table {
+            width: 100% !important;
+            min-width: 100% !important;
+            table-layout: auto !important;
+        }
+        .result-table thead th {
+            font-size: 11.5px !important;
+            padding: 5px 3px !important;
+            white-space: nowrap !important;
+            letter-spacing: 0 !important;
+        }
+        .result-table tbody td {
+            font-size: 12px !important;
+            padding: 4px 3px !important;
+            line-height: 1.25 !important;
+        }
+        .result-table .col-subject {
+            padding-left: 6px !important;
+            font-size: 12px !important;
+            white-space: normal !important;
+            word-break: break-word !important;
+            min-width: 85px !important;
+        }
+        .result-table .col-num {
+            width: auto !important;
+            padding: 4px 2px !important;
+            font-size: 12px !important;
+            white-space: nowrap !important;
+        }
+        .mark-cell {
+            font-size: 12.5px !important;
+            font-weight: 700 !important;
+        }
+        .grade-pill {
+            min-width: 26px !important;
+            padding: 1px 4px !important;
+            font-size: 11px !important;
+            border-radius: 4px !important;
+        }
+        .result-table tfoot td {
+            font-size: 11.5px !important;
+            padding: 4px 3px !important;
+        }
+        .result-table tfoot td.tfoot-label {
+            padding-right: 6px !important;
+            font-size: 11.5px !important;
+        }
+        .result-table tfoot td.tfoot-val {
+            font-size: 12px !important;
+        }
+
+        .remarks-row {
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 8px !important;
+            margin-top: 6px !important;
+        }
+        .remark-box {
+            width: 100% !important;
+            min-height: 46px !important;
+            font-size: 12.5px !important;
+            padding: 6px 10px !important;
+        }
+        .signatures-row {
+            display: flex !important;
+            flex-direction: row !important;
+            justify-content: space-between !important;
+            align-items: flex-end !important;
+            gap: 8px !important;
+            padding-top: 14px !important;
+        }
+        .sig-block {
+            width: 48% !important;
+        }
+        .sig-line {
+            width: 90% !important;
+        }
+        .sig-title {
+            font-size: 11px !important;
+            line-height: 1.3 !important;
+        }
+        .madrasa-signature-img {
+            max-height: 36px !important;
+        }
+    }
+</style>
+
+<div class="main-body-content">
+
+<!-- Hero Section -->
+<section class="result-hero no-print">
+    <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+    <div class="hero-badge">
+        <i class="fas fa-mosque"></i> অনলাইন পাবলিক ফলাফল যাচাই ও মার্কশিট পোর্টাল    </div>
+    <h1 class="hero-heading"><i class="fas fa-graduation-cap me-2 text-warning"></i>পরীক্ষার ফলাফল অনুসন্ধান</h1>
+    <p class="hero-sub">স্বচ্ছ ও নির্ভরযোগ্যভাবে আপনার পরীক্ষার পূর্ণাঙ্গ নম্বর ও অফিশিয়াল গ্রেডশিট যাচাই করুন।</p>
+    <div class="trust-badges">
+        <span><i class="fas fa-shield-alt text-warning"></i>স্বচ্ছ মূল্যায়ন</span>
+        <span><i class="fas fa-star text-warning"></i>মেধা তালিকা</span>
+        <span><i class="fas fa-file-invoice text-warning"></i>অফিশিয়াল A4 মার্কশিট</span>
+        <span><i class="fas fa-lock text-warning"></i>নিরাপদ যাচাই</span>
+    </div>
+</section>
+
+<!-- Floating Search Card -->
+<div class="container">
+    <div class="result-search-floating card no-print">
+        <div class="card-body">
+            <div class="result-steps-nav d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom text-muted">
+                <span class="active fw-bold text-success"><i class="fas fa-id-badge me-1"></i> ১. শিক্ষার্থী যাচাই</span>
+                <span class=""><i class="fas fa-tasks me-1"></i> ২. পরীক্ষা নির্বাচন</span>
+                <span class=""><i class="fas fa-award me-1"></i> ৩. ফলাফল দর্শন</span>
+            </div>
+
+            <form method="GET" action="" id="marksheetForm">
+                                <input type="hidden" name="madrasa_id" id="form_madrasa_id" value="0">
+                <div class="row align-items-end">
+                                        <div class="col-md-12 mb-2">
+                        <label for="student_id_input_marksheet" class="form-label">স্টুডেন্ট আইডি লিখুন <span class="text-danger">*</span></label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-id-card"></i></span>
+                            <input type="text" class="form-control form-control-lg" id="student_id_input_marksheet" name="student_id_input" value="" placeholder="যেমন: MM10XXXX" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other" role="searchbox" aria-autocomplete="none" required>
+                            <button class="btn btn-verify px-4" type="button" id="btnVerifyId"><i class="fas fa-search me-1"></i> যাচাই করুন</button>
+                        </div>
+                        
+                        <div class="search-tip-chips d-flex align-items-center flex-wrap gap-1 mt-2 text-muted" style="font-size: 12px;">
+                            <span class="me-1"><i class="fas fa-lightbulb text-warning me-1"></i>টিপস:</span>
+                                                            <button type="button" class="badge bg-success-subtle text-success border border-success fw-semibold" style="cursor:pointer" onclick="document.getElementById('student_id_input_marksheet').value='MM1001';document.getElementById('btnVerifyId').click();">ডেমো আইডি: MM1001</button> <button type="button" class="badge bg-success-subtle text-success border border-success fw-semibold" style="cursor:pointer" onclick="document.getElementById('student_id_input_marksheet').value='MM1002';document.getElementById('btnVerifyId').click();">ডেমো আইডি: MM1002</button>
+                                                                                </div>
+
+                        <div id="idVerifyFeedback" class="small mt-2 fw-semibold">
+                                                    </div>
+                    </div>
+                </div>
+
+                <div id="dynamic-filters" style="display: none;">
+                    <hr class="filter-divider">
+                    <div class="row align-items-end">
+                        <div class="col-md-3 mb-3">
+                            <label for="academic_year_marksheet" class="form-label">শিক্ষাবর্ষ <span class="text-danger">*</span></label>
+                            <select name="academic_year" id="academic_year_marksheet" class="form-select" required>
+                                <option value="">-- বছর নির্বাচন --</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="category_id_marksheet" class="form-label">পরীক্ষার ধরণ <span class="text-danger">*</span></label>
+                            <select name="category_id" id="category_id_marksheet" class="form-select" required>
+                                <option value="">-- ধরণ নির্বাচন --</option>
+                            </select>
+                        </div>
+                        <div class="col-md-5 mb-3">
+                            <label for="exam_id_marksheet" class="form-label">পরীক্ষা নির্বাচন <span class="text-danger">*</span></label>
+                            <select name="exam_id" id="exam_id_marksheet" class="form-select" required>
+                                <option value="">-- পরীক্ষা নির্বাচন --</option>
+                            </select>
+                        </div>
+                        <div class="col-md-12 mb-2">
+                            <button type="submit" class="btn btn-submit">
+                                <i class="fas fa-eye me-2"></i> পূর্ণাঙ্গ ফলাফল দেখুন                            </button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Security Notice -->
+    <div class="result-security-notice no-print">
+        <i class="fas fa-shield-alt"></i> নিরাপদ ফলাফল যাচাই — আপনার প্রদত্ত তথ্য শুধুমাত্র ফলাফল অনুসন্ধান ও মার্কশিট প্রদর্শনের জন্য ব্যবহৃত হয়।    </div>
+
+    </div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    $(document).ready(function() {
+        const studentIdInput = $('#student_id_input_marksheet');
+        const academicYearSelect = $('#academic_year_marksheet');
+        const categorySelect = $('#category_id_marksheet');
+        const examSelect = $('#exam_id_marksheet');
+        const dynamicFilters = $('#dynamic-filters');
+        const btnVerifyId = $('#btnVerifyId');
+        
+        const portalSlug = "";
+        const portalMadrasaId = 0;
+        let studentMadrasaId = 0;
+        let isStudentVerified = false;
+        let lastVerifiedInput = "";
+        
+        function convertToBengaliNumber(number) {
+            const englishDigits = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
+            const bengaliDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+            return number.toString().replace(/\d/g, d => bengaliDigits[englishDigits.indexOf(d)]);
+        }
+
+        const feedbackEl = $('#idVerifyFeedback');
+
+        function loadYears() {
+            if (!studentMadrasaId || !isStudentVerified) return;
+            $.ajax({
+                url: '/result.php',
+                type: 'GET',
+                cache: false,
+                data: { ajax_action: 'get_years', madrasa_id: studentMadrasaId, student_id_input: $.trim(studentIdInput.val()), _t: Date.now() },
+                dataType: 'json',
+                success: function(years) {
+                    academicYearSelect.empty().append('<option value="">-- বছর নির্বাচন করুন --</option>');
+                    if (Array.isArray(years) && years.length > 0) {
+                        $.each(years, function(index, year) {
+                            const selected = (year == "" || (years.length === 1 && !"")) ? 'selected' : '';
+                            academicYearSelect.append(`<option value="${year}" ${selected}>${convertToBengaliNumber(year)}</option>`);
+                        });
+                        if (academicYearSelect.val() && categorySelect.val()) loadExams();
+                    }
+                }
+            });
+        }
+
+        function loadCategories() {
+            if (!studentMadrasaId || !isStudentVerified) return;
+            $.ajax({
+                url: '/result.php',
+                type: 'GET',
+                cache: false,
+                data: { ajax_action: 'get_categories', madrasa_id: studentMadrasaId, student_id_input: $.trim(studentIdInput.val()), _t: Date.now() },
+                dataType: 'json',
+                success: function(categories) {
+                    categorySelect.empty().append('<option value="">-- ধরণ নির্বাচন করুন --</option>');
+                    if (Array.isArray(categories) && categories.length > 0) {
+                        $.each(categories, function(index, cat) {
+                            const selected = (cat.id == "0" || (categories.length === 1 && !0)) ? 'selected' : '';
+                            categorySelect.append(`<option value="${cat.id}" ${selected}>${cat.name_bn}</option>`);
+                        });
+                        if (academicYearSelect.val() && categorySelect.val()) loadExams();
+                    }
+                }
+            });
+        }
+
+        function loadExams() {
+            const academicYear = academicYearSelect.val();
+            const categoryId = categorySelect.val();
+
+            if (academicYear && categoryId && studentMadrasaId && isStudentVerified) {
+                $.ajax({
+                    url: '/result.php',
+                    type: 'GET',
+                    cache: false,
+                    data: {
+                        ajax_action: 'get_exams',
+                        academic_year: academicYear,
+                        category_id: categoryId,
+                        madrasa_id: studentMadrasaId,
+                        student_id_input: $.trim(studentIdInput.val()),
+                        _t: Date.now()
+                    },
+                    dataType: 'json',
+                    success: function(exams) {
+                        examSelect.empty().append('<option value="">-- পরীক্ষা নির্বাচন করুন --</option>');
+                        if (Array.isArray(exams) && exams.length > 0) {
+                            $.each(exams, function(index, exam) {
+                                const selected = (exam.id == 0 || (exams.length === 1 && !0)) ? 'selected' : '';
+                                const unpubBadge = (exam.is_published == 0) ? ' [অপ্রকাশিত / প্রিভিউ]' : '';
+                                examSelect.append('<option value="' + exam.id + '" ' + selected + '>' + exam.exam_name + unpubBadge + '</option>');
+                            });
+                        }
+                    },
+                    error: function() {
+                        examSelect.empty().append('<option value="">-- পরীক্ষা লোড করা যায়নি --</option>');
+                    }
+                });
+            } else {
+                examSelect.empty().append('<option value="">-- পরীক্ষা নির্বাচন করুন --</option>');
+            }
+        }
+
+        function fetchStudentMadrasaId() {
+            const studentId = $.trim(studentIdInput.val());
+            if (studentId) {
+                btnVerifyId.html('<i class="fas fa-spinner fa-spin me-1"></i> যাচাই করা হচ্ছে...');
+                feedbackEl.html('<span class="text-muted"><i class="fas fa-spinner fa-spin me-1"></i>আইডি যাচাই করা হচ্ছে...</span>');
+                $.ajax({
+                    url: '/result.php',
+                    type: 'GET',
+                    cache: false,
+                    data: {
+                        ajax_action: 'verify_student',
+                        student_id_input: studentId,
+                        slug: portalSlug,
+                        madrasa_id: portalMadrasaId,
+                        _t: Date.now()
+                    },
+                    dataType: 'json',
+                    success: function(response) {
+                        if (response && response.madrasa_id && !response.error) {
+                            studentMadrasaId = response.madrasa_id;
+                            isStudentVerified = true;
+                            $('#form_madrasa_id').val(response.madrasa_id);
+                            if (response.matched_by === 'student_id' && response.student_id) {
+                                studentIdInput.val(response.student_id);
+                            }
+                            lastVerifiedInput = $.trim(studentIdInput.val());
+                            var idBadge = (response.matched_by === 'student_id' && response.student_id)
+                                ? (' <span class="badge bg-success-subtle text-success border border-success ms-1">আইডি: ' + response.student_id + '</span>')
+                                : '';
+                            var regBadge = response.reg_no ? (' <span class="badge bg-primary-subtle text-primary border border-primary ms-1">নিবন্ধন নং: ' + convertToBengaliNumber(response.reg_no) + '</span>') : '';
+                            var statusBadge = '';
+                            if (response.status === 'graduated') statusBadge = ' <span class="badge bg-info text-white ms-1">গ্রাজুয়েটেড</span>';
+                            else if (response.status === 'inactive') statusBadge = ' <span class="badge bg-secondary text-white ms-1">নিষ্ক্রিয়</span>';
+                            feedbackEl.html(
+                                '<div class="p-2 px-3 rounded-3 bg-success bg-opacity-10 border border-success border-opacity-25 d-flex align-items-center justify-content-between flex-wrap gap-2 mt-2">' +
+                                '  <div class="d-flex align-items-center gap-2">' +
+                                '    <i class="fas fa-user-check text-success fa-lg"></i>' +
+                                '    <div>' +
+                                '      <span class="fw-bold text-dark">' + (response.name_bn || '') + '</span>' +
+                                       idBadge +
+                                       regBadge +
+                                       statusBadge +
+                                '    </div>' +
+                                '  </div>' +
+                                '  <span class="text-success small fw-semibold"><i class="fas fa-check-circle me-1"></i>যাচাইকৃত শিক্ষার্থী</span>' +
+                                '</div>'
+                            );
+                            dynamicFilters.slideDown();
+                            loadYears();
+                            loadCategories();
+                            btnVerifyId.html('<i class="fas fa-check-circle me-1"></i> যাচাইকৃত');
+                        } else {
+                            studentMadrasaId = 0;
+                            isStudentVerified = false;
+                            lastVerifiedInput = '';
+                            dynamicFilters.slideUp();
+                            academicYearSelect.empty().append('<option value="">-- বছর নির্বাচন করুন --</option>');
+                            categorySelect.empty().append('<option value="">-- ধরণ নির্বাচন করুন --</option>');
+                            examSelect.empty().append('<option value="">-- পরীক্ষা নির্বাচন করুন --</option>');
+                            var errMsg = (response && response.message) ? response.message : 'স্টুডেন্ট আইডিটি খুঁজে পাওয়া যায়নি অথবা এটি সঠিক নয়।';
+                            feedbackEl.html('<div class="p-2 px-3 rounded-3 bg-danger bg-opacity-10 border border-danger border-opacity-25 text-danger small mt-2"><i class="fas fa-exclamation-circle me-1"></i>' + errMsg + '</div>');
+                            btnVerifyId.html('<i class="fas fa-search me-1"></i> যাচাই করুন');
+                        }
+                    },
+                    error: function() {
+                        studentMadrasaId = 0;
+                        isStudentVerified = false;
+                        dynamicFilters.slideUp();
+                        feedbackEl.html('<div class="p-2 px-3 rounded-3 bg-warning bg-opacity-10 border border-warning border-opacity-25 text-dark small mt-2"><i class="fas fa-exclamation-triangle text-warning me-1"></i>সার্ভারের সাথে সংযোগ করা যায়নি। আবার চেষ্টা করুন।</div>');
+                        btnVerifyId.html('<i class="fas fa-search me-1"></i> যাচাই করুন');
+                    }
+                });
+            } else {
+                studentMadrasaId = 0;
+                isStudentVerified = false;
+                dynamicFilters.slideUp();
+                feedbackEl.html('<div class="p-2 px-3 rounded-3 bg-info bg-opacity-10 border border-info border-opacity-25 text-dark small mt-2"><i class="fas fa-info-circle text-info me-1"></i>অনুগ্রহ করে একটি স্টুডেন্ট আইডি অথবা নিবন্ধন নম্বর প্রদান করুন।</div>');
+            }
+        }
+
+        btnVerifyId.on('click', fetchStudentMadrasaId);
+        studentIdInput.on('input', function() {
+            if ($.trim(studentIdInput.val()) !== lastVerifiedInput) {
+                isStudentVerified = false;
+                studentMadrasaId = 0;
+                dynamicFilters.slideUp();
+                btnVerifyId.html('<i class="fas fa-search me-1"></i> যাচাই করুন');
+            }
+        });
+        studentIdInput.on('keydown', function(e) {
+            if (e.key === 'Enter' && (!isStudentVerified || !studentMadrasaId || !dynamicFilters.is(':visible'))) {
+                e.preventDefault();
+                fetchStudentMadrasaId();
+            }
+        });
+        $('#marksheetForm').on('submit', function(e) {
+            if (!isStudentVerified || !studentMadrasaId) {
+                e.preventDefault();
+                fetchStudentMadrasaId();
+            }
+        });
+        academicYearSelect.on('change', loadExams);
+        categorySelect.on('change', loadExams);
+
+        // Copy Result Direct Share Link
+        const btnCopyLink = document.getElementById('btnCopyResultLink');
+        if (btnCopyLink) {
+            btnCopyLink.addEventListener('click', function() {
+                if (navigator.clipboard && window.location.href) {
+                    navigator.clipboard.writeText(window.location.href).then(function() {
+                        const originalHtml = btnCopyLink.innerHTML;
+                        btnCopyLink.innerHTML = '<i class="fas fa-check text-success me-1"></i> লিংক কপি হয়েছে!';
+                        btnCopyLink.classList.remove('btn-outline-primary');
+                        btnCopyLink.classList.add('btn-success', 'text-white');
+                        setTimeout(function() {
+                            btnCopyLink.innerHTML = originalHtml;
+                            btnCopyLink.classList.remove('btn-success', 'text-white');
+                            btnCopyLink.classList.add('btn-outline-primary');
+                        }, 2500);
+                    }).catch(function() {
+                        btnCopyLink.innerHTML = 'অ্যাড্রেস বার থেকে কপি করুন';
+                    });
+                } else {
+                    btnCopyLink.innerHTML = 'অ্যাড্রেস বার থেকে কপি করুন';
+                }
+            });
+        }
+
+        if (studentIdInput.val()) {
+            if (studentMadrasaId > 0) {
+                loadYears();
+                loadCategories();
+            } else {
+                fetchStudentMadrasaId();
+            }
+        }
+    });
+
+    // Marksheet Live Theme, Frame & Font Size Switcher
+    (function () {
+        var PREF_KEY = 'individual_marksheet_style_v2';
+        var container = document.getElementById('marksheetContainer');
+        if (!container) return;
+
+        var state = {
+            theme: 'emerald',
+            frame: 'frame-ornate',
+            fontSize: 15,
+            watermark: true,
+            photo: true,
+            remarks: true,
+            border: true
+        };
+
+        try {
+            var saved = JSON.parse(localStorage.getItem(PREF_KEY) || '{}');
+            if (saved && typeof saved === 'object') Object.assign(state, saved);
+        } catch (e) {}
+
+        if (!state.fontSize || state.fontSize < 13 || state.fontSize > 18) {
+            state.fontSize = 15;
+        }
+
+        function toBn(n) {
+            return String(n).replace(/[0-9]/g, function (d) { return '০১২৩৪৫৬৭৮৯'[d]; });
+        }
+
+        var fsVal = document.getElementById('ms-fs-val');
+
+        function applyState() {
+            container.setAttribute('data-theme', state.theme);
+            container.setAttribute('data-frame', state.frame);
+            document.documentElement.style.setProperty('--ms-font-size', state.fontSize + 'px');
+            if (fsVal) fsVal.textContent = toBn(state.fontSize) + 'px';
+
+            container.classList.toggle('opt-hide-watermark', !state.watermark);
+            container.classList.toggle('opt-hide-photo', !state.photo);
+            container.classList.toggle('opt-hide-remarks', !state.remarks);
+            container.classList.toggle('opt-hide-border', !state.border);
+
+            document.querySelectorAll('.ms-theme-btn').forEach(function (btn) {
+                btn.classList.toggle('active', btn.getAttribute('data-theme') === state.theme);
+            });
+            document.querySelectorAll('.ms-frame-btn').forEach(function (btn) {
+                btn.classList.toggle('active', btn.getAttribute('data-frame') === state.frame);
+            });
+            document.querySelectorAll('.ms-opt').forEach(function (cb) {
+                var k = cb.getAttribute('data-opt');
+                cb.checked = state[k] !== false;
+            });
+
+            try {
+                localStorage.setItem(PREF_KEY, JSON.stringify(state));
+            } catch (e) {}
+        }
+
+        document.querySelectorAll('.ms-theme-btn').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                state.theme = btn.getAttribute('data-theme');
+                applyState();
+            });
+        });
+
+        document.querySelectorAll('.ms-frame-btn').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                state.frame = btn.getAttribute('data-frame');
+                applyState();
+            });
+        });
+
+        document.querySelectorAll('.ms-opt').forEach(function (cb) {
+            cb.addEventListener('change', function () {
+                var k = cb.getAttribute('data-opt');
+                state[k] = cb.checked;
+                applyState();
+            });
+        });
+
+        var dec = document.getElementById('ms-fs-dec');
+        var inc = document.getElementById('ms-fs-inc');
+        if (dec) dec.addEventListener('click', function () {
+            if (state.fontSize > 13) { state.fontSize--; applyState(); }
+        });
+        if (inc) inc.addEventListener('click', function () {
+            if (state.fontSize < 18) { state.fontSize++; applyState(); }
+        });
+
+        applyState();
+    })();
+</script>
+
+</div> <!-- Closing main-body-content -->
+
+</div> <!-- Closing container -->
+
+<style>
+    .mms-admin-footer {
+        background: linear-gradient(135deg, #881337 0%, #be123c 52%, #e11d48 100%) !important;
+        border-radius: 24px 24px 0 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.22);
+        box-shadow: 0 -10px 34px rgba(136, 19, 55, 0.18);
+        position: relative;
+        overflow: hidden;
+        margin-top: 2.5rem !important;
+    }
+    .mms-admin-footer::before {
+        content: '';
+        position: absolute;
+        left: -70px;
+        top: -90px;
+        width: 240px;
+        height: 240px;
+        background: radial-gradient(circle, rgba(255, 255, 255, 0.12) 0%, transparent 70%);
+        border-radius: 50%;
+        pointer-events: none;
+    }
+    .mms-admin-footer::after {
+        content: '';
+        position: absolute;
+        right: -60px;
+        bottom: -85px;
+        width: 270px;
+        height: 270px;
+        background: radial-gradient(circle, rgba(255, 228, 230, 0.16) 0%, transparent 70%);
+        border-radius: 50%;
+        pointer-events: none;
+    }
+    .mms-footer-inner {
+        position: relative;
+        z-index: 1;
+    }
+    .mms-footer-brand-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 13px;
+        background: rgba(255, 255, 255, 0.16);
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.15rem;
+        color: #ffffff;
+        backdrop-filter: blur(8px);
+        flex-shrink: 0;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
+    }
+    .mms-footer-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.38rem 0.9rem;
+        border-radius: 50px;
+        background: rgba(255, 255, 255, 0.13);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        color: rgba(255, 255, 255, 0.95);
+        font-size: 0.8rem;
+        font-weight: 600;
+        text-decoration: none;
+        backdrop-filter: blur(6px);
+        transition: all 0.2s ease;
+    }
+    .mms-footer-pill:hover {
+        background: #ffffff;
+        color: #9f1239;
+        border-color: #ffffff;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);
+    }
+    .mms-footer-top-btn {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.16);
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        color: #ffffff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.82rem;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+    .mms-footer-top-btn:hover {
+        background: #ffffff;
+        color: #9f1239;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+    }
+    .mms-footer-divider {
+        height: 1px;
+        background: linear-gradient(90deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.28) 50%, rgba(255,255,255,0.06) 100%);
+        margin: 1.05rem 0 0.95rem;
+    }
+    .mms-footer-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.24rem 0.75rem;
+        border-radius: 50px;
+        background: rgba(0, 0, 0, 0.18);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        font-size: 0.74rem;
+        font-weight: 600;
+        color: rgba(255, 255, 255, 0.92);
+    }
+    .mms-footer-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #34d399;
+        box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.28);
+        display: inline-block;
+    }
+    .mms-footer-dev-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.22rem 0.75rem;
+        border-radius: 50px;
+        background: rgba(255, 255, 255, 0.16);
+        border: 1px solid rgba(255, 255, 255, 0.26);
+        color: #ffffff;
+        font-weight: 700;
+        text-decoration: none;
+        transition: all 0.2s ease;
+    }
+    .mms-footer-dev-chip:hover {
+        background: #ffffff;
+        color: #9f1239;
+        transform: translateY(-1px);
+    }
+    @media (max-width: 767.98px) {
+        .mms-admin-footer {
+            border-radius: 18px 18px 0 0;
+        }
+    }
+</style>
+
+<footer class="bg-premium-footer mms-admin-footer text-white py-4 mt-auto no-print">
+    <div class="container mms-footer-inner">
+        <!-- Top Row: Brand Identity & Quick Action Pills -->
+        <div class="d-flex flex-column flex-lg-row justify-content-between align-items-center gap-3">
+            <div class="d-flex align-items-center gap-3 text-center text-lg-start">
+                <div class="mms-footer-brand-icon">
+                    <i class="fas fa-mosque"></i>
+                </div>
+                <div>
+                    <div class="fw-bold fs-6 lh-sm text-white">
+                        LEADER MANAGEMENT                    </div>
+                    <div class="small text-white-50 mt-1" style="font-size: 0.78rem;">
+                        স্মার্ট ডিজিটাল মাদ্রাসা ইআরপি প্ল্যাটফর্ম                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex flex-wrap justify-content-center align-items-center gap-2">
+                                <button type="button" class="mms-footer-top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'});" title="উপরে যান" aria-label="Scroll to top">
+                    <i class="fas fa-arrow-up"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="mms-footer-divider"></div>
+
+        <!-- Bottom Strip: Copyright, Live Status & Developer Badge -->
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 small">
+            <div class="text-white-50 text-center text-md-start">
+                © ২০২৬ সর্বস্বত্ব সংরক্ষিত &bull; <strong class="text-white">LEADER MANAGEMENT</strong>
+            </div>
+            <div class="mms-footer-status d-none d-md-inline-flex">
+                <span class="mms-footer-dot"></span>
+                <span>সিস্টেম সচল ও সুরক্ষিত</span>
+            </div>
+            <div class="d-flex align-items-center gap-2 text-white-50">
+                <span>Developed by</span>
+                <a href="/?lang=bn" target="_blank" rel="noopener" class="mms-footer-dev-chip">
+                    <i class="fas fa-code" style="font-size: 0.72rem;"></i>
+                    <span>LEADER MANAGEMENT</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/bn.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+        if (typeof flatpickr !== "undefined" && flatpickr.l10ns && flatpickr.l10ns.bn) flatpickr.localize(flatpickr.l10ns.bn);
+        document.querySelectorAll('input[type="date"]').forEach(function(el) {
+        if (el.disabled || el.readOnly) return;
+        try {
+            el.type = 'text';
+        } catch(e) {}
+        try {
+            flatpickr(el, {
+                dateFormat: 'Y-m-d',
+                altInput: true,
+                altFormat: 'd-m-Y',
+                allowInput: true,
+                disableMobile: true
+            });
+        } catch(e) {}
+    });
+});
+</script>
+<!-- PWA Installation Script -->
+<script src="/assets/js/pwa-install.js"></script>
+<!-- FCM Token Sync Bridge -->
+<script>
+    (function() {
+        const currentUserKey = "u_0";
+        const storageKey = 'last_fcm_token_' + currentUserKey;
+        const sessionKey = 'fcm_synced_session_' + currentUserKey;
+        let fcmSyncInFlight = false;
+
+        function syncFCMToken(token, force) {
+            if (!token || token.length <= 10 || fcmSyncInFlight) return;
+            if (!force && sessionStorage.getItem(sessionKey) === token && localStorage.getItem(storageKey) === token) {
+                return;
+            }
+            fcmSyncInFlight = true;
+            const formData = new FormData();
+            formData.append('fcm_token', token);
+            formData.append('platform', typeof AndroidInterface !== 'undefined' ? 'android' : 'web');
+
+            fetch('/api/register_fcm_token.php', {
+                method: 'POST',
+                credentials: 'same-origin',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data && data.success) {
+                    localStorage.setItem(storageKey, token);
+                    sessionStorage.setItem(sessionKey, token);
+                }
+            })
+            .catch(error => console.error("FCM Sync Error:", error))
+            .finally(() => { fcmSyncInFlight = false; });
+        }
+
+        // Callback for Android app bridge (called on token fetch & on every page load)
+        window.onFCMTokenReceived = function(token) {
+            syncFCMToken(token, false);
+        };
+
+        document.addEventListener("DOMContentLoaded", function() {
+            if (typeof AndroidInterface === 'undefined') return;
+            let tries = 0;
+            function tryPullFromAndroid() {
+                try {
+                    const token = AndroidInterface.getFCMToken();
+                    if (token && token.length > 10) {
+                        syncFCMToken(token, false);
+                        return;
+                    }
+                } catch (e) {}
+                tries++;
+                if (tries < 6) {
+                    setTimeout(tryPullFromAndroid, 1500);
+                }
+            }
+            tryPullFromAndroid();
+        });
+    })();
+</script>
+
+<script>var teacherAdminPasswordRequired = 0;</script>
+
+<!-- Admin Password Verification Modal (global) -->
+<div class="modal fade" id="adminPasswordModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+    <div class="modal-dialog modal-sm modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-warning text-dark py-2">
+                <h6 class="modal-title"><i class="fas fa-shield-alt me-1"></i> অ্যাডমিন পাসওয়ার্ড আবশ্যক</h6>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p class="small text-muted mb-2">এই কাজটি করার জন্য অ্যাডমিন পাসওয়ার্ড দিন:</p>
+                <div id="adminPasswordInputContainer">
+                    <!-- Dynamically injected when modal opens to completely prevent browser password autofill on page load -->
+                </div>
+                <div id="adminPasswordMessage" class="small mt-2"></div>
+            </div>
+            <div class="modal-footer py-1">
+                <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">বাতিল</button>
+                <button type="button" class="btn btn-warning btn-sm" id="adminPasswordSubmitBtn">নিশ্চিত করুন</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+var adminPendingAction = null;
+var adminPendingArgs = null;
+
+function requireAdminPassword(action, arg) {
+    if (typeof teacherAdminPasswordRequired !== 'undefined' && !teacherAdminPasswordRequired) {
+        if (action === 'add_student') {
+            window.location.href = 'add_student.php';
+        } else if (action === 'edit') {
+            window.location.href = 'edit_student.php?id=' + arg;
+        } else if (action === 'reset') {
+            if (typeof openResetModal === 'function') openResetModal(arg);
+        } else if (action === 'export') {
+            if (typeof exportToExcel === 'function') exportToExcel();
+        }
+        return false;
+    }
+    adminPendingAction = action;
+    adminPendingArgs = arg;
+    
+    // Dynamically create password input only when modal is requested
+    var container = document.getElementById('adminPasswordInputContainer');
+    if (container) {
+        container.innerHTML = '<input type="password" id="adminPasswordInput" class="form-control" placeholder="' + "\u0985\u09cd\u09af\u09be\u09a1\u09ae\u09bf\u09a8 \u09aa\u09be\u09b8\u0993\u09df\u09be\u09b0\u09cd\u09a1 \u09b2\u09bf\u0996\u09c1\u09a8" + '" autocomplete="new-password" data-lpignore="true" data-1p-ignore="true" data-bwignore="true">';
+        var inp = document.getElementById('adminPasswordInput');
+        if (inp) {
+            inp.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    var btn = document.getElementById('adminPasswordSubmitBtn');
+                    if (btn) btn.click();
+                }
+            });
+        }
+    }
+    document.getElementById('adminPasswordMessage').innerHTML = '';
+    var modalEl = document.getElementById('adminPasswordModal');
+    var modalObj = (typeof bootstrap !== 'undefined' && bootstrap.Modal) ? 
+        (bootstrap.Modal.getOrCreateInstance ? bootstrap.Modal.getOrCreateInstance(modalEl) : new bootstrap.Modal(modalEl)) : null;
+    if (modalObj) {
+        modalObj.show();
+        setTimeout(function() {
+            var inp = document.getElementById('adminPasswordInput');
+            if (inp) inp.focus();
+        }, 300);
+    }
+    return false;
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    var submitBtn = document.getElementById('adminPasswordSubmitBtn');
+    if (submitBtn) {
+        submitBtn.addEventListener('click', function() {
+            var inp = document.getElementById('adminPasswordInput');
+            var password = inp ? inp.value : '';
+            var msg = document.getElementById('adminPasswordMessage');
+            var btn = this;
+            if (!password) {
+                msg.innerHTML = '<span class="text-danger">' + "\u09aa\u09be\u09b8\u0993\u09df\u09be\u09b0\u09cd\u09a1 \u09a6\u09bf\u09a8" + '</span>';
+                return;
+            }
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner-border spinner-border-sm"></span>';
+            msg.innerHTML = '';
+            var formData = new FormData();
+            formData.append('password', password);
+            formData.append('target', adminPendingAction || '');
+            fetch('ajax_verify_admin_password.php', {
+                method: 'POST',
+                body: formData
+            })
+            .then(function(r) { return r.json(); })
+            .then(function(data) {
+                if (data.success) {
+                    var mEl = document.getElementById('adminPasswordModal');
+                    if (typeof bootstrap !== 'undefined' && bootstrap.Modal) {
+                        var mInst = bootstrap.Modal.getInstance(mEl);
+                        if (mInst) mInst.hide();
+                    }
+                    if (adminPendingAction === 'add_student') {
+                        window.location.href = 'add_student.php';
+                    } else if (adminPendingAction === 'edit') {
+                        window.location.href = 'edit_student.php?id=' + adminPendingArgs;
+                    } else if (adminPendingAction === 'reset') {
+                        if (typeof openResetModal === 'function') openResetModal(adminPendingArgs);
+                    } else if (adminPendingAction === 'export') {
+                        if (typeof exportToExcel === 'function') exportToExcel();
+                    }
+                } else {
+                    msg.innerHTML = '<span class="text-danger"><i class="fas fa-exclamation-circle"></i> ' + data.message + '</span>';
+                }
+            })
+            .catch(function() {
+                msg.innerHTML = '<span class="text-danger">' + "\u09b8\u09be\u09b0\u09cd\u09ad\u09be\u09b0 \u09a4\u09cd\u09b0\u09c1\u099f\u09bf" + '</span>';
+            })
+            .finally(function() {
+                btn.disabled = false;
+                btn.innerHTML = "\u09a8\u09bf\u09b6\u09cd\u099a\u09bf\u09a4 \u0995\u09b0\u09c1\u09a8";
+            });
+        });
+    }
+
+    // Clean up password input from DOM when modal is closed
+    var pwModalEl = document.getElementById('adminPasswordModal');
+    if (pwModalEl) {
+        pwModalEl.addEventListener('hidden.bs.modal', function () {
+            var container = document.getElementById('adminPasswordInputContainer');
+            if (container) container.innerHTML = '';
+            var msg = document.getElementById('adminPasswordMessage');
+            if (msg) msg.innerHTML = '';
+        });
+    }
+});
+</script>
+
+<!-- Universal Anti-Autofill for Search Bars and Non-Login Inputs -->
+<script>
+(function() {
+    function sanitizeNonLoginInputs() {
+        var selectors = [
+            'input[type="search"]',
+            'input[name*="search" i]',
+            'input[id*="search" i]',
+            'input[class*="search" i]',
+            'input[placeholder*="search" i]',
+            'input[placeholder*="খুঁজুন" i]',
+            'input[placeholder*="অনুসন্ধান" i]',
+            '.dataTables_filter input',
+            '#floating-ai-input',
+            '#ai-chat-input',
+            '#aiInput',
+            '.floating-ai-input input',
+            '[data-no-autofill="true"]'
+        ];
+        
+        var inputs = document.querySelectorAll(selectors.join(','));
+        inputs.forEach(function(el) {
+            // Never touch actual login or password fields
+            if (el.type === 'password' || el.name === 'username' || el.name === 'password' || (el.form && el.form.action && el.form.action.indexOf('login') !== -1)) {
+                return;
+            }
+            if (el.getAttribute('autocomplete') !== 'off') el.setAttribute('autocomplete', 'off');
+            el.setAttribute('autocorrect', 'off');
+            el.setAttribute('autocapitalize', 'off');
+            el.setAttribute('spellcheck', 'false');
+            el.setAttribute('data-lpignore', 'true');
+            el.setAttribute('data-1p-ignore', 'true');
+            el.setAttribute('data-bwignore', 'true');
+            el.setAttribute('data-form-type', 'other');
+            el.setAttribute('aria-autocomplete', 'none');
+            if (!el.getAttribute('role')) el.setAttribute('role', 'searchbox');
+        });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', sanitizeNonLoginInputs);
+    } else {
+        sanitizeNonLoginInputs();
+    }
+
+    if (window.MutationObserver) {
+        var obs = new MutationObserver(function() {
+            sanitizeNonLoginInputs();
+        });
+        obs.observe(document.body || document.documentElement, { childList: true, subtree: true });
+    }
+})();
+</script>
+
+
+
+</body>
+</html>

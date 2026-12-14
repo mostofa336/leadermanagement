@@ -1,0 +1,6 @@
+{
+  "name": "LEADER MANAGEMENT",
+  "description": "LEADER MANAGEMENT - Modern Cloud Madrasa & Institution Management ERP System",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

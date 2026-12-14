@@ -1,0 +1,423 @@
+/* --- Root Variables for Bangladesh Theme --- */
+:root {
+    --primary-green: #006a4e; /* Deep green from the flag */
+    --primary-red: #f42a41;   /* Vibrant red from the flag */
+    --light-bg: #f5f9f8;      /* A very light green-tinted white */
+    --secondary-color: #495057;
+    --border-color: #dee2e6;
+    --font-family: 'Hind Siliguri', sans-serif;
+    --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --border-radius: 0.5rem;
+}
+
+/* --- General Body and Typography --- */
+body {
+    font-family: var(--font-family);
+    background: linear-gradient(135deg, #f5f9f8 0%, #eef5f3 100%);
+    color: #343a40;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+#page-container {
+    flex: 1 0 auto;
+    padding: 1.5rem;
+    animation: fadeIn 0.6s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Green Header Bar --- */
+.top-bar {
+    background-color: var(--primary-green);
+    color: white;
+    padding-top: 0.5rem !important;
+    padding-bottom: 0.5rem !important;
+}
+.top-bar .container-fluid {
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+    min-height: 48px !important;
+    gap: 0.5rem !important;
+}
+/* Red Menu Button Icon */
+.menu-btn {
+    font-size: 1.3rem;
+    margin-right: 0.5rem;
+    color: var(--primary-red); /* Changed to red as requested */
+    background: none;
+    border: none;
+    transition: transform 0.2s ease;
+}
+.menu-btn:hover {
+    transform: scale(1.1);
+}
+.navbar-brand {
+    font-size: 1.2rem !important;
+    margin-left: 0.5rem !important;
+    margin-right: 0.5rem !important;
+}
+
+/* --- Green Off-Canvas Side Menu Styling --- */
+.offcanvas {
+    background-color: var(--primary-green); /* Changed to green */
+}
+.offcanvas .offcanvas-header {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+.offcanvas .nav-link {
+    color: rgba(255, 255, 255, 0.8); /* White text as requested */
+    font-size: 1.1rem;
+    padding: 0.75rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    border-radius: var(--border-radius);
+    transition: all 0.2s ease-in-out;
+}
+.offcanvas .nav-link:hover, .offcanvas .nav-link.active {
+    background-color: rgba(0, 0, 0, 0.2);
+    color: white;
+}
+.offcanvas .nav-link .fa-fw {
+    width: 1.25em;
+}
+
+/* --- Dashboard Card Header Theming --- */
+.card-header-themed {
+    background-color: #006a4e; /* Site's primary green color */
+    color: #ffffff;
+    border-bottom: 3px solid rgba(0, 0, 0, 0.1);
+}
+
+.card-header-themed h5 {
+    font-weight: 600; /* Make the header text slightly bolder */
+}
+
+.card-header-themed .btn-outline-primary {
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.7);
+}
+.card-header-themed .btn-outline-primary:hover {
+    background-color: #ffffff;
+    color: #006a4e;
+}
+
+/* --- Dashboard Stat Card Styling (Unchanged) --- */
+.stat-card {
+    background-color: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+.stat-card .stat-icon {
+    font-size: 2.5rem;
+    width: 60px;
+    height: 60px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    color: white;
+}
+/* ... other stat card styles ... */
+.icon-green { background-color: var(--primary-green); }
+.icon-red { background-color: var(--primary-red); }
+
+/* Stat card background variants */
+.bg-stat-success { background-color: #d4edda; border-left: 4px solid #28a745; }
+.bg-stat-primary { background-color: #d1ecf1; border-left: 4px solid #17a2b8; }
+.bg-stat-info { background-color: #d1ecf1; border-left: 4px solid #17a2b8; }
+.bg-stat-warning { background-color: #fff3cd; border-left: 4px solid #ffc107; }
+.bg-stat-danger { background-color: #f8d7da; border-left: 4px solid #dc3545; }
+
+/* --- Red Footer --- */
+.footer {
+    flex-shrink: 0;
+    background-color: var(--primary-red); /* Changed to red */
+    color: white;
+}
+
+/* Add or update for red bottom borders */
+.footer, .admit-footer, .card-footer, .bottom-bar, .border-bottom-red {
+    border-bottom: 3px solid #f42a41 !important;
+}
+
+/* If you want to override any default border-bottoms for bottom areas, add this utility class */
+
+/* --- Calendar Styles --- */
+.calendar-table {
+    font-size: 0.9rem;
+}
+
+.calendar-day {
+    height: 80px;
+    vertical-align: top;
+    padding: 4px;
+    position: relative;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.calendar-day:hover {
+    background-color: #f8f9fa;
+}
+
+.calendar-day-number {
+    font-weight: bold;
+    font-size: 1.1rem;
+    margin-bottom: 2px;
+}
+
+.calendar-status {
+    font-size: 0.7rem;
+    font-weight: 500;
+    text-align: center;
+    padding: 1px 2px;
+    border-radius: 2px;
+    margin-top: 2px;
+}
+
+.calendar-present {
+    background-color: #d4edda;
+    border: 2px solid #28a745;
+}
+
+.calendar-present .calendar-status {
+    background-color: #28a745;
+    color: white;
+}
+
+.calendar-absent {
+    background-color: #f8d7da;
+    border: 2px solid #dc3545;
+}
+
+.calendar-absent .calendar-status {
+    background-color: #dc3545;
+    color: white;
+}
+
+.calendar-late {
+    background-color: #fff3cd;
+    border: 2px solid #ffc107;
+}
+
+.calendar-late .calendar-status {
+    background-color: #ffc107;
+    color: #212529;
+}
+
+.calendar-holiday {
+    background-color: #343a40;
+    border: 2px solid #000;
+    color: white;
+}
+
+.calendar-holiday .calendar-day-number {
+    color: white;
+}
+
+.calendar-holiday .calendar-status {
+    background-color: #000;
+    color: white;
+}
+
+.calendar-today {
+    border: 3px solid #007bff !important;
+    font-weight: bold;
+}
+
+.calendar-empty {
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+}
+
+.calendar-summary-item {
+    padding: 10px;
+}
+
+.calendar-summary-number {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.calendar-summary-label {
+    font-size: 0.9rem;
+    color: #6c757d;
+}
+
+/* --- Offcanvas Scroll Fix for Mobile/Desktop --- */
+.offcanvas-body {
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: thin;
+    scrollbar-color: #00824a #e0e0e0;
+    max-height: 100vh;
+}
+
+/* Always show scrollbar on desktop */
+@media (min-width: 768px) {
+  .offcanvas-body {
+    overflow-y: scroll !important;
+  }
+}
+
+/* Tab Styling for view_my_profile.php */
+.nav-tabs .nav-link {
+    color: white; /* Default text color for inactive tabs */
+    border: 1px solid var(--primary-green);
+    border-bottom: none;
+    background-color: var(--primary-green); /* Primary green background for all tabs */
+    margin-right: 2px;
+    border-top-left-radius: var(--border-radius);
+    border-top-right-radius: var(--border-radius);
+    transition: all 0.2s ease-in-out;
+}
+
+.nav-tabs .nav-link:hover {
+    color: white;
+    background-color: var(--primary-green); /* Primary green on hover */
+    border-color: var(--primary-green);
+    opacity: 0.9; /* Slightly dim on hover for visual feedback */
+}
+
+.nav-tabs .nav-link.active {
+    color: white; /* White text for active tab */
+    background-color: var(--primary-green); /* Primary green for active tab */
+    border-color: var(--primary-green);
+    font-weight: bold;
+}
+
+/* --- Premium Design Utilities --- */
+.premium-card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 1.25rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+}
+
+.premium-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+}
+
+.page-header-premium {
+    background: white;
+    padding: 1.5rem 2rem;
+    border-radius: 1rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+    border-left: 5px solid var(--primary-green);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.page-header-premium h2 {
+    margin: 0;
+    font-weight: 700;
+    color: var(--primary-green);
+    font-size: 1.5rem;
+}
+
+/* Premium Buttons */
+.btn-premium {
+    background: var(--primary-green);
+    color: white;
+    border: none;
+    padding: 0.6rem 1.5rem;
+    border-radius: 50px;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(0, 106, 78, 0.2);
+    transition: all 0.3s ease;
+}
+
+.btn-premium:hover {
+    background: #00824a;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 106, 78, 0.3);
+    color: white;
+}
+
+/* Premium Inputs */
+.form-control-premium {
+    border: 1px solid #e0e0e0;
+    padding: 0.75rem 1.2rem;
+    border-radius: 0.8rem;
+    transition: all 0.2s;
+    background-color: #fafafa;
+}
+
+.form-control-premium:focus {
+    background-color: white;
+    border-color: var(--primary-green);
+    box-shadow: 0 0 0 4px rgba(0, 106, 78, 0.1);
+    outline: none;
+}
+
+/* --- Premium Executive Crimson Footer Styling --- */
+.bg-premium-footer {
+    background: linear-gradient(135deg, #881337 0%, #be123c 52%, #e11d48 100%);
+    box-shadow: 0 -10px 32px rgba(136, 19, 55, 0.16);
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 24px 24px 0 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.social-icon {
+    width: 36px;
+    height: 36px;
+    background: rgba(255, 255, 255, 0.1);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: white;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.social-icon:hover {
+    background: white;
+    color: var(--primary-red);
+    transform: translateY(-3px);
+}
+
+.footer-links a {
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    transition: all 0.2s;
+    display: inline-block;
+}
+
+.footer-links a:hover {
+    color: white;
+    transform: translateX(5px);
+}
+
+.contact-icon {
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+}
+
+.fw-500 { font-weight: 500; }
+.text-white-50 { color: rgba(255, 255, 255, 0.5) !important; }

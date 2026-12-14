@@ -1,0 +1,2619 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>মাদ্রাসা রেজিস্ট্রেশন | LEADER MANAGEMENT</title>
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="/signup_madrasa.php">
+    <link rel="icon" type="image/png" sizes="192x192" href="/pwa-192x192.png">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #047857;
+            --primary-dark: #064e3b;
+            --secondary-color: #e11d48;
+            --accent-color: #0d9488;
+            --dark-color: #0f172a;
+            --slate-muted: #64748b;
+            --light-color: #f8fafc;
+            --border-subtle: #e2e8f0;
+            --gradient-primary: linear-gradient(135deg, #064e3b 0%, #047857 55%, #0d9488 100%);
+            --gradient-accent: linear-gradient(135deg, #059669 0%, #10b981 100%);
+            --box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+            --input-focus-shadow: 0 0 0 4px rgba(4, 120, 87, 0.14);
+        }
+
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+            background:
+                radial-gradient(circle at 90% 10%, rgba(16, 185, 129, 0.09) 0%, transparent 40%),
+                radial-gradient(circle at 10% 85%, rgba(13, 148, 136, 0.08) 0%, transparent 40%),
+                #f8fafc;
+            color: var(--dark-color);
+            overflow-x: hidden;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* Top Utility Bar */
+        .lp-topbar {
+            background: linear-gradient(90deg, #064e3b 0%, #047857 50%, #0f766e 100%);
+            color: rgba(255, 255, 255, 0.92);
+            font-size: 0.84rem;
+            padding: 7px 0;
+        }
+        .lp-topbar a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* Glass Navbar */
+        .navbar-glass {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border-subtle);
+            box-shadow: 0 4px 24px rgba(15, 23, 42, 0.04);
+            padding: 11px 0;
+            transition: all 0.3s ease;
+        }
+        .navbar-brand {
+            font-weight: 800;
+            color: var(--primary-dark) !important;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .nav-link {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #334155 !important;
+            padding: 7px 14px !important;
+            border-radius: 999px;
+            transition: all 0.2s ease;
+        }
+        .nav-link:hover {
+            color: var(--primary-color) !important;
+            background: #f0fdf4;
+        }
+
+        .btn-custom-outline {
+            border: 1.8px solid var(--primary-color);
+            color: var(--primary-color);
+            font-weight: 700;
+            border-radius: 999px;
+            padding: 8px 22px;
+            transition: all 0.25s ease;
+        }
+        .btn-custom-outline:hover {
+            background: var(--primary-color);
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+        .btn-custom-solid {
+            background: var(--gradient-primary);
+            color: #ffffff !important;
+            font-weight: 700;
+            border-radius: 999px;
+            padding: 9px 26px;
+            border: none;
+            transition: all 0.25s ease;
+            box-shadow: 0 6px 18px rgba(4, 120, 87, 0.25);
+        }
+
+        /* Executive Hero Header */
+        .signup-hero {
+            padding: 2.5rem 0 1.75rem;
+            text-align: center;
+        }
+        .signup-hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #ffffff;
+            border: 1px solid #a7f3d0;
+            color: var(--primary-dark);
+            padding: 6px 16px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 12px rgba(4, 120, 87, 0.08);
+        }
+        .hero-title {
+            font-weight: 800;
+            font-size: clamp(2rem, 4vw, 2.75rem);
+            color: var(--dark-color);
+            margin-bottom: 0.65rem;
+            letter-spacing: -0.4px;
+        }
+        .signup-hero p {
+            color: var(--slate-muted);
+            font-size: 1.08rem;
+            max-width: 640px;
+            margin: 0 auto 1.6rem;
+        }
+
+        /* 3-Step Visual Progress Strip */
+        .signup-steps-bar {
+            display: inline-flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: #ffffff;
+            border: 1px solid var(--border-subtle);
+            border-radius: 999px;
+            padding: 8px 18px;
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+        }
+        .step-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #64748b;
+            padding: 6px 14px;
+            border-radius: 999px;
+            transition: all 0.25s ease;
+        }
+        .step-chip .step-num {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: #e2e8f0;
+            color: #475569;
+            font-size: 0.78rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+        }
+        .step-chip.step-active {
+            background: #ecfdf5;
+            color: var(--primary-dark);
+            border: 1.5px solid #6ee7b7;
+            box-shadow: 0 4px 12px rgba(4, 120, 87, 0.12);
+        }
+        .step-chip.step-active .step-num {
+            background: var(--gradient-primary);
+            color: #ffffff;
+        }
+        .step-chip.step-done {
+            background: #f0fdf4;
+            color: #047857;
+        }
+        .step-chip.step-done .step-num {
+            background: #10b981;
+            color: #ffffff;
+        }
+        .wizard-stage-card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 2.75rem 2.25rem;
+            border: 1px solid var(--border-subtle);
+            box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+            max-width: 760px;
+            margin: 0 auto 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .wizard-stage-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient-primary);
+        }
+        .wizard-icon-circle {
+            width: 84px;
+            height: 84px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.4rem;
+            margin: 0 auto 1.4rem;
+        }
+        .info-summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 18px;
+            padding: 1.35rem;
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+        .info-summary-item .lbl {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #64748b;
+            text-transform: uppercase;
+            margin-bottom: 2px;
+        }
+        .info-summary-item .val {
+            font-size: 1.02rem;
+            font-weight: 800;
+            color: #0f172a;
+            word-break: break-word;
+        }
+        .step-divider {
+            color: #cbd5e1;
+            font-size: 0.8rem;
+        }
+
+        /* Main Form Container & Section Cards */
+        .signup-container {
+            max-width: 1120px;
+            margin: 0 auto 5rem;
+            padding: 0 1rem;
+        }
+        .form-section {
+            background: #ffffff;
+            border-radius: 22px;
+            padding: 2.25rem;
+            margin-bottom: 1.75rem;
+            border: 1px solid var(--border-subtle);
+            box-shadow: var(--box-shadow);
+            position: relative;
+            overflow: hidden;
+        }
+        .form-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient-primary);
+        }
+        .form-section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 1.75rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        .form-section-title {
+            font-weight: 800;
+            color: var(--dark-color);
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-size: 1.32rem;
+        }
+        .form-section-title span.icon-box {
+            background: var(--gradient-primary);
+            color: #ffffff;
+            width: 44px;
+            height: 44px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 13px;
+            font-size: 1.15rem;
+            box-shadow: 0 6px 14px rgba(4, 120, 87, 0.2);
+            flex-shrink: 0;
+        }
+        .section-step-tag {
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            padding: 4px 12px;
+            border-radius: 999px;
+        }
+
+        /* Form Inputs & Live Availability Badges */
+        .form-label-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 0.5rem;
+        }
+        .form-label {
+            font-weight: 700;
+            color: #1e293b;
+            font-size: 0.94rem;
+            margin-bottom: 0.5rem;
+        }
+        .form-label-row .form-label {
+            margin-bottom: 0;
+        }
+        .input-group {
+            border-radius: 13px;
+            overflow: hidden;
+            border: 1.8px solid #cbd5e1;
+            transition: all 0.22s ease;
+            background: #ffffff;
+        }
+        .input-group:focus-within {
+            border-color: var(--primary-color);
+            box-shadow: var(--input-focus-shadow);
+        }
+        .input-group.is-avail-valid {
+            border-color: #10b981;
+            background: #f0fdf4;
+        }
+        .input-group.is-avail-invalid {
+            border-color: #e11d48;
+            background: #fff1f2;
+        }
+        .input-group-text {
+            background: #f8fafc;
+            border: none;
+            border-right: 1px solid #e2e8f0;
+            color: #475569;
+            padding: 0 1rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+        .form-control {
+            border: none;
+            padding: 0.78rem 1rem;
+            background: #ffffff;
+            font-size: 0.96rem;
+            color: var(--dark-color);
+        }
+        .form-control:focus {
+            box-shadow: none;
+            background: #ffffff;
+        }
+
+        /* Live Availability Status Pill */
+        .avail-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            padding: 2px 10px;
+            border-radius: 999px;
+            transition: all 0.2s ease;
+        }
+        .avail-pill.avail-checking {
+            background: #f1f5f9;
+            color: #475569;
+            border: 1px solid #cbd5e1;
+        }
+        .avail-pill.avail-ok {
+            background: #ecfdf5;
+            color: #047857;
+            border: 1px solid #6ee7b7;
+        }
+        .avail-pill.avail-taken {
+            background: #fff1f2;
+            color: #be123c;
+            border: 1px solid #fda4af;
+        }
+        .field-feedback {
+            font-size: 0.82rem;
+            font-weight: 600;
+            margin-top: 6px;
+            min-height: 20px;
+        }
+
+        /* Direct Interactive Package Selection Cards */
+        .pkg-select-card {
+            border: 2px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 1.6rem 1.4rem;
+            cursor: pointer;
+            transition: all 0.28s ease;
+            position: relative;
+            background: #ffffff;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            user-select: none;
+        }
+        .pkg-select-card:hover {
+            transform: translateY(-5px);
+            border-color: #6ee7b7;
+            box-shadow: 0 16px 36px rgba(4, 120, 87, 0.1);
+        }
+        .pkg-select-card.selected {
+            border-color: var(--primary-color);
+            background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 38%);
+            box-shadow: 0 18px 42px rgba(4, 120, 87, 0.16);
+        }
+        .pkg-radio-indicator {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            border: 2px solid #cbd5e1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: transparent;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+        .pkg-select-card.selected .pkg-radio-indicator {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+            color: #ffffff;
+            box-shadow: 0 4px 10px rgba(4, 120, 87, 0.3);
+        }
+        .pkg-popular-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            color: #ffffff;
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+        .pkg-card-title {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--dark-color);
+            margin-bottom: 4px;
+        }
+        .pkg-price-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 12px 14px;
+            margin: 12px 0 14px;
+            text-align: center;
+        }
+        .pkg-select-card.selected .pkg-price-box {
+            background: #ecfdf5;
+            border-color: #a7f3d0;
+        }
+        .pkg-price-main {
+            font-size: 1.95rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+            line-height: 1.1;
+        }
+        .pkg-price-unit {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--slate-muted);
+        }
+        .pkg-limit-list {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 14px;
+        }
+        .pkg-limit-list li {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-size: 0.9rem;
+            color: #334155;
+            margin-bottom: 9px;
+        }
+        .pkg-limit-list li i {
+            color: var(--primary-color);
+        }
+        .pkg-select-btn {
+            margin-top: auto;
+            width: 100%;
+            padding: 9px 14px;
+            border-radius: 999px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            text-align: center;
+            border: 1.5px solid #cbd5e1;
+            background: #ffffff;
+            color: #334155;
+            transition: all 0.2s ease;
+        }
+        .pkg-select-card.selected .pkg-select-btn {
+            background: var(--gradient-primary);
+            color: #ffffff;
+            border-color: transparent;
+        }
+
+        /* Collapsible Module Matrix inside Package Card */
+        .pkg-module-toggle {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            background: none;
+            border: none;
+            padding: 4px 0;
+            margin-bottom: 10px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+        }
+        .pkg-module-drawer {
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            transition: max-height 0.35s ease, opacity 0.25s ease;
+        }
+        .pkg-module-drawer.open {
+            max-height: 520px;
+            opacity: 1;
+            margin-bottom: 12px;
+        }
+
+        /* Selected Package Summary Bar & Submit Button */
+        .selected-pkg-summary {
+            background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%);
+            border: 1.5px solid #6ee7b7;
+            border-radius: 18px;
+            padding: 1.1rem 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 1.5rem;
+        }
+        .btn-signup {
+            background: var(--gradient-primary);
+            border: none;
+            color: #fff !important;
+            padding: 1.15rem 2rem;
+            border-radius: 16px;
+            font-weight: 800;
+            font-size: 1.22rem;
+            width: 100%;
+            transition: all 0.3s ease;
+            box-shadow: 0 14px 32px rgba(4, 120, 87, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+        .btn-signup:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px rgba(4, 120, 87, 0.34);
+        }
+        .btn-signup:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+        @media (max-width: 768px) {
+            .form-section {
+                padding: 1.5rem 1.15rem;
+            }
+            .signup-steps-bar {
+                border-radius: 18px;
+                padding: 10px;
+            }
+        }
+
+        /* Registration Tutorial Video Card */
+        .signup-tutorial-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 60%, #ecfdf5 100%);
+            border: 1.5px solid #a7f3d0;
+            border-radius: 22px;
+            padding: 1.5rem 1.75rem;
+            margin-bottom: 1.75rem;
+            box-shadow: 0 12px 32px rgba(4, 120, 87, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+        .signup-tutorial-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #e11d48 0%, #047857 55%, #10b981 100%);
+        }
+        .tutorial-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: #fff1f2;
+            color: #be123c;
+            border: 1px solid #fecdd3;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            margin-bottom: 0.65rem;
+        }
+        .tutorial-title {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--dark-color);
+            margin-bottom: 0.45rem;
+            line-height: 1.35;
+        }
+        .tutorial-desc {
+            font-size: 0.92rem;
+            color: #475569;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+        .tutorial-video-shell {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border-radius: 16px;
+            overflow: hidden;
+            background: #0f172a;
+            box-shadow: 0 14px 30px rgba(15, 23, 42, 0.18);
+            border: 2px solid rgba(255, 255, 255, 0.9);
+            cursor: pointer;
+        }
+        .tutorial-video-shell img.tutorial-thumb {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.35s ease, filter 0.35s ease;
+        }
+        .tutorial-video-shell:hover img.tutorial-thumb {
+            transform: scale(1.04);
+            filter: brightness(0.88);
+        }
+        .tutorial-video-scrim {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(15, 23, 42, 0.12) 0%, rgba(15, 23, 42, 0.58) 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: background 0.25s ease;
+        }
+        .tutorial-play-btn {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            border: none;
+            background: linear-gradient(135deg, #e11d48 0%, #dc2626 100%);
+            color: #ffffff;
+            font-size: 1.45rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding-left: 4px;
+            box-shadow: 0 10px 26px rgba(225, 29, 72, 0.45);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            animation: tutPulse 2.2s infinite;
+        }
+        .tutorial-video-shell:hover .tutorial-play-btn {
+            transform: scale(1.09);
+            box-shadow: 0 14px 32px rgba(225, 29, 72, 0.6);
+        }
+        @keyframes tutPulse {
+            0% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.55); }
+            70% { box-shadow: 0 0 0 14px rgba(225, 29, 72, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0); }
+        }
+        .tutorial-play-caption {
+            background: rgba(15, 23, 42, 0.78);
+            backdrop-filter: blur(4px);
+            color: #ffffff;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 4px 13px;
+            border-radius: 999px;
+            letter-spacing: 0.01em;
+        }
+        .tutorial-video-shell iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            display: block;
+        }
+        .btn-tutorial-play {
+            background: linear-gradient(135deg, #e11d48 0%, #be123c 100%);
+            color: #ffffff;
+            border: none;
+            border-radius: 999px;
+            padding: 9px 20px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 6px 18px rgba(225, 29, 72, 0.25);
+            transition: all 0.22s ease;
+        }
+        .btn-tutorial-play:hover {
+            color: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 22px rgba(225, 29, 72, 0.35);
+        }
+        .btn-tutorial-expand {
+            background: #ffffff;
+            color: var(--primary-dark);
+            border: 1.5px solid #a7f3d0;
+            border-radius: 999px;
+            padding: 8px 16px;
+            font-weight: 700;
+            font-size: 0.86rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            transition: all 0.22s ease;
+        }
+        .btn-tutorial-expand:hover {
+            background: #ecfdf5;
+            border-color: var(--primary-color);
+            color: var(--primary-dark);
+        }
+        @media (max-width: 768px) {
+            .signup-tutorial-card {
+                padding: 1.25rem 1.15rem;
+            }
+            .tutorial-title {
+                font-size: 1.1rem;
+            }
+            .tutorial-play-btn {
+                width: 54px;
+                height: 54px;
+                font-size: 1.2rem;
+            }
+        }
+
+        /* Floating WhatsApp Support Button (matches landing.php) */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 56px;
+            height: 56px;
+            background-color: #25d366;
+            color: #FFF;
+            border-radius: 50%;
+            text-align: center;
+            font-size: 28px;
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.35);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .whatsapp-float:hover {
+            color: #FFF;
+            transform: scale(1.08);
+            box-shadow: 0 10px 26px rgba(37, 211, 102, 0.48);
+        }
+        @media (max-width: 576px) {
+            .whatsapp-float {
+                right: 18px;
+                bottom: 20px;
+                width: 50px;
+                height: 50px;
+                font-size: 24px;
+            }
+        }
+    </style>
+    <!-- Google Analytics & Google Tag Manager -->
+    <!-- Preconnect to Analytics & Marketing CDNs (Performance Optimization) -->
+<link rel="preconnect" href="https://connect.facebook.net">
+
+<!-- Google Analytics (GA4) & Google Tag Manager (GTM) -->
+
+<!-- End Google Analytics & Tag Manager -->
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1494051442617466');
+fbq('track', 'PageView');
+</script>
+<!-- End Meta Pixel Code -->
+    <link rel="manifest" href="/manifest.json">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="LEADER ERP">
+    <meta name="theme-color" content="#047857">
+</head>
+
+<body>
+    <!-- Meta Pixel (noscript) -->
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1494051442617466&ev=PageView&noscript=1"
+alt="" /></noscript>
+<!-- End Meta Pixel (noscript) -->
+
+    <!-- Top Utility Bar -->
+    <div class="lp-topbar">
+        <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <div>
+                <i class="fas fa-mosque text-warning me-1"></i> কওমী ও আলিয়া মাদ্রাসার পূর্ণাঙ্গ ক্লাউড অটোমেশন            </div>
+            <div class="d-flex align-items-center gap-3">
+                <a href="tel:+8801708038157"><i class="fas fa-phone-alt text-warning me-1"></i> +880 1708038157</a>
+                <a href="/"><i class="fas fa-home me-1"></i> হোমপেজ</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sticky Glass Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-glass sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <img src="/assets/login-logo.png" alt="LEADER MANAGEMENT লোগো" width="38" height="38"
+                    class="d-inline-block align-top rounded-3 shadow-sm">
+                <span>LEADER <span style="color: var(--primary-color)">MANAGEMENT</span></span>
+            </a>
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+                    <li class="nav-item"><a class="nav-link" href="/#features">ফিচারসমূহ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/#download-app">মোবাইল অ্যাপ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/#pricing">প্যাকেজ</a></li>
+                    
+                    <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                        <a href="/login.php" class="btn btn-custom-outline w-100"><i class="fas fa-sign-in-alt me-1"></i> লগইন</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Header & Step Strip -->
+    <div class="container">
+        <div class="signup-hero">
+            <div class="signup-hero-badge">
+                <i class="fas fa-shield-alt text-success"></i>
+                <span>দ্রুত ও নিরাপদ অনলাইন মাদ্রাসা নিবন্ধন</span>
+            </div>
+            <h1 class="hero-title">নতুন মাদ্রাসা রেজিস্ট্রেশন</h1>
+            <p>আপনার মাদ্রাসার তথ্য, অ্যাডমিন ইউজারনেম এবং পছন্দের প্যাকেজ নির্বাচন করে নিবন্ধন সম্পন্ন করুন।</p>
+
+            <div class="signup-steps-bar">
+                <span class="step-chip step-active">
+                    <span class="step-num">১</span>
+                    ১ম ধাপ: নিবন্ধন ফরম সাবমিট                </span>
+                <i class="fas fa-chevron-right step-divider"></i>
+                <span class="step-chip ">
+                    <span class="step-num">২</span>
+                    ২য় ধাপ: ইনস্ট্যান্ট অ্যাক্টিভেশন পেমেন্ট                </span>
+                <i class="fas fa-chevron-right step-divider"></i>
+                <span class="step-chip ">
+                    <span class="step-num">৩</span>
+                    ৩য় ধাপ: অ্যাকাউন্ট অ্যাক্টিভ ও কনফার্মেশন                </span>
+            </div>
+        </div>
+    </div>
+
+    <div class="container signup-container">
+        
+                <!-- Registration Video Tutorial Card -->
+        
+
+        <form action="/process_signup.php" method="POST" id="signupForm" novalidate>
+            <input type="hidden" name="csrf_token" value="4da08798de21c28630581f84bbb81c7f5c78bf29767fb5a28170c3da581a3133">            <input type="hidden" name="action" value="submit_step1">
+
+            <!-- STEP 1: Madrasa Basic Info -->
+            <div class="form-section">
+                <div class="form-section-header">
+                    <h3 class="form-section-title">
+                        <span class="icon-box"><i class="fas fa-mosque"></i></span>
+                        <span>মাদ্রাসার মৌলিক তথ্য</span>
+                    </h3>
+                    <span class="section-step-tag">ধাপ ০১ / ০৩</span>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <label class="form-label" for="madrasa_name">মাদ্রাসার পূর্ণ নাম <span class="text-danger">*</span></label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-university text-success"></i></span>
+                            <input type="text" name="madrasa_name" id="madrasa_name" class="form-control" oninput="if(window.handleMadrasaNameInput)window.handleMadrasaNameInput(this)"
+                                placeholder="যেমন: আল-ফারুক ইসলামিয়া মাদ্রাসা" required>
+                        </div>
+                        <div class="field-feedback text-muted small">মাদ্রাসার অফিশিয়াল নাম লিখুন</div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="form-label-row">
+                            <label class="form-label" for="slug">মাদ্রাসার ইউনিক ইউআরএল স্ল্যাগ (Slug) <span class="text-danger">*</span></label>
+                            <span id="slugStatusPill" class="avail-pill d-none"></span>
+                        </div>
+                        <div class="input-group" id="slugInputGroup">
+                            <span class="input-group-text">/portal/</span>
+                            <input type="text" name="slug" id="slug" class="form-control" oninput="if(window.handleSlugInput)window.handleSlugInput(this)"
+                                placeholder="যেমন: al-farooq-madrasa" autocomplete="off" required>
+                            <button class="btn btn-light border-start px-3 fw-bold text-success" type="button" id="checkSlugBtn" onclick="if(window.checkSlugAvailability)window.checkSlugAvailability()">
+                                <i class="fas fa-search me-1"></i>যাচাই                            </button>
+                        </div>
+                        <div id="slugFeedback" class="field-feedback text-muted">
+                            <i class="fas fa-info-circle me-1"></i>ইংরেজি ছোট হাতের অক্ষর, সংখ্যা ও হাইফেন (-) ব্যবহার করুন                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label" for="phone">অফিসিয়াল ফোন নম্বর <span class="text-danger">*</span></label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-phone-alt text-success"></i></span>
+                            <input type="text" name="phone" id="phone" class="form-control"
+                                placeholder="যেমন: 017xxxxxxxx" required>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label" for="whatsapp_number">অ্যাডমিন হোয়াটসঅ্যাপ নম্বর <span class="text-danger">*</span></label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fab fa-whatsapp text-success"></i></span>
+                            <input type="text" name="whatsapp_number" id="whatsapp_number" class="form-control"
+                                placeholder="যেমন: 017xxxxxxxx" required>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label" for="email">ইমেইল অ্যাড্রেস <span class="text-danger">*</span></label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-envelope text-success"></i></span>
+                            <input type="email" name="email" id="email" class="form-control" placeholder="info@madrasa.com" required>
+                        </div>
+                    </div>
+
+                                        <div class="col-md-4">
+                        <label class="form-label" for="country">দেশ নির্বাচন করুন (Country) <span class="text-danger">*</span></label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-globe-asia text-success"></i></span>
+                            <select name="country" id="country" class="form-select" onchange="if(window.handleCountryChange)window.handleCountryChange(this.value)" required>
+                                                                    <option value="BD" selected>বাংলাদেশ (Bangladesh)</option>
+                                                                    <option value="IN" >ভারত (India)</option>
+                                                                    <option value="PK" >পাকিস্তান (Pakistan)</option>
+                                                                    <option value="SA" >সৌদি আরব (Saudi Arabia)</option>
+                                                                    <option value="AE" >সংযুক্ত আরব আমিরাত (UAE)</option>
+                                                                    <option value="QA" >কাতার (Qatar)</option>
+                                                                    <option value="OM" >ওমান (Oman)</option>
+                                                                    <option value="KW" >কুয়েত (Kuwait)</option>
+                                                                    <option value="BH" >বাহরাইন (Bahrain)</option>
+                                                                    <option value="MY" >মালয়েশিয়া (Malaysia)</option>
+                                                                    <option value="SG" >সিঙ্গাপুর (Singapore)</option>
+                                                                    <option value="GB" >যুক্তরাজ্য (United Kingdom)</option>
+                                                                    <option value="US" >যুক্তরাষ্ট্র (United States)</option>
+                                                                    <option value="CA" >কানাডা (Canada)</option>
+                                                                    <option value="AU" >অস্ট্রেলিয়া (Australia)</option>
+                                                                    <option value="ZA" >দক্ষিণ আফ্রিকা (South Africa)</option>
+                                                                    <option value="OTHER" >অন্যান্য দেশ (Other Country)</option>
+                                                            </select>
+                        </div>
+                        <div class="field-feedback text-muted small">মাদ্রাসাটি কোন দেশে অবস্থিত তা নির্বাচন করুন</div>
+                    </div>
+
+                    <div class="col-md-8">
+                        <label class="form-label" for="address">মাদ্রাসার পূর্ণ ঠিকানা <span class="text-danger">*</span></label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-map-marker-alt text-success"></i></span>
+                            <textarea name="address" id="address" class="form-control" rows="2"
+                                placeholder="গ্রাম/মহল্লা, ডাকঘর, থানা/উপজেলা, জেলা" required></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 2: Admin Account Settings -->
+            <div class="form-section">
+                <div class="form-section-header">
+                    <h3 class="form-section-title">
+                        <span class="icon-box"><i class="fas fa-user-shield"></i></span>
+                        <span>অ্যাডমিন অ্যাকাউন্ট সেটিংস</span>
+                    </h3>
+                    <span class="section-step-tag">ধাপ ০২ / ০৩</span>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <label class="form-label" for="admin_name">অ্যাডমিনের নাম <span class="text-danger">*</span></label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-user-tie text-success"></i></span>
+                            <input type="text" name="admin_name" id="admin_name" class="form-control"
+                                placeholder="যেমন: মাওলানা আব্দুল্লাহ" required>
+                        </div>
+                        <div class="field-feedback text-muted small">মুহতামিম বা প্রধান অ্যাডমিনের নাম</div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="form-label-row">
+                            <label class="form-label" for="admin_username">লগইন ইউজারনেম (Username) <span class="text-danger">*</span></label>
+                            <span id="usernameStatusPill" class="avail-pill d-none"></span>
+                        </div>
+                        <div class="input-group" id="usernameInputGroup">
+                            <span class="input-group-text"><i class="fas fa-at text-success"></i></span>
+                            <input type="text" name="admin_username" id="admin_username" class="form-control" oninput="if(window.handleUsernameInput)window.handleUsernameInput(this)"
+                                placeholder="যেমন: alfarooq_admin" autocomplete="off" required>
+                            <button class="btn btn-light border-start px-3 fw-bold text-success" type="button" id="checkUsernameBtn" onclick="if(window.checkUsernameAvailability)window.checkUsernameAvailability()">
+                                <i class="fas fa-search me-1"></i>যাচাই                            </button>
+                        </div>
+                        <div id="usernameFeedback" class="field-feedback text-muted">
+                            <i class="fas fa-info-circle me-1"></i>লগইনের জন্য ইউনিক ইউজারনেম দিন (কোনো স্পেস ছাড়া)                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label" for="password">সিকিউর পাসওয়ার্ড <span class="text-danger">*</span></label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-lock text-success"></i></span>
+                            <input type="password" name="admin_password" id="password" class="form-control"
+                                placeholder="কমপক্ষে ৬ অক্ষরের শক্তিশালী পাসওয়ার্ড দিন" required>
+                            <button class="btn btn-light border-start px-3 text-secondary" type="button" onclick="togglePassword()">
+                                <i class="fas fa-eye" id="toggleIcon"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                                                <div class="d-flex justify-content-between align-items-center mb-1">
+                            <label class="form-label mb-0" for="referral_code">রেফারেল কোড (ঐচ্ছিক)</label>
+                            <span id="referralStatusPill" class="avail-pill d-none">
+                                                            </span>
+                        </div>
+                                                <div class="input-group " id="referralInputGroup">
+                            <span class="input-group-text"><i class="fas fa-gift text-warning"></i></span>
+                            <input type="text" name="referral_code" id="referral_code" class="form-control"
+                                oninput="if(window.handleReferralCodeInput)window.handleReferralCodeInput(this)"
+                                onkeydown="if(event.key==='Enter'){event.preventDefault();if(window.checkReferralCode)window.checkReferralCode();}"
+                                placeholder="যেমন: RMM11XY বা RSL12AB"
+                                value="" autocomplete="off">
+                            <button class="btn btn-light border-start px-3 fw-bold text-success" type="button" id="checkReferralBtn" onclick="if(window.checkReferralCode)window.checkReferralCode()">
+                                <i class="fas fa-search me-1"></i>যাচাই                            </button>
+                        </div>
+                        <input type="hidden" id="applied_referral_discount_percent" value="0">
+                        <div id="referralFeedback" class="field-feedback text-muted">
+                                                            <i class="fas fa-info-circle me-1"></i>রেফারেল কোড থাকলে লিখে "যাচাই" বাটনে ক্লিক করুন                                                    </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 3: মাদ্রাসার ধরণ ও পরিসর (Direct Package Selection with Prices) -->
+            <div class="form-section">
+                <div class="form-section-header">
+                    <div>
+                        <h3 class="form-section-title">
+                            <span class="icon-box"><i class="fas fa-credit-card"></i></span>
+                            <span>মাদ্রাসার ধরণ ও পরিসর (প্যাকেজ নির্বাচন করুন)</span>
+                        </h3>
+                        <p class="text-muted small mb-0 mt-1 ms-5 ps-2">
+                            আপনার মাদ্রাসার ছাত্র ও শিক্ষক সংখ্যা অনুযায়ী প্যাকেজ সিলেক্ট করে অনলাইন পেমেন্টের মাধ্যমে সরাসরি সক্রিয় করুন।                        </p>
+                    </div>
+                    <span class="section-step-tag">ধাপ ০৩ / ০৩</span>
+                </div>
+
+                                    <div class="alert alert-success border-0 rounded-4 d-flex align-items-center gap-3 p-3 mb-4 shadow-sm" style="background: #ecfdf5; border-left: 4px solid #10b981 !important;">
+                        <i class="fas fa-shield-alt text-success fs-3"></i>
+                        <div class="small text-dark">
+                            <strong>অনলাইন পেমেন্ট গেটওয়ে:</strong> বিকাশ, নগদ, রকেট অথবা যেকোনো কার্ডের মাধ্যমে নিরাপদ পেমেন্ট করে তাৎক্ষণিকভাবে আপনার মাদ্রাসার সাবস্ক্রিপশন সক্রিয় করুন।
+                        </div>
+                    </div>
+                
+                <!-- Hidden fields automatically synced from the selected package -->
+                <input type="hidden" name="student_range" id="student_range_input" value="">
+                <input type="hidden" name="teacher_range" id="teacher_range_input" value="">
+
+                <!-- Country Filter Bar above Packages (synced two-way with Step 1 Country) -->
+                <div class="p-3 rounded-4 border mb-4 d-flex flex-wrap align-items-center justify-content-between gap-3" style="background: #f8fafc;">
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="d-inline-flex align-items-center justify-content-center rounded-circle bg-success bg-opacity-10 text-success" style="width: 38px; height: 38px;">
+                            <i class="fas fa-globe"></i>
+                        </span>
+                        <div>
+                            <div class="fw-bold small text-dark">কান্ট্রি অনুযায়ী প্যাকেজ ফিল্টার</div>
+                            <div class="text-muted" style="font-size: 0.78rem;">বাংলাদেশের বাইরের প্রতিষ্ঠানের জন্য প্রিমিয়াম ও উচ্চতর প্যাকেজ প্রযোজ্য</div>
+                        </div>
+                    </div>
+                    <div style="min-width: 240px;">
+                        <select id="packageCountryFilter" class="form-select form-select-sm fw-semibold border-success border-opacity-50" onchange="if(window.handleCountryChange)window.handleCountryChange(this.value)" aria-label="দেশ নির্বাচন করুন (Country)">
+                                                            <option value="BD" selected>বাংলাদেশ (Bangladesh)</option>
+                                                            <option value="IN" >ভারত (India)</option>
+                                                            <option value="PK" >পাকিস্তান (Pakistan)</option>
+                                                            <option value="SA" >সৌদি আরব (Saudi Arabia)</option>
+                                                            <option value="AE" >সংযুক্ত আরব আমিরাত (UAE)</option>
+                                                            <option value="QA" >কাতার (Qatar)</option>
+                                                            <option value="OM" >ওমান (Oman)</option>
+                                                            <option value="KW" >কুয়েত (Kuwait)</option>
+                                                            <option value="BH" >বাহরাইন (Bahrain)</option>
+                                                            <option value="MY" >মালয়েশিয়া (Malaysia)</option>
+                                                            <option value="SG" >সিঙ্গাপুর (Singapore)</option>
+                                                            <option value="GB" >যুক্তরাজ্য (United Kingdom)</option>
+                                                            <option value="US" >যুক্তরাষ্ট্র (United States)</option>
+                                                            <option value="CA" >কানাডা (Canada)</option>
+                                                            <option value="AU" >অস্ট্রেলিয়া (Australia)</option>
+                                                            <option value="ZA" >দক্ষিণ আফ্রিকা (South Africa)</option>
+                                                            <option value="OTHER" >অন্যান্য দেশ (Other Country)</option>
+                                                    </select>
+                    </div>
+                </div>
+
+                <div id="intlPackageNotice" class="alert alert-info border-0 rounded-4 d-flex align-items-center gap-2 p-3 mb-4 d-none" style="background: #eff6ff; border-left: 4px solid #2563eb !important;">
+                    <i class="fas fa-info-circle text-primary fs-5"></i>
+                    <div class="small text-dark">
+                        <strong>আন্তর্জাতিক প্যাকেজ নীতিমালা:</strong>
+                        বাংলাদেশের বাইরের প্রতিষ্ঠানের জন্য মিনি ও স্ট্যান্ডার্ড প্যাকেজ প্রযোজ্য নয়। অনুগ্রহ করে নিচের যেকোনো প্রিমিয়াম বা উচ্চতর প্যাকেজ নির্বাচন করুন।                    </div>
+                </div>
+
+                                                        <div class="row g-4 mb-4" id="packageCardsGrid">
+                                                <div class="col-md-6 col-lg-4 pkg-card-col " data-bd-only="1">
+                            <div class="pkg-select-card " onclick="if(window.selectPackageCard)window.selectPackageCard(this, event)"
+                                 data-pkg-id="4"
+                                 data-bd-only="1"
+                                 data-pkg-name="মিনি প্যাকেজ"
+                                 data-pkg-price="0"
+                                 data-stu-limit="100"
+                                 data-tch-limit="5">
+                                <input type="radio" name="package_id" value="4" class="d-none pkg-radio-input"   required>
+
+                                <div class="d-flex align-items-start justify-content-between gap-2 mb-1">
+                                    <div>
+                                                                                <h4 class="pkg-card-title">মিনি প্যাকেজ</h4>
+                                    </div>
+                                    <span class="pkg-radio-indicator"><i class="fas fa-check" style="font-size: 0.78rem;"></i></span>
+                                </div>
+
+                                                                    <div class="text-muted small mb-1">ছোট মাদরাসার জন্য মিনি প্যাকেজ</div>
+                                
+                                <div class="pkg-price-box">
+                                    <div class="pkg-price-main">
+                                        ৳0                                        <span class="pkg-price-unit">/বছর</span>
+                                    </div>
+                                                                            <div class="small text-success fw-semibold mt-1">
+                                            (সম্পূর্ণ ফ্রি)                                        </div>
+                                                                    </div>
+
+                                <ul class="pkg-limit-list">
+                                    <li>
+                                        <i class="fas fa-user-graduate"></i>
+                                        <span>ছাত্র সংখ্যা: <strong>100 জন পর্যন্ত</strong></span>
+                                    </li>
+                                    <li>
+                                        <i class="fas fa-chalkboard-teacher"></i>
+                                        <span>শিক্ষক ও স্টাফ: <strong>5 জন পর্যন্ত</strong></span>
+                                    </li>
+                                    <li>
+                                        <i class="fas fa-shield-alt"></i>
+                                        <span>পূর্ণাঙ্গ ক্লাউড ডাটাবেস ও অটো ব্যাকআপ</span>
+                                    </li>
+                                    <li>
+                                        <i class="fas fa-headset"></i>
+                                        <span>২৪/৭ ফ্রি সাপোর্ট ও আপডেট</span>
+                                    </li>
+                                </ul>
+
+                                <!-- Collapsible Module Permissions -->
+                                <button type="button" class="pkg-module-toggle" data-drawer-target="pkg-drawer-4" onclick="if(window.toggleModuleDrawer)window.toggleModuleDrawer(this, event)">
+                                    <i class="fas fa-list-check"></i>
+                                    <span>প্যাকেজের অন্তর্ভুক্ত মডিউলসমূহ দেখুন</span>
+                                    <i class="fas fa-chevron-down ms-auto small"></i>
+                                </button>
+
+                                <div class="pkg-module-drawer" id="pkg-drawer-4">
+                                    <div class="row g-1 pt-1 pb-2 border-top">
+                                                                                    <div class="col-6">
+                                                <div class="px-2 py-1 rounded border small d-flex align-items-center justify-content-between bg-success bg-opacity-10 border-success border-opacity-25 text-dark" style="font-size: 0.74rem;">
+                                                    <span class="text-truncate me-1">একাডেমিক (Academic)</span>
+                                                    <i class="fas fa-check-circle text-success"></i>
+                                                </div>
+                                            </div>
+                                                                                    <div class="col-6">
+                                                <div class="px-2 py-1 rounded border small d-flex align-items-center justify-content-between bg-success bg-opacity-10 border-success border-opacity-25 text-dark" style="font-size: 0.74rem;">
+                                                    <span class="text-truncate me-1">ফলাফল (Exam &amp; Result)</span>
+                                                    <i class="fas fa-check-circle text-success"></i>
+                                                </div>
+                                            </div>
+                                                                                    <div class="col-6">
+                                                <div class="px-2 py-1 rounded border small d-flex align-items-center justify-content-between bg-success bg-opacity-10 border-success border-opacity-25 text-dark" style="font-size: 0.74rem;">
+                                                    <span class="text-truncate me-1">ছাত্র ব্যবস্থাপনা (Students)</span>
+                                                    <i class="fas fa-check-circle text-success"></i>
+                                                </div>
+                                            </div>
+                                                                                    <div class="col-6">
+                                                <div class="px-2 py-1 rounded border small d-flex align-items-center justify-content-between bg-success bg-opacity-10 border-success border-opacity-25 text-dark" style="font-size: 0.74rem;">
+                                                    <span class="text-truncate me-1">শিক্ষক ও স্টাফ (Teachers)</span>
+                                                    <i class="fas fa-check-circle text-success"></i>
+                                                </div>
+                                            </div>
+                                                                                    <div class="col-6">
+                                                <div class="px-2 py-1 rounded border small d-flex align-items-center justify-content-between bg-success bg-opacity-10 border-success border-opacity-25 text-dark" style="font-size: 0.74rem;">
+                                                    <span class="text-truncate me-1">কিউআর হাজিরা (QR Attendance)</span>
+                                                    <i class="fas fa-check-circle text-success"></i>
+                                                </div>
+                                            </div>
+                                                                                    <div class="col-6">
+                                                <div class="px-2 py-1 rounded border small d-flex align-items-center justify-content-between bg-success bg-opacity-10 border-success border-opacity-25 text-dark" style="font-size: 0.74rem;">
+                                                    <span class="text-truncate me-1">ফিস কালেকশন (Fees)</span>
+                                                    <i class="fas fa-check-circle text-success"></i>
+                                                </div>
+                                            </div>
+                                                                                    <div class="col-6">
+                                                <div class="px-2 py-1 rounded border small d-flex align-items-center justify-content-between bg-success bg-opacity-10 border-success border-opacity-25 text-dark" style="font-size: 0.74rem;">
+                                                    <span class="text-truncate me-1">হিসাব রক্ষণ (Accounts)</span>
+                                                    <i class="fas fa-check-circle text-success"></i>
+                                                </div>
+                                            </div>
+                                                                                    <div class="col-6">
+                                                <div class="px-2 py-1 rounded border small d-flex align-items-center justify-content-between bg-success bg-opacity-10 border-success border-opacity-25 text-dark" style="font-size: 0.74rem;">
+                                                    <span class="text-truncate me-1">অনলাইন ভর্তি (Admission)</span>
+                                                    <i class="fas fa-check-circle text-success"></i>
+                                                </div>
+                                            </div>
+                                                                                    <div class="col-6">
+                                                <div class="px-2 py-1 rounded border small d-flex align-items-center justify-content-between bg-success bg-opacity-10 border-success border-opacity-25 text-dark" style="font-size: 0.74rem;">
+                                                    <span class="text-truncate me-1">এসএমএস ও নোটিশ (SMS)</span>
+                                                    <i class="fas fa-check-circle text-success"></i>
+                                                </div>
+                                            </div>
+                                                                                    <div class="col-6">
+                                                <div class="px-2 py-1 rounded border small d-flex align-items-center justify-content-between bg-light text-muted opacity-50" style="font-size: 0.74rem;">
+                                                    <span class="text-truncate me-1">ইভেন্ট ম্যানেজমেন্ট (Events)</span>
+                                                    <i class="fas fa-times-circle text-danger"></i>
+                                                </div>
+                                            </div>
+                                                                                    <div class="col-6">
+                                                <div class="px-2 py-1 rounded border small d-flex align-items-center justify-content-between bg-light text-muted opacity-50" style="font-size: 0.74rem;">
+                                                    <span class="text-truncate me-1">লাইব্রেরি (Library)</span>
+                                                    <i class="fas fa-times-circle text-danger"></i>
+                                                </div>
+                                            </div>
+                                                                                    <div class="col-6">
+                                                <div class="px-2 py-1 rounded border small d-flex align-items-center justify-content-between bg-success bg-opacity-10 border-success border-opacity-25 text-dark" style="font-size: 0.74rem;">
+                                                    <span class="text-truncate me-1">রিপোর্ট (Reports)</span>
+                                                    <i class="fas fa-check-circle text-success"></i>
+                                                </div>
+                                            </div>
+                                                                                    <div class="col-6">
+                                                <div class="px-2 py-1 rounded border small d-flex align-items-center justify-content-between bg-success bg-opacity-10 border-success border-opacity-25 text-dark" style="font-size: 0.74rem;">
+                                                    <span class="text-truncate me-1">সেটিংস (Advanced Settings)</span>
+                                                    <i class="fas fa-check-circle text-success"></i>
+                                                </div>
+                                            </div>
+                                                                            </div>
+                                </div>
+
+                                <div class="pkg-select-btn">
+                                    <i class="fas fa-check-circle me-1"></i>
+                                    <span class="pkg-btn-label">এই প্যাকেজটি সিলেক্ট করুন</span>
+                                </div>
+                            </div>
+                        </div>
+                                                <div class="col-md-6 col-lg-4 pkg-card-col " data-bd-only="1">
+                            <div class="pkg-select-card " onclick="if(window.selectPackageCard)window.selectPackageCard(this, event)"
+                                 data-pkg-id="2"
+                                 data-bd-only="1"
+                                 data-pkg-name="স্ট্যান্ডার্ড প্যাকেজ"
+                                 data-pkg-price="0"
+                                 data-stu-limit="500"
+                                 data-tch-limit="20">
+                                <input type="radio" name="package_id" value="2" class="d-none pkg-radio-input"   required>
+
+                                <div class="d-flex align-items-start justify-content-between gap-2 mb-1">
+                                    <div>
+                                                                                <h4 class="pkg-card-title">স্ট্যান্ডার্ড প্যাকেজ</h4>
+                                    </div>
+                                    <span class="pkg-radio-indicator"><i class="fas fa-check" style="font-size: 0.78rem;"></i></span>
+                                </div>
+
+                                                                    <div class="text-muted small mb-1">মাঝারি বৈশিষ্ট্যসহ স্ট্যান্ডার্ড প্যাকেজ</div>
+                                
+                                <div class="pkg-price-box">
+                                    <div class="pkg-price-main">
+                                        ৳0                                        <span class="pkg-price-unit">/বছর</span>
+                                    </div>
+                                                                            <div class="small text-success fw-semibold mt-1">
+                                            (সম্পূর্ণ ফ্রি)                                        </div>
+                                                                    </div>
+
+                                <ul class="pkg-limit-list">
+                                    <li>
+                                        <i class="fas fa-user-graduate"></i>
+                                        <span>ছাত্র সংখ্যা: <strong>500 জন পর্যন্ত</strong></span>
+                                    </li>
+                                    <li>
+                                        <i class="fas fa-chalkboard-teacher"></i>
+                                        <span>শিক্ষক ও স্টাফ: <strong>20 জন পর্যন্ত</strong></span>
+                                    </li>
+                                    <li>
+                                        <i class="fas fa-shield-alt"></i>
+                                        <span>পূর্ণাঙ্গ ক্লাউড ডাটাবেস ও অটো ব্যাকআপ</span>
+                                    </li>
+                                    <li>
+                                        <i class="fas fa-headset"></i>
+                                        <span>২৪/৭ ফ্রি সাপোর্ট ও আপডেট</span>
+                                    </li>
+                                </ul>
+
+                                <!-- Collapsible Module Permissions -->
+                                <button type="button" class="pkg-module-toggle" data-drawer-target="pkg-drawer-2" onclick="if(window.toggleModuleDrawer)window.toggleModuleDrawer(this, event)">
+                                    <i class="fas fa-list-check"></i>
+                                    <span>প্যাকেজের অন্তর্ভুক্ত মডিউলসমূহ দেখুন</span>
+                                    <i class="fas fa-chevron-down ms-auto small"></i>
+                                </button>
+
+                                <div class="pkg-module-drawer" id="pkg-drawer-2">
+                                    <div class="row g-1 pt-1 pb-2 border-top">
+                                                                                    <div class="col-6">
+                                                <div class="px-2 py-1 rounded border small d-flex align-items-center justify-content-between bg-success bg-opacity-10 border-success border-opacity-25 text-dark" style="font-size: 0.74rem;">
+                                                    <span class="text-truncate me-1">একাডেমিক (Academic)</span>
+                                                    <i class="fas fa-check-circle text-success"></i>
+                                                </div>
+                                            </div>
+                                                                                    <div class="col-6">
+                                                <div class="px-2 py-1 rounded border small d-flex align-items-center justify-content-between bg-success bg-opacity-10 border-success border-opacity-25 text-dark" style="font-size: 0.74rem;">
+                                                    <span class="text-truncate me-1">ফলাফল (Exam &amp; Result)</span>
+                                                    <i class="fas fa-check-circle text-success"></i>
+                                                </div>
+                                            </div>
+                                                                                    <div class="col-6">
+                                                <div class="px-2 py-1 rounded border small d-flex align-items-center justify-content-between bg-success bg-opacity-10 border-success border-opacity-25 text-dark" style="font-size: 0.74rem;">
+                                                    <span class="text-truncate me-1">ছাত্র ব্যবস্থাপনা (Students)</span>
+                                                    <i class="fas fa-check-circle text-success"></i>
+                                                </div>
+                                            </div>
+                                                                                    <div class="col-6">
+                                                <div class="px-2 py-1 rounded border small d-flex align-items-center justify-content-between bg-success bg-opacity-10 border-success border-opacity-25 text-dark" style="font-size: 0.74rem;">
+                                                    <span class="text-truncate me-1">শিক্ষক ও স্টাফ (Teachers)</span>
+                                                    <i class="fas fa-check-circle text-success"></i>
+                                                </div>
+                                            </div>
+                                                                                    <div class="col-6">
+                                                <div class="px-2 py-1 rounded border small d-flex align-items-center justify-content-between bg-success bg-opacity-10 border-success border-opacity-25 text-dark" style="font-size: 0.74rem;">
+                                                    <span class="text-truncate me-1">কিউআর হাজিরা (QR Attendance)</span>
+                                                    <i class="fas fa-check-circle text-success"></i>
+                                                </div>
+                                            </div>
+                                                                                    <div class="col-6">
+                                                <div class="px-2 py-1 rounded border small d-flex align-items-center justify-content-between bg-success bg-opacity-10 border-success border-opacity-25 text-dark" style="font-size: 0.74rem;">
+                                                    <span class="text-truncate me-1">ফিস কালেকশন (Fees)</span>
+                                                    <i class="fas fa-check-circle text-success"></i>
+                                                </div>
+                                            </div>
+                                                                                    <div class="col-6">
+                                                <div class="px-2 py-1 rounded border small d-flex align-items-center justify-content-between bg-success bg-opacity-10 border-success border-opacity-25 text-dark" style="font-size: 0.74rem;">
+                                                    <span class="text-truncate me-1">হিসাব রক্ষণ (Accounts)</span>
+                                                    <i class="fas fa-check-circle text-success"></i>
+                                                </div>
+                                            </div>
+                                                                                    <div class="col-6">
+                                                <div class="px-2 py-1 rounded border small d-flex align-items-center justify-content-between bg-success bg-opacity-10 border-success border-opacity-25 text-dark" style="font-size: 0.74rem;">
+                                                    <span class="text-truncate me-1">অনলাইন ভর্তি (Admission)</span>
+                                                    <i class="fas fa-check-circle text-success"></i>
+                                                </div>
+                                            </div>
+                                                                                    <div class="col-6">
+                                                <div class="px-2 py-1 rounded border small d-flex align-items-center justify-content-between bg-success bg-opacity-10 border-success border-opacity-25 text-dark" style="font-size: 0.74rem;">
+                                                    <span class="text-truncate me-1">এসএমএস ও নোটিশ (SMS)</span>
+                                                    <i class="fas fa-check-circle text-success"></i>
+                                                </div>
+                                            </div>
+                                                                                    <div class="col-6">
+                                                <div class="px-2 py-1 rounded border small d-flex align-items-center justify-content-between bg-success bg-opacity-10 border-success border-opacity-25 text-dark" style="font-size: 0.74rem;">
+                                                    <span class="text-truncate me-1">ইভেন্ট ম্যানেজমেন্ট (Events)</span>
+                                                    <i class="fas fa-check-circle text-success"></i>
+                                                </div>
+                                            </div>
+                                                                                    <div class="col-6">
+                                                <div class="px-2 py-1 rounded border small d-flex align-items-center justify-content-between bg-success bg-opacity-10 border-success border-opacity-25 text-dark" style="font-size: 0.74rem;">
+                                                    <span class="text-truncate me-1">লাইব্রেরি (Library)</span>
+                                                    <i class="fas fa-check-circle text-success"></i>
+                                                </div>
+                                            </div>
+                                                                                    <div class="col-6">
+                                                <div class="px-2 py-1 rounded border small d-flex align-items-center justify-content-between bg-success bg-opacity-10 border-success border-opacity-25 text-dark" style="font-size: 0.74rem;">
+                                                    <span class="text-truncate me-1">রিপোর্ট (Reports)</span>
+                                                    <i class="fas fa-check-circle text-success"></i>
+                                                </div>
+                                            </div>
+                                                                                    <div class="col-6">
+                                                <div class="px-2 py-1 rounded border small d-flex align-items-center justify-content-between bg-success bg-opacity-10 border-success border-opacity-25 text-dark" style="font-size: 0.74rem;">
+                                                    <span class="text-truncate me-1">সেটিংস (Advanced Settings)</span>
+                                                    <i class="fas fa-check-circle text-success"></i>
+                                                </div>
+                                            </div>
+                                                                            </div>
+                                </div>
+
+                                <div class="pkg-select-btn">
+                                    <i class="fas fa-check-circle me-1"></i>
+                                    <span class="pkg-btn-label">এই প্যাকেজটি সিলেক্ট করুন</span>
+                                </div>
+                            </div>
+                        </div>
+                                                <div class="col-md-6 col-lg-4 pkg-card-col " data-bd-only="0">
+                            <div class="pkg-select-card selected" onclick="if(window.selectPackageCard)window.selectPackageCard(this, event)"
+                                 data-pkg-id="3"
+                                 data-bd-only="0"
+                                 data-pkg-name="প্রিমিয়াম প্যাকেজ"
+                                 data-pkg-price="0"
+                                 data-stu-limit="1000"
+                                 data-tch-limit="35">
+                                <input type="radio" name="package_id" value="3" class="d-none pkg-radio-input" checked  required>
+
+                                <div class="d-flex align-items-start justify-content-between gap-2 mb-1">
+                                    <div>
+                                                                                    <span class="pkg-popular-tag mb-2"><i class="fas fa-crown"></i> সর্বাধিক জনপ্রিয়</span>
+                                                                                <h4 class="pkg-card-title">প্রিমিয়াম প্যাকেজ</h4>
+                                    </div>
+                                    <span class="pkg-radio-indicator"><i class="fas fa-check" style="font-size: 0.78rem;"></i></span>
+                                </div>
+
+                                                                    <div class="text-muted small mb-1">সীমাহীন বৈশিষ্ট্যসহ প্রিমিয়াম প্যাকেজ</div>
+                                
+                                <div class="pkg-price-box">
+                                    <div class="pkg-price-main">
+                                        ৳0                                        <span class="pkg-price-unit">/বছর</span>
+                                    </div>
+                                                                            <div class="small text-success fw-semibold mt-1">
+                                            (সম্পূর্ণ ফ্রি)                                        </div>
+                                                                    </div>
+
+                                <ul class="pkg-limit-list">
+                                    <li>
+                                        <i class="fas fa-user-graduate"></i>
+                                        <span>ছাত্র সংখ্যা: <strong>1000 জন পর্যন্ত</strong></span>
+                                    </li>
+                                    <li>
+                                        <i class="fas fa-chalkboard-teacher"></i>
+                                        <span>শিক্ষক ও স্টাফ: <strong>35 জন পর্যন্ত</strong></span>
+                                    </li>
+                                    <li>
+                                        <i class="fas fa-shield-alt"></i>
+                                        <span>পূর্ণাঙ্গ ক্লাউড ডাটাবেস ও অটো ব্যাকআপ</span>
+                                    </li>
+                                    <li>
+                                        <i class="fas fa-headset"></i>
+                                        <span>২৪/৭ ফ্রি সাপোর্ট ও আপডেট</span>
+                                    </li>
+                                </ul>
+
+                                <!-- Collapsible Module Permissions -->
+                                <button type="button" class="pkg-module-toggle" data-drawer-target="pkg-drawer-3" onclick="if(window.toggleModuleDrawer)window.toggleModuleDrawer(this, event)">
+                                    <i class="fas fa-list-check"></i>
+                                    <span>প্যাকেজের অন্তর্ভুক্ত মডিউলসমূহ দেখুন</span>
+                                    <i class="fas fa-chevron-down ms-auto small"></i>
+                                </button>
+
+                                <div class="pkg-module-drawer" id="pkg-drawer-3">
+                                    <div class="row g-1 pt-1 pb-2 border-top">
+                                                                                    <div class="col-6">
+                                                <div class="px-2 py-1 rounded border small d-flex align-items-center justify-content-between bg-success bg-opacity-10 border-success border-opacity-25 text-dark" style="font-size: 0.74rem;">
+                                                    <span class="text-truncate me-1">একাডেমিক (Academic)</span>
+                                                    <i class="fas fa-check-circle text-success"></i>
+                                                </div>
+                                            </div>
+                                                                                    <div class="col-6">
+                                                <div class="px-2 py-1 rounded border small d-flex align-items-center justify-content-between bg-success bg-opacity-10 border-success border-opacity-25 text-dark" style="font-size: 0.74rem;">
+                                                    <span class="text-truncate me-1">ফলাফল (Exam &amp; Result)</span>
+                                                    <i class="fas fa-check-circle text-success"></i>
+                                                </div>
+                                            </div>
+                                                                                    <div class="col-6">
+                                                <div class="px-2 py-1 rounded border small d-flex align-items-center justify-content-between bg-success bg-opacity-10 border-success border-opacity-25 text-dark" style="font-size: 0.74rem;">
+                                                    <span class="text-truncate me-1">ছাত্র ব্যবস্থাপনা (Students)</span>
+                                                    <i class="fas fa-check-circle text-success"></i>
+                                                </div>
+                                            </div>
+                                                                                    <div class="col-6">
+                                                <div class="px-2 py-1 rounded border small d-flex align-items-center justify-content-between bg-success bg-opacity-10 border-success border-opacity-25 text-dark" style="font-size: 0.74rem;">
+                                                    <span class="text-truncate me-1">শিক্ষক ও স্টাফ (Teachers)</span>
+                                                    <i class="fas fa-check-circle text-success"></i>
+                                                </div>
+                                            </div>
+                                                                                    <div class="col-6">
+                                                <div class="px-2 py-1 rounded border small d-flex align-items-center justify-content-between bg-success bg-opacity-10 border-success border-opacity-25 text-dark" style="font-size: 0.74rem;">
+                                                    <span class="text-truncate me-1">কিউআর হাজিরা (QR Attendance)</span>
+                                                    <i class="fas fa-check-circle text-success"></i>
+                                                </div>
+                                            </div>
+                                                                                    <div class="col-6">
+                                                <div class="px-2 py-1 rounded border small d-flex align-items-center justify-content-between bg-success bg-opacity-10 border-success border-opacity-25 text-dark" style="font-size: 0.74rem;">
+                                                    <span class="text-truncate me-1">ফিস কালেকশন (Fees)</span>
+                                                    <i class="fas fa-check-circle text-success"></i>
+                                                </div>
+                                            </div>
+                                                                                    <div class="col-6">
+                                                <div class="px-2 py-1 rounded border small d-flex align-items-center justify-content-between bg-success bg-opacity-10 border-success border-opacity-25 text-dark" style="font-size: 0.74rem;">
+                                                    <span class="text-truncate me-1">হিসাব রক্ষণ (Accounts)</span>
+                                                    <i class="fas fa-check-circle text-success"></i>
+                                                </div>
+                                            </div>
+                                                                                    <div class="col-6">
+                                                <div class="px-2 py-1 rounded border small d-flex align-items-center justify-content-between bg-success bg-opacity-10 border-success border-opacity-25 text-dark" style="font-size: 0.74rem;">
+                                                    <span class="text-truncate me-1">অনলাইন ভর্তি (Admission)</span>
+                                                    <i class="fas fa-check-circle text-success"></i>
+                                                </div>
+                                            </div>
+                                                                                    <div class="col-6">
+                                                <div class="px-2 py-1 rounded border small d-flex align-items-center justify-content-between bg-success bg-opacity-10 border-success border-opacity-25 text-dark" style="font-size: 0.74rem;">
+                                                    <span class="text-truncate me-1">এসএমএস ও নোটিশ (SMS)</span>
+                                                    <i class="fas fa-check-circle text-success"></i>
+                                                </div>
+                                            </div>
+                                                                                    <div class="col-6">
+                                                <div class="px-2 py-1 rounded border small d-flex align-items-center justify-content-between bg-success bg-opacity-10 border-success border-opacity-25 text-dark" style="font-size: 0.74rem;">
+                                                    <span class="text-truncate me-1">ইভেন্ট ম্যানেজমেন্ট (Events)</span>
+                                                    <i class="fas fa-check-circle text-success"></i>
+                                                </div>
+                                            </div>
+                                                                                    <div class="col-6">
+                                                <div class="px-2 py-1 rounded border small d-flex align-items-center justify-content-between bg-success bg-opacity-10 border-success border-opacity-25 text-dark" style="font-size: 0.74rem;">
+                                                    <span class="text-truncate me-1">লাইব্রেরি (Library)</span>
+                                                    <i class="fas fa-check-circle text-success"></i>
+                                                </div>
+                                            </div>
+                                                                                    <div class="col-6">
+                                                <div class="px-2 py-1 rounded border small d-flex align-items-center justify-content-between bg-success bg-opacity-10 border-success border-opacity-25 text-dark" style="font-size: 0.74rem;">
+                                                    <span class="text-truncate me-1">রিপোর্ট (Reports)</span>
+                                                    <i class="fas fa-check-circle text-success"></i>
+                                                </div>
+                                            </div>
+                                                                                    <div class="col-6">
+                                                <div class="px-2 py-1 rounded border small d-flex align-items-center justify-content-between bg-success bg-opacity-10 border-success border-opacity-25 text-dark" style="font-size: 0.74rem;">
+                                                    <span class="text-truncate me-1">সেটিংস (Advanced Settings)</span>
+                                                    <i class="fas fa-check-circle text-success"></i>
+                                                </div>
+                                            </div>
+                                                                            </div>
+                                </div>
+
+                                <div class="pkg-select-btn">
+                                    <i class="fas fa-check-circle me-1"></i>
+                                    <span class="pkg-btn-label">নির্বাচিত প্যাকেজ</span>
+                                </div>
+                            </div>
+                        </div>
+                                                <div class="col-md-6 col-lg-4 pkg-card-col " data-bd-only="0">
+                            <div class="pkg-select-card " onclick="if(window.selectPackageCard)window.selectPackageCard(this, event)"
+                                 data-pkg-id="9"
+                                 data-bd-only="0"
+                                 data-pkg-name="প্রিমিয়াম গোল্ড  প্যাকেজ"
+                                 data-pkg-price="0"
+                                 data-stu-limit="1000"
+                                 data-tch-limit="50">
+                                <input type="radio" name="package_id" value="9" class="d-none pkg-radio-input"   required>
+
+                                <div class="d-flex align-items-start justify-content-between gap-2 mb-1">
+                                    <div>
+                                                                                <h4 class="pkg-card-title">প্রিমিয়াম গোল্ড  প্যাকেজ</h4>
+                                    </div>
+                                    <span class="pkg-radio-indicator"><i class="fas fa-check" style="font-size: 0.78rem;"></i></span>
+                                </div>
+
+                                                                    <div class="text-muted small mb-1">প্রিমিয়াম গোল্ড  প্যাকেজ</div>
+                                
+                                <div class="pkg-price-box">
+                                    <div class="pkg-price-main">
+                                        ৳0                                        <span class="pkg-price-unit">/বছর</span>
+                                    </div>
+                                                                            <div class="small text-success fw-semibold mt-1">
+                                            (সম্পূর্ণ ফ্রি)                                        </div>
+                                                                    </div>
+
+                                <ul class="pkg-limit-list">
+                                    <li>
+                                        <i class="fas fa-user-graduate"></i>
+                                        <span>ছাত্র সংখ্যা: <strong>1000 জন পর্যন্ত</strong></span>
+                                    </li>
+                                    <li>
+                                        <i class="fas fa-chalkboard-teacher"></i>
+                                        <span>শিক্ষক ও স্টাফ: <strong>50 জন পর্যন্ত</strong></span>
+                                    </li>
+                                    <li>
+                                        <i class="fas fa-shield-alt"></i>
+                                        <span>পূর্ণাঙ্গ ক্লাউড ডাটাবেস ও অটো ব্যাকআপ</span>
+                                    </li>
+                                    <li>
+                                        <i class="fas fa-headset"></i>
+                                        <span>২৪/৭ ফ্রি সাপোর্ট ও আপডেট</span>
+                                    </li>
+                                </ul>
+
+                                <!-- Collapsible Module Permissions -->
+                                <button type="button" class="pkg-module-toggle" data-drawer-target="pkg-drawer-9" onclick="if(window.toggleModuleDrawer)window.toggleModuleDrawer(this, event)">
+                                    <i class="fas fa-list-check"></i>
+                                    <span>প্যাকেজের অন্তর্ভুক্ত মডিউলসমূহ দেখুন</span>
+                                    <i class="fas fa-chevron-down ms-auto small"></i>
+                                </button>
+
+                                <div class="pkg-module-drawer" id="pkg-drawer-9">
+                                    <div class="row g-1 pt-1 pb-2 border-top">
+                                                                                    <div class="col-6">
+                                                <div class="px-2 py-1 rounded border small d-flex align-items-center justify-content-between bg-success bg-opacity-10 border-success border-opacity-25 text-dark" style="font-size: 0.74rem;">
+                                                    <span class="text-truncate me-1">একাডেমিক (Academic)</span>
+                                                    <i class="fas fa-check-circle text-success"></i>
+                                                </div>
+                                            </div>
+                                                                                    <div class="col-6">
+                                                <div class="px-2 py-1 rounded border small d-flex align-items-center justify-content-between bg-success bg-opacity-10 border-success border-opacity-25 text-dark" style="font-size: 0.74rem;">
+                                                    <span class="text-truncate me-1">ফলাফল (Exam &amp; Result)</span>
+                                                    <i class="fas fa-check-circle text-success"></i>
+                                                </div>
+                                            </div>
+                                                                                    <div class="col-6">
+                                                <div class="px-2 py-1 rounded border small d-flex align-items-center justify-content-between bg-success bg-opacity-10 border-success border-opacity-25 text-dark" style="font-size: 0.74rem;">
+                                                    <span class="text-truncate me-1">ছাত্র ব্যবস্থাপনা (Students)</span>
+                                                    <i class="fas fa-check-circle text-success"></i>
+                                                </div>
+                                            </div>
+                                                                                    <div class="col-6">
+                                                <div class="px-2 py-1 rounded border small d-flex align-items-center justify-content-between bg-success bg-opacity-10 border-success border-opacity-25 text-dark" style="font-size: 0.74rem;">
+                                                    <span class="text-truncate me-1">শিক্ষক ও স্টাফ (Teachers)</span>
+                                                    <i class="fas fa-check-circle text-success"></i>
+                                                </div>
+                                            </div>
+                                                                                    <div class="col-6">
+                                                <div class="px-2 py-1 rounded border small d-flex align-items-center justify-content-between bg-success bg-opacity-10 border-success border-opacity-25 text-dark" style="font-size: 0.74rem;">
+                                                    <span class="text-truncate me-1">কিউআর হাজিরা (QR Attendance)</span>
+                                                    <i class="fas fa-check-circle text-success"></i>
+                                                </div>
+                                            </div>
+                                                                                    <div class="col-6">
+                                                <div class="px-2 py-1 rounded border small d-flex align-items-center justify-content-between bg-success bg-opacity-10 border-success border-opacity-25 text-dark" style="font-size: 0.74rem;">
+                                                    <span class="text-truncate me-1">ফিস কালেকশন (Fees)</span>
+                                                    <i class="fas fa-check-circle text-success"></i>
+                                                </div>
+                                            </div>
+                                                                                    <div class="col-6">
+                                                <div class="px-2 py-1 rounded border small d-flex align-items-center justify-content-between bg-success bg-opacity-10 border-success border-opacity-25 text-dark" style="font-size: 0.74rem;">
+                                                    <span class="text-truncate me-1">হিসাব রক্ষণ (Accounts)</span>
+                                                    <i class="fas fa-check-circle text-success"></i>
+                                                </div>
+                                            </div>
+                                                                                    <div class="col-6">
+                                                <div class="px-2 py-1 rounded border small d-flex align-items-center justify-content-between bg-success bg-opacity-10 border-success border-opacity-25 text-dark" style="font-size: 0.74rem;">
+                                                    <span class="text-truncate me-1">অনলাইন ভর্তি (Admission)</span>
+                                                    <i class="fas fa-check-circle text-success"></i>
+                                                </div>
+                                            </div>
+                                                                                    <div class="col-6">
+                                                <div class="px-2 py-1 rounded border small d-flex align-items-center justify-content-between bg-success bg-opacity-10 border-success border-opacity-25 text-dark" style="font-size: 0.74rem;">
+                                                    <span class="text-truncate me-1">এসএমএস ও নোটিশ (SMS)</span>
+                                                    <i class="fas fa-check-circle text-success"></i>
+                                                </div>
+                                            </div>
+                                                                                    <div class="col-6">
+                                                <div class="px-2 py-1 rounded border small d-flex align-items-center justify-content-between bg-success bg-opacity-10 border-success border-opacity-25 text-dark" style="font-size: 0.74rem;">
+                                                    <span class="text-truncate me-1">ইভেন্ট ম্যানেজমেন্ট (Events)</span>
+                                                    <i class="fas fa-check-circle text-success"></i>
+                                                </div>
+                                            </div>
+                                                                                    <div class="col-6">
+                                                <div class="px-2 py-1 rounded border small d-flex align-items-center justify-content-between bg-success bg-opacity-10 border-success border-opacity-25 text-dark" style="font-size: 0.74rem;">
+                                                    <span class="text-truncate me-1">লাইব্রেরি (Library)</span>
+                                                    <i class="fas fa-check-circle text-success"></i>
+                                                </div>
+                                            </div>
+                                                                                    <div class="col-6">
+                                                <div class="px-2 py-1 rounded border small d-flex align-items-center justify-content-between bg-success bg-opacity-10 border-success border-opacity-25 text-dark" style="font-size: 0.74rem;">
+                                                    <span class="text-truncate me-1">রিপোর্ট (Reports)</span>
+                                                    <i class="fas fa-check-circle text-success"></i>
+                                                </div>
+                                            </div>
+                                                                                    <div class="col-6">
+                                                <div class="px-2 py-1 rounded border small d-flex align-items-center justify-content-between bg-success bg-opacity-10 border-success border-opacity-25 text-dark" style="font-size: 0.74rem;">
+                                                    <span class="text-truncate me-1">সেটিংস (Advanced Settings)</span>
+                                                    <i class="fas fa-check-circle text-success"></i>
+                                                </div>
+                                            </div>
+                                                                            </div>
+                                </div>
+
+                                <div class="pkg-select-btn">
+                                    <i class="fas fa-check-circle me-1"></i>
+                                    <span class="pkg-btn-label">এই প্যাকেজটি সিলেক্ট করুন</span>
+                                </div>
+                            </div>
+                        </div>
+                                                <div class="col-md-6 col-lg-4 pkg-card-col " data-bd-only="0">
+                            <div class="pkg-select-card " onclick="if(window.selectPackageCard)window.selectPackageCard(this, event)"
+                                 data-pkg-id="10"
+                                 data-bd-only="0"
+                                 data-pkg-name="আল্ট্রা লাইট প্যাকেজ"
+                                 data-pkg-price="0"
+                                 data-stu-limit="2000"
+                                 data-tch-limit="65">
+                                <input type="radio" name="package_id" value="10" class="d-none pkg-radio-input"   required>
+
+                                <div class="d-flex align-items-start justify-content-between gap-2 mb-1">
+                                    <div>
+                                                                                <h4 class="pkg-card-title">আল্ট্রা লাইট প্যাকেজ</h4>
+                                    </div>
+                                    <span class="pkg-radio-indicator"><i class="fas fa-check" style="font-size: 0.78rem;"></i></span>
+                                </div>
+
+                                                                    <div class="text-muted small mb-1">আল্ট্রা লাইট প্যাকেজ</div>
+                                
+                                <div class="pkg-price-box">
+                                    <div class="pkg-price-main">
+                                        ৳0                                        <span class="pkg-price-unit">/বছর</span>
+                                    </div>
+                                                                            <div class="small text-success fw-semibold mt-1">
+                                            (সম্পূর্ণ ফ্রি)                                        </div>
+                                                                    </div>
+
+                                <ul class="pkg-limit-list">
+                                    <li>
+                                        <i class="fas fa-user-graduate"></i>
+                                        <span>ছাত্র সংখ্যা: <strong>2000 জন পর্যন্ত</strong></span>
+                                    </li>
+                                    <li>
+                                        <i class="fas fa-chalkboard-teacher"></i>
+                                        <span>শিক্ষক ও স্টাফ: <strong>65 জন পর্যন্ত</strong></span>
+                                    </li>
+                                    <li>
+                                        <i class="fas fa-shield-alt"></i>
+                                        <span>পূর্ণাঙ্গ ক্লাউড ডাটাবেস ও অটো ব্যাকআপ</span>
+                                    </li>
+                                    <li>
+                                        <i class="fas fa-headset"></i>
+                                        <span>২৪/৭ ফ্রি সাপোর্ট ও আপডেট</span>
+                                    </li>
+                                </ul>
+
+                                <!-- Collapsible Module Permissions -->
+                                <button type="button" class="pkg-module-toggle" data-drawer-target="pkg-drawer-10" onclick="if(window.toggleModuleDrawer)window.toggleModuleDrawer(this, event)">
+                                    <i class="fas fa-list-check"></i>
+                                    <span>প্যাকেজের অন্তর্ভুক্ত মডিউলসমূহ দেখুন</span>
+                                    <i class="fas fa-chevron-down ms-auto small"></i>
+                                </button>
+
+                                <div class="pkg-module-drawer" id="pkg-drawer-10">
+                                    <div class="row g-1 pt-1 pb-2 border-top">
+                                                                                    <div class="col-6">
+                                                <div class="px-2 py-1 rounded border small d-flex align-items-center justify-content-between bg-success bg-opacity-10 border-success border-opacity-25 text-dark" style="font-size: 0.74rem;">
+                                                    <span class="text-truncate me-1">একাডেমিক (Academic)</span>
+                                                    <i class="fas fa-check-circle text-success"></i>
+                                                </div>
+                                            </div>
+                                                                                    <div class="col-6">
+                                                <div class="px-2 py-1 rounded border small d-flex align-items-center justify-content-between bg-success bg-opacity-10 border-success border-opacity-25 text-dark" style="font-size: 0.74rem;">
+                                                    <span class="text-truncate me-1">ফলাফল (Exam &amp; Result)</span>
+                                                    <i class="fas fa-check-circle text-success"></i>
+                                                </div>
+                                            </div>
+                                                                                    <div class="col-6">
+                                                <div class="px-2 py-1 rounded border small d-flex align-items-center justify-content-between bg-success bg-opacity-10 border-success border-opacity-25 text-dark" style="font-size: 0.74rem;">
+                                                    <span class="text-truncate me-1">ছাত্র ব্যবস্থাপনা (Students)</span>
+                                                    <i class="fas fa-check-circle text-success"></i>
+                                                </div>
+                                            </div>
+                                                                                    <div class="col-6">
+                                                <div class="px-2 py-1 rounded border small d-flex align-items-center justify-content-between bg-success bg-opacity-10 border-success border-opacity-25 text-dark" style="font-size: 0.74rem;">
+                                                    <span class="text-truncate me-1">শিক্ষক ও স্টাফ (Teachers)</span>
+                                                    <i class="fas fa-check-circle text-success"></i>
+                                                </div>
+                                            </div>
+                                                                                    <div class="col-6">
+                                                <div class="px-2 py-1 rounded border small d-flex align-items-center justify-content-between bg-success bg-opacity-10 border-success border-opacity-25 text-dark" style="font-size: 0.74rem;">
+                                                    <span class="text-truncate me-1">কিউআর হাজিরা (QR Attendance)</span>
+                                                    <i class="fas fa-check-circle text-success"></i>
+                                                </div>
+                                            </div>
+                                                                                    <div class="col-6">
+                                                <div class="px-2 py-1 rounded border small d-flex align-items-center justify-content-between bg-success bg-opacity-10 border-success border-opacity-25 text-dark" style="font-size: 0.74rem;">
+                                                    <span class="text-truncate me-1">ফিস কালেকশন (Fees)</span>
+                                                    <i class="fas fa-check-circle text-success"></i>
+                                                </div>
+                                            </div>
+                                                                                    <div class="col-6">
+                                                <div class="px-2 py-1 rounded border small d-flex align-items-center justify-content-between bg-success bg-opacity-10 border-success border-opacity-25 text-dark" style="font-size: 0.74rem;">
+                                                    <span class="text-truncate me-1">হিসাব রক্ষণ (Accounts)</span>
+                                                    <i class="fas fa-check-circle text-success"></i>
+                                                </div>
+                                            </div>
+                                                                                    <div class="col-6">
+                                                <div class="px-2 py-1 rounded border small d-flex align-items-center justify-content-between bg-success bg-opacity-10 border-success border-opacity-25 text-dark" style="font-size: 0.74rem;">
+                                                    <span class="text-truncate me-1">অনলাইন ভর্তি (Admission)</span>
+                                                    <i class="fas fa-check-circle text-success"></i>
+                                                </div>
+                                            </div>
+                                                                                    <div class="col-6">
+                                                <div class="px-2 py-1 rounded border small d-flex align-items-center justify-content-between bg-success bg-opacity-10 border-success border-opacity-25 text-dark" style="font-size: 0.74rem;">
+                                                    <span class="text-truncate me-1">এসএমএস ও নোটিশ (SMS)</span>
+                                                    <i class="fas fa-check-circle text-success"></i>
+                                                </div>
+                                            </div>
+                                                                                    <div class="col-6">
+                                                <div class="px-2 py-1 rounded border small d-flex align-items-center justify-content-between bg-success bg-opacity-10 border-success border-opacity-25 text-dark" style="font-size: 0.74rem;">
+                                                    <span class="text-truncate me-1">ইভেন্ট ম্যানেজমেন্ট (Events)</span>
+                                                    <i class="fas fa-check-circle text-success"></i>
+                                                </div>
+                                            </div>
+                                                                                    <div class="col-6">
+                                                <div class="px-2 py-1 rounded border small d-flex align-items-center justify-content-between bg-success bg-opacity-10 border-success border-opacity-25 text-dark" style="font-size: 0.74rem;">
+                                                    <span class="text-truncate me-1">লাইব্রেরি (Library)</span>
+                                                    <i class="fas fa-check-circle text-success"></i>
+                                                </div>
+                                            </div>
+                                                                                    <div class="col-6">
+                                                <div class="px-2 py-1 rounded border small d-flex align-items-center justify-content-between bg-success bg-opacity-10 border-success border-opacity-25 text-dark" style="font-size: 0.74rem;">
+                                                    <span class="text-truncate me-1">রিপোর্ট (Reports)</span>
+                                                    <i class="fas fa-check-circle text-success"></i>
+                                                </div>
+                                            </div>
+                                                                                    <div class="col-6">
+                                                <div class="px-2 py-1 rounded border small d-flex align-items-center justify-content-between bg-success bg-opacity-10 border-success border-opacity-25 text-dark" style="font-size: 0.74rem;">
+                                                    <span class="text-truncate me-1">সেটিংস (Advanced Settings)</span>
+                                                    <i class="fas fa-check-circle text-success"></i>
+                                                </div>
+                                            </div>
+                                                                            </div>
+                                </div>
+
+                                <div class="pkg-select-btn">
+                                    <i class="fas fa-check-circle me-1"></i>
+                                    <span class="pkg-btn-label">এই প্যাকেজটি সিলেক্ট করুন</span>
+                                </div>
+                            </div>
+                        </div>
+                                                <div class="col-md-6 col-lg-4 pkg-card-col " data-bd-only="0">
+                            <div class="pkg-select-card " onclick="if(window.selectPackageCard)window.selectPackageCard(this, event)"
+                                 data-pkg-id="11"
+                                 data-bd-only="0"
+                                 data-pkg-name="আল্ট্রা গোল্ড প্যাকেজ"
+                                 data-pkg-price="0"
+                                 data-stu-limit="5000"
+                                 data-tch-limit="100">
+                                <input type="radio" name="package_id" value="11" class="d-none pkg-radio-input"   required>
+
+                                <div class="d-flex align-items-start justify-content-between gap-2 mb-1">
+                                    <div>
+                                                                                <h4 class="pkg-card-title">আল্ট্রা গোল্ড প্যাকেজ</h4>
+                                    </div>
+                                    <span class="pkg-radio-indicator"><i class="fas fa-check" style="font-size: 0.78rem;"></i></span>
+                                </div>
+
+                                                                    <div class="text-muted small mb-1">সীমাহীন বৈশিষ্ট্যসহ আল্ট্রা গোল্ড  প্যাকেজ</div>
+                                
+                                <div class="pkg-price-box">
+                                    <div class="pkg-price-main">
+                                        ৳0                                        <span class="pkg-price-unit">/বছর</span>
+                                    </div>
+                                                                            <div class="small text-success fw-semibold mt-1">
+                                            (সম্পূর্ণ ফ্রি)                                        </div>
+                                                                    </div>
+
+                                <ul class="pkg-limit-list">
+                                    <li>
+                                        <i class="fas fa-user-graduate"></i>
+                                        <span>ছাত্র সংখ্যা: <strong>5000 জন পর্যন্ত</strong></span>
+                                    </li>
+                                    <li>
+                                        <i class="fas fa-chalkboard-teacher"></i>
+                                        <span>শিক্ষক ও স্টাফ: <strong>100 জন পর্যন্ত</strong></span>
+                                    </li>
+                                    <li>
+                                        <i class="fas fa-shield-alt"></i>
+                                        <span>পূর্ণাঙ্গ ক্লাউড ডাটাবেস ও অটো ব্যাকআপ</span>
+                                    </li>
+                                    <li>
+                                        <i class="fas fa-headset"></i>
+                                        <span>২৪/৭ ফ্রি সাপোর্ট ও আপডেট</span>
+                                    </li>
+                                </ul>
+
+                                <!-- Collapsible Module Permissions -->
+                                <button type="button" class="pkg-module-toggle" data-drawer-target="pkg-drawer-11" onclick="if(window.toggleModuleDrawer)window.toggleModuleDrawer(this, event)">
+                                    <i class="fas fa-list-check"></i>
+                                    <span>প্যাকেজের অন্তর্ভুক্ত মডিউলসমূহ দেখুন</span>
+                                    <i class="fas fa-chevron-down ms-auto small"></i>
+                                </button>
+
+                                <div class="pkg-module-drawer" id="pkg-drawer-11">
+                                    <div class="row g-1 pt-1 pb-2 border-top">
+                                                                                    <div class="col-6">
+                                                <div class="px-2 py-1 rounded border small d-flex align-items-center justify-content-between bg-success bg-opacity-10 border-success border-opacity-25 text-dark" style="font-size: 0.74rem;">
+                                                    <span class="text-truncate me-1">একাডেমিক (Academic)</span>
+                                                    <i class="fas fa-check-circle text-success"></i>
+                                                </div>
+                                            </div>
+                                                                                    <div class="col-6">
+                                                <div class="px-2 py-1 rounded border small d-flex align-items-center justify-content-between bg-success bg-opacity-10 border-success border-opacity-25 text-dark" style="font-size: 0.74rem;">
+                                                    <span class="text-truncate me-1">ফলাফল (Exam &amp; Result)</span>
+                                                    <i class="fas fa-check-circle text-success"></i>
+                                                </div>
+                                            </div>
+                                                                                    <div class="col-6">
+                                                <div class="px-2 py-1 rounded border small d-flex align-items-center justify-content-between bg-success bg-opacity-10 border-success border-opacity-25 text-dark" style="font-size: 0.74rem;">
+                                                    <span class="text-truncate me-1">ছাত্র ব্যবস্থাপনা (Students)</span>
+                                                    <i class="fas fa-check-circle text-success"></i>
+                                                </div>
+                                            </div>
+                                                                                    <div class="col-6">
+                                                <div class="px-2 py-1 rounded border small d-flex align-items-center justify-content-between bg-success bg-opacity-10 border-success border-opacity-25 text-dark" style="font-size: 0.74rem;">
+                                                    <span class="text-truncate me-1">শিক্ষক ও স্টাফ (Teachers)</span>
+                                                    <i class="fas fa-check-circle text-success"></i>
+                                                </div>
+                                            </div>
+                                                                                    <div class="col-6">
+                                                <div class="px-2 py-1 rounded border small d-flex align-items-center justify-content-between bg-success bg-opacity-10 border-success border-opacity-25 text-dark" style="font-size: 0.74rem;">
+                                                    <span class="text-truncate me-1">কিউআর হাজিরা (QR Attendance)</span>
+                                                    <i class="fas fa-check-circle text-success"></i>
+                                                </div>
+                                            </div>
+                                                                                    <div class="col-6">
+                                                <div class="px-2 py-1 rounded border small d-flex align-items-center justify-content-between bg-success bg-opacity-10 border-success border-opacity-25 text-dark" style="font-size: 0.74rem;">
+                                                    <span class="text-truncate me-1">ফিস কালেকশন (Fees)</span>
+                                                    <i class="fas fa-check-circle text-success"></i>
+                                                </div>
+                                            </div>
+                                                                                    <div class="col-6">
+                                                <div class="px-2 py-1 rounded border small d-flex align-items-center justify-content-between bg-success bg-opacity-10 border-success border-opacity-25 text-dark" style="font-size: 0.74rem;">
+                                                    <span class="text-truncate me-1">হিসাব রক্ষণ (Accounts)</span>
+                                                    <i class="fas fa-check-circle text-success"></i>
+                                                </div>
+                                            </div>
+                                                                                    <div class="col-6">
+                                                <div class="px-2 py-1 rounded border small d-flex align-items-center justify-content-between bg-success bg-opacity-10 border-success border-opacity-25 text-dark" style="font-size: 0.74rem;">
+                                                    <span class="text-truncate me-1">অনলাইন ভর্তি (Admission)</span>
+                                                    <i class="fas fa-check-circle text-success"></i>
+                                                </div>
+                                            </div>
+                                                                                    <div class="col-6">
+                                                <div class="px-2 py-1 rounded border small d-flex align-items-center justify-content-between bg-success bg-opacity-10 border-success border-opacity-25 text-dark" style="font-size: 0.74rem;">
+                                                    <span class="text-truncate me-1">এসএমএস ও নোটিশ (SMS)</span>
+                                                    <i class="fas fa-check-circle text-success"></i>
+                                                </div>
+                                            </div>
+                                                                                    <div class="col-6">
+                                                <div class="px-2 py-1 rounded border small d-flex align-items-center justify-content-between bg-success bg-opacity-10 border-success border-opacity-25 text-dark" style="font-size: 0.74rem;">
+                                                    <span class="text-truncate me-1">ইভেন্ট ম্যানেজমেন্ট (Events)</span>
+                                                    <i class="fas fa-check-circle text-success"></i>
+                                                </div>
+                                            </div>
+                                                                                    <div class="col-6">
+                                                <div class="px-2 py-1 rounded border small d-flex align-items-center justify-content-between bg-success bg-opacity-10 border-success border-opacity-25 text-dark" style="font-size: 0.74rem;">
+                                                    <span class="text-truncate me-1">লাইব্রেরি (Library)</span>
+                                                    <i class="fas fa-check-circle text-success"></i>
+                                                </div>
+                                            </div>
+                                                                                    <div class="col-6">
+                                                <div class="px-2 py-1 rounded border small d-flex align-items-center justify-content-between bg-success bg-opacity-10 border-success border-opacity-25 text-dark" style="font-size: 0.74rem;">
+                                                    <span class="text-truncate me-1">রিপোর্ট (Reports)</span>
+                                                    <i class="fas fa-check-circle text-success"></i>
+                                                </div>
+                                            </div>
+                                                                                    <div class="col-6">
+                                                <div class="px-2 py-1 rounded border small d-flex align-items-center justify-content-between bg-success bg-opacity-10 border-success border-opacity-25 text-dark" style="font-size: 0.74rem;">
+                                                    <span class="text-truncate me-1">সেটিংস (Advanced Settings)</span>
+                                                    <i class="fas fa-check-circle text-success"></i>
+                                                </div>
+                                            </div>
+                                                                            </div>
+                                </div>
+
+                                <div class="pkg-select-btn">
+                                    <i class="fas fa-check-circle me-1"></i>
+                                    <span class="pkg-btn-label">এই প্যাকেজটি সিলেক্ট করুন</span>
+                                </div>
+                            </div>
+                        </div>
+                                            </div>
+                
+                                    <!-- Coupon Code Section -->
+                    <div class="card mb-4 border-dashed bg-white border-success rounded-4 shadow-sm" style="border-style: dashed !important; border-width: 2px !important;">
+                        <div class="card-body p-3">
+                            <label class="form-label text-dark fw-bold mb-2"><i class="fas fa-tag me-1 text-success"></i> কুপন কোড আছে? (ঐচ্ছিক)</label>
+                            <div class="input-group">
+                                <input type="text" name="coupon_code" id="coupon_code" class="form-control" placeholder="যেমন: SAVE20">
+                                <button class="btn btn-success fw-bold px-4" type="button" id="applyCouponBtn">প্রয়োগ করুন</button>
+                            </div>
+                            <div id="couponFeedback" class="mt-2 small"></div>
+                            <input type="hidden" id="applied_discount_percent" value="0">
+                        </div>
+                    </div>
+                
+                <!-- Selected Package Summary Bar -->
+                <div class="selected-pkg-summary" id="selectedPkgSummary">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="bg-success text-white rounded-3 d-flex align-items-center justify-content-center" style="width:44px;height:44px;flex-shrink:0;">
+                            <i class="fas fa-box-check fa-lg"></i>
+                        </div>
+                        <div>
+                            <div class="small text-muted fw-semibold">আপনার নির্বাচিত প্যাকেজ:</div>
+                            <div class="fw-bold text-dark fs-5" id="summaryPkgName">-</div>
+                        </div>
+                    </div>
+                    <div class="d-flex flex-wrap align-items-center gap-3">
+                        <span class="badge bg-white text-dark border px-3 py-2 rounded-pill" id="summaryPkgLimits">-</span>
+                        <span class="badge bg-success text-white px-3 py-2 rounded-pill fs-6" id="summaryPkgPrice">৳০/বছর</span>
+                    </div>
+                </div>
+
+                <!-- Terms & Conditions -->
+                <div class="text-center mb-3">
+                    <div class="form-check d-inline-block text-start">
+                        <input class="form-check-input" type="checkbox" name="agree_terms" id="agree_terms" required>
+                        <label class="form-check-label small text-muted fw-semibold" for="agree_terms">
+                            আমি <a href="/terms.php" target="_blank" class="text-success text-decoration-none fw-bold">সার্ভিস শর্তাবলী</a> এবং <a href="/Privacy.php" target="_blank" class="text-success text-decoration-none fw-bold">প্রাইভেসি পলিসি</a> মেনে নিচ্ছি।                        </label>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-signup" id="submitSignupBtn">
+                    <span id="submitBtnText">১ম ধাপ: নিবন্ধন আবেদন সাবমিট করুন (পরবর্তী ধাপে যান)</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+
+                <div class="text-center mt-4 pt-2 border-top">
+                    <span class="text-muted">ইতিমধ্যেই মাদ্রাসার অ্যাকাউন্ট আছে?</span>
+                    <a href="/login.php" class="text-success fw-bold text-decoration-none ms-1">এখানে লগইন করুন <i class="fas fa-sign-in-alt ms-1"></i></a>
+                </div>
+            </div>
+        </form>
+            </div>
+
+    <!-- Full-Size Video Tutorial Modal -->
+    
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const SIGNUP_I18N = {"checking":"\u09af\u09be\u099a\u09be\u0987 \u0995\u09b0\u09be \u09b9\u099a\u09cd\u099b\u09c7...","slug_empty":"\u09b8\u09cd\u09b2\u09cd\u09af\u09be\u0997 \u09aa\u09cd\u09b0\u09a6\u09be\u09a8 \u0995\u09b0\u09c1\u09a8\u0964","slug_short":"\u09b8\u09cd\u09b2\u09cd\u09af\u09be\u0997 \u0995\u09ae\u09aa\u0995\u09cd\u09b7\u09c7 \u09e9\u099f\u09bf \u0985\u0995\u09cd\u09b7\u09b0\u09c7\u09b0 \u09b9\u09a4\u09c7 \u09b9\u09ac\u09c7\u0964","slug_avail":"\u0985\u09ad\u09bf\u09a8\u09a8\u09cd\u09a6\u09a8! \u098f\u0987 \u09b8\u09cd\u09b2\u09cd\u09af\u09be\u0997\u099f\u09bf \u0985\u09cd\u09af\u09be\u09ad\u09c7\u0987\u09b2\u09c7\u09ac\u09b2 \u0986\u099b\u09c7 (Available)\u0964","slug_taken":"\u09a6\u09c1\u0983\u0996\u09bf\u09a4, \u098f\u0987 \u09b8\u09cd\u09b2\u09cd\u09af\u09be\u0997\u099f\u09bf \u0987\u09a4\u09cb\u09ae\u09a7\u09cd\u09af\u09c7 \u09ac\u09cd\u09af\u09ac\u09b9\u09c3\u09a4 \u09b9\u09df\u09c7\u099b\u09c7 (Not Available)\u0964","user_empty":"\u0987\u0989\u099c\u09be\u09b0\u09a8\u09c7\u09ae \u09aa\u09cd\u09b0\u09a6\u09be\u09a8 \u0995\u09b0\u09c1\u09a8\u0964","user_space":"\u0987\u0989\u099c\u09be\u09b0\u09a8\u09c7\u09ae\u09c7 \u0995\u09cb\u09a8\u09cb \u09b8\u09cd\u09aa\u09c7\u09b8 \u09ac\u09cd\u09af\u09ac\u09b9\u09be\u09b0 \u0995\u09b0\u09be \u09af\u09be\u09ac\u09c7 \u09a8\u09be\u0964","user_short":"\u0987\u0989\u099c\u09be\u09b0\u09a8\u09c7\u09ae \u0995\u09ae\u09aa\u0995\u09cd\u09b7\u09c7 \u09e9\u099f\u09bf \u0985\u0995\u09cd\u09b7\u09b0\u09c7\u09b0 \u09b9\u09a4\u09c7 \u09b9\u09ac\u09c7\u0964","user_avail":"\u0987\u0989\u099c\u09be\u09b0\u09a8\u09c7\u09ae\u099f\u09bf \u0985\u09cd\u09af\u09be\u09ad\u09c7\u0987\u09b2\u09c7\u09ac\u09b2 \u0986\u099b\u09c7 (Available)\u0964","user_taken":"\u09a6\u09c1\u0983\u0996\u09bf\u09a4, \u098f\u0987 \u0987\u0989\u099c\u09be\u09b0\u09a8\u09c7\u09ae\u099f\u09bf \u0987\u09a4\u09cb\u09ae\u09a7\u09cd\u09af\u09c7 \u09ac\u09cd\u09af\u09ac\u09b9\u09c3\u09a4 \u09b9\u09df\u09c7\u099b\u09c7 (Not Available)\u0964","enter_coupon":"\u0995\u09c1\u09aa\u09a8 \u0995\u09cb\u09a1 \u09a6\u09bf\u09a8\u0964","coupon_err":"\u0995\u09c1\u09aa\u09a8 \u09af\u09be\u099a\u09be\u0987 \u0995\u09b0\u09a4\u09c7 \u09b8\u09ae\u09b8\u09cd\u09af\u09be \u09b9\u09df\u09c7\u099b\u09c7\u0964","per_year":"\/\u09ac\u099b\u09b0","off_label":"% \u099b\u09be\u09dc","students_lbl":"\u099b\u09be\u09a4\u09cd\u09b0:","teachers_lbl":"\u09b6\u09bf\u0995\u09cd\u09b7\u0995:","submit_step1_btn":"\u09e7\u09ae \u09a7\u09be\u09aa: \u09a8\u09bf\u09ac\u09a8\u09cd\u09a7\u09a8 \u0986\u09ac\u09c7\u09a6\u09a8 \u09b8\u09be\u09ac\u09ae\u09bf\u099f \u0995\u09b0\u09c1\u09a8","pkg_selected":"\u09a8\u09bf\u09b0\u09cd\u09ac\u09be\u099a\u09bf\u09a4 \u09aa\u09cd\u09af\u09be\u0995\u09c7\u099c","pkg_select":"\u098f\u0987 \u09aa\u09cd\u09af\u09be\u0995\u09c7\u099c\u099f\u09bf \u09b8\u09bf\u09b2\u09c7\u0995\u09cd\u099f \u0995\u09b0\u09c1\u09a8","phone_invalid":"\u0985\u09a8\u09c1\u0997\u09cd\u09b0\u09b9 \u0995\u09b0\u09c7 \u09b8\u09a0\u09bf\u0995 \u09e7\u09e7 \u09b8\u0982\u0996\u09cd\u09af\u09be\u09b0 \u0985\u09ab\u09bf\u09b8\u09bf\u09df\u09be\u09b2 \u09ab\u09cb\u09a8 \u09a8\u09ae\u09cd\u09ac\u09b0 \u09aa\u09cd\u09b0\u09a6\u09be\u09a8 \u0995\u09b0\u09c1\u09a8\u0964","wa_invalid":"\u0985\u09a8\u09c1\u0997\u09cd\u09b0\u09b9 \u0995\u09b0\u09c7 \u09b8\u09a0\u09bf\u0995 \u09e7\u09e7 \u09b8\u0982\u0996\u09cd\u09af\u09be\u09b0 \u0985\u09cd\u09af\u09be\u09a1\u09ae\u09bf\u09a8 \u09b9\u09cb\u09af\u09bc\u09be\u099f\u09b8\u0985\u09cd\u09af\u09be\u09aa \u09a8\u09ae\u09cd\u09ac\u09b0 \u09aa\u09cd\u09b0\u09a6\u09be\u09a8 \u0995\u09b0\u09c1\u09a8\u0964","select_pkg_alert":"\u0985\u09a8\u09c1\u0997\u09cd\u09b0\u09b9 \u0995\u09b0\u09c7 \u098f\u0995\u099f\u09bf \u09aa\u09cd\u09af\u09be\u0995\u09c7\u099c \u09a8\u09bf\u09b0\u09cd\u09ac\u09be\u099a\u09a8 \u0995\u09b0\u09c1\u09a8\u0964","currency":"\u09f3"};
+
+        // Password Visibility Toggle
+        function togglePassword() {
+            const password = document.getElementById('password');
+            const toggleIcon = document.getElementById('toggleIcon');
+            if (!password || !toggleIcon) return;
+            if (password.type === 'password') {
+                password.type = 'text';
+                toggleIcon.classList.remove('fa-eye');
+                toggleIcon.classList.add('fa-eye-slash');
+            } else {
+                password.type = 'password';
+                toggleIcon.classList.remove('fa-eye-slash');
+                toggleIcon.classList.add('fa-eye');
+            }
+        }
+
+        // --- 1. Live Slug & Username Availability Checker ---
+        const madrasaNameInput = document.getElementById('madrasa_name');
+        const slugInput = document.getElementById('slug');
+        const slugGroup = document.getElementById('slugInputGroup');
+        const slugPill = document.getElementById('slugStatusPill');
+        const slugFeedback = document.getElementById('slugFeedback');
+        const checkSlugBtn = document.getElementById('checkSlugBtn');
+
+        const usernameInput = document.getElementById('admin_username');
+        const usernameGroup = document.getElementById('usernameInputGroup');
+        const usernamePill = document.getElementById('usernameStatusPill');
+        const usernameFeedback = document.getElementById('usernameFeedback');
+        const checkUsernameBtn = document.getElementById('checkUsernameBtn');
+
+        let slugManuallyEdited = false;
+        let slugAvailable = null;
+        let usernameAvailable = null;
+        let slugTimer = null;
+        let usernameTimer = null;
+
+        function generateSlug(text) {
+            return String(text || '').toLowerCase()
+                .replace(/\s+/g, '-')
+                .replace(/[^a-z0-9\-]+/g, '')
+                .replace(/\-\-+/g, '-')
+                .replace(/^-+/, '')
+                .replace(/-+$/, '');
+        }
+
+        function setAvailabilityUI(pillEl, groupEl, feedbackEl, state, badgeText, msgText) {
+            if (!pillEl || !groupEl || !feedbackEl) return;
+            pillEl.classList.remove('d-none', 'avail-checking', 'avail-ok', 'avail-taken');
+            groupEl.classList.remove('is-avail-valid', 'is-avail-invalid');
+
+            if (state === 'checking') {
+                pillEl.classList.add('avail-checking');
+                pillEl.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Checking...';
+                feedbackEl.innerHTML = '<span class="text-muted"><i class="fas fa-spinner fa-spin me-1"></i>' + SIGNUP_I18N.checking + '</span>';
+            } else if (state === 'ok') {
+                pillEl.classList.add('avail-ok');
+                pillEl.innerHTML = '<i class="fas fa-check-circle"></i> ' + (badgeText || 'Available');
+                groupEl.classList.add('is-avail-valid');
+                feedbackEl.innerHTML = '<span class="text-success fw-bold"><i class="fas fa-check-circle me-1"></i>' + msgText + ' (Available)</span>';
+            } else if (state === 'taken') {
+                pillEl.classList.add('avail-taken');
+                pillEl.innerHTML = '<i class="fas fa-times-circle"></i> ' + (badgeText || 'Not Available');
+                groupEl.classList.add('is-avail-invalid');
+                feedbackEl.innerHTML = '<span class="text-danger fw-bold"><i class="fas fa-times-circle me-1"></i>' + msgText + ' (Not Available)</span>';
+            } else {
+                pillEl.classList.add('d-none');
+            }
+        }
+
+        window.checkSlugAvailability = function() {
+            if (!slugInput) return;
+            const val = slugInput.value.trim();
+            if (!val) {
+                slugAvailable = null;
+                setAvailabilityUI(slugPill, slugGroup, slugFeedback, 'idle', '', '');
+                if (slugFeedback) slugFeedback.innerHTML = '<span class="text-danger"><i class="fas fa-exclamation-circle me-1"></i>' + SIGNUP_I18N.slug_empty + '</span>';
+                return;
+            }
+            if (val.length < 3) {
+                slugAvailable = false;
+                setAvailabilityUI(slugPill, slugGroup, slugFeedback, 'taken', 'Too Short', SIGNUP_I18N.slug_short);
+                return;
+            }
+
+            setAvailabilityUI(slugPill, slugGroup, slugFeedback, 'checking');
+            fetch('/signup_madrasa.php?ajax_check=slug&value=' + encodeURIComponent(val))
+                .then(r => r.json())
+                .then(data => {
+                    if (data && data.available) {
+                        slugAvailable = true;
+                        setAvailabilityUI(slugPill, slugGroup, slugFeedback, 'ok', 'Available', data.message || SIGNUP_I18N.slug_avail);
+                    } else {
+                        slugAvailable = false;
+                        setAvailabilityUI(slugPill, slugGroup, slugFeedback, 'taken', 'Not Available', (data && data.message) ? data.message : SIGNUP_I18N.slug_taken);
+                    }
+                })
+                .catch(() => {
+                    // Fallback to ajax_check_slug.php
+                    fetch('/ajax_check_slug.php?slug=' + encodeURIComponent(val))
+                        .then(r => r.json())
+                        .then(data => {
+                            if (data && data.available) {
+                                slugAvailable = true;
+                                setAvailabilityUI(slugPill, slugGroup, slugFeedback, 'ok', 'Available', data.message || SIGNUP_I18N.slug_avail);
+                            } else {
+                                slugAvailable = false;
+                                setAvailabilityUI(slugPill, slugGroup, slugFeedback, 'taken', 'Not Available', (data && data.message) ? data.message : SIGNUP_I18N.slug_taken);
+                            }
+                        })
+                        .catch(() => {});
+                });
+        };
+
+        window.checkUsernameAvailability = function() {
+            if (!usernameInput) return;
+            const val = usernameInput.value.trim();
+            if (!val) {
+                usernameAvailable = null;
+                setAvailabilityUI(usernamePill, usernameGroup, usernameFeedback, 'idle', '', '');
+                if (usernameFeedback) usernameFeedback.innerHTML = '<span class="text-danger"><i class="fas fa-exclamation-circle me-1"></i>' + SIGNUP_I18N.user_empty + '</span>';
+                return;
+            }
+            if (/\s/.test(val)) {
+                usernameAvailable = false;
+                setAvailabilityUI(usernamePill, usernameGroup, usernameFeedback, 'taken', 'Invalid', SIGNUP_I18N.user_space);
+                return;
+            }
+            if (val.length < 3) {
+                usernameAvailable = false;
+                setAvailabilityUI(usernamePill, usernameGroup, usernameFeedback, 'taken', 'Too Short', SIGNUP_I18N.user_short);
+                return;
+            }
+
+            setAvailabilityUI(usernamePill, usernameGroup, usernameFeedback, 'checking');
+            fetch('/signup_madrasa.php?ajax_check=username&value=' + encodeURIComponent(val))
+                .then(r => r.json())
+                .then(data => {
+                    if (data && data.available) {
+                        usernameAvailable = true;
+                        setAvailabilityUI(usernamePill, usernameGroup, usernameFeedback, 'ok', 'Available', data.message || SIGNUP_I18N.user_avail);
+                    } else {
+                        usernameAvailable = false;
+                        setAvailabilityUI(usernamePill, usernameGroup, usernameFeedback, 'taken', 'Not Available', (data && data.message) ? data.message : SIGNUP_I18N.user_taken);
+                    }
+                })
+                .catch(() => {
+                    fetch('/ajax_check_slug.php?username=' + encodeURIComponent(val))
+                        .then(r => r.json())
+                        .then(data => {
+                            if (data && data.available) {
+                                usernameAvailable = true;
+                                setAvailabilityUI(usernamePill, usernameGroup, usernameFeedback, 'ok', 'Available', data.message || SIGNUP_I18N.user_avail);
+                            } else {
+                                usernameAvailable = false;
+                                setAvailabilityUI(usernamePill, usernameGroup, usernameFeedback, 'taken', 'Not Available', (data && data.message) ? data.message : SIGNUP_I18N.user_taken);
+                            }
+                        })
+                        .catch(() => {});
+                });
+        };
+
+        window.handleMadrasaNameInput = function(el) {
+            if (!slugManuallyEdited && slugInput) {
+                const generated = generateSlug(el.value);
+                slugInput.value = generated;
+                clearTimeout(slugTimer);
+                if (generated.length >= 3) {
+                    slugTimer = setTimeout(window.checkSlugAvailability, 250);
+                }
+            }
+        };
+
+        window.handleSlugInput = function(el) {
+            slugManuallyEdited = true;
+            const cleaned = generateSlug(el.value);
+            if (el.value !== cleaned) {
+                el.value = cleaned;
+            }
+            clearTimeout(slugTimer);
+            slugTimer = setTimeout(window.checkSlugAvailability, 250);
+        };
+
+        window.handleUsernameInput = function(el) {
+            const cleaned = el.value.replace(/\s+/g, '');
+            if (el.value !== cleaned) {
+                el.value = cleaned;
+            }
+            clearTimeout(usernameTimer);
+            usernameTimer = setTimeout(window.checkUsernameAvailability, 250);
+        };
+
+        if (slugInput) {
+            slugInput.addEventListener('blur', function () {
+                if (this.value.trim().length > 0) window.checkSlugAvailability();
+            });
+        }
+        if (usernameInput) {
+            usernameInput.addEventListener('blur', function () {
+                if (this.value.trim().length > 0) window.checkUsernameAvailability();
+            });
+        }
+
+        // --- 1b. Live Referral Code Verification Button Handler ---
+        const referralInput = document.getElementById('referral_code');
+        const referralGroup = document.getElementById('referralInputGroup');
+        const referralPill = document.getElementById('referralStatusPill');
+        const referralFeedback = document.getElementById('referralFeedback');
+        const checkReferralBtn = document.getElementById('checkReferralBtn');
+        const refDiscountInput = document.getElementById('applied_referral_discount_percent');
+
+        window.handleReferralCodeInput = function(el) {
+            const cleaned = String(el.value || '').replace(/\s+/g, '').toUpperCase();
+            if (el.value !== cleaned) {
+                el.value = cleaned;
+            }
+            if (refDiscountInput) {
+                refDiscountInput.value = '0';
+                if (typeof window.syncSelectedPackage === 'function') window.syncSelectedPackage();
+            }
+            if (referralPill) {
+                referralPill.className = 'avail-pill d-none';
+                referralPill.innerHTML = '';
+            }
+            if (referralGroup) {
+                referralGroup.classList.remove('is-avail-valid', 'is-avail-invalid');
+            }
+            if (referralFeedback) {
+                referralFeedback.className = 'field-feedback text-muted';
+                referralFeedback.innerHTML = '<i class="fas fa-info-circle me-1"></i>রেফারেল কোড থাকলে লিখে \"যাচাই\" বাটনে ক্লিক করুন';
+            }
+        };
+
+        window.checkReferralCode = function() {
+            if (!referralInput) return;
+            const val = referralInput.value.trim().toUpperCase();
+            referralInput.value = val;
+
+            if (!val) {
+                if (referralPill) referralPill.className = 'avail-pill d-none';
+                if (referralGroup) referralGroup.classList.remove('is-avail-valid', 'is-avail-invalid');
+                if (referralFeedback) {
+                    referralFeedback.className = 'field-feedback text-danger';
+                    referralFeedback.innerHTML = '<i class="fas fa-exclamation-circle me-1"></i>যাচাই করতে রেফারেল কোড লিখুন।';
+                }
+                referralInput.focus();
+                return;
+            }
+
+            if (referralPill) {
+                referralPill.className = 'avail-pill avail-checking';
+                referralPill.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Checking...';
+            }
+            if (referralGroup) referralGroup.classList.remove('is-avail-valid', 'is-avail-invalid');
+            if (referralFeedback) {
+                referralFeedback.className = 'field-feedback text-muted';
+                referralFeedback.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i>রেফারেল কোড যাচাই করা হচ্ছে...';
+            }
+            if (checkReferralBtn) checkReferralBtn.disabled = true;
+
+            fetch('/signup_madrasa.php?ajax_check=referral&value=' + encodeURIComponent(val))
+                .then(r => r.json())
+                .then(data => {
+                    if (data && data.valid) {
+                        if (refDiscountInput) {
+                            refDiscountInput.value = String(parseFloat(data.discount_percent || '0'));
+                            if (typeof window.syncSelectedPackage === 'function') window.syncSelectedPackage();
+                        }
+                        if (referralPill) {
+                            referralPill.className = 'avail-pill avail-ok';
+                            referralPill.innerHTML = '<i class="fas fa-check-circle"></i> Verified';
+                        }
+                        if (referralGroup) referralGroup.classList.add('is-avail-valid');
+                        if (referralFeedback) {
+                            referralFeedback.className = 'field-feedback text-success fw-bold';
+                            referralFeedback.innerHTML = '<i class="fas fa-check-circle me-1"></i>' + (data.message || 'Verified');
+                        }
+                    } else {
+                        if (refDiscountInput) {
+                            refDiscountInput.value = '0';
+                            if (typeof window.syncSelectedPackage === 'function') window.syncSelectedPackage();
+                        }
+                        if (referralPill) {
+                            referralPill.className = 'avail-pill avail-taken';
+                            referralPill.innerHTML = '<i class="fas fa-times-circle"></i> Invalid';
+                        }
+                        if (referralGroup) referralGroup.classList.add('is-avail-invalid');
+                        if (referralFeedback) {
+                            referralFeedback.className = 'field-feedback text-danger fw-bold';
+                            referralFeedback.innerHTML = '<i class="fas fa-times-circle me-1"></i>' + ((data && data.message) ? data.message : 'Invalid referral code');
+                        }
+                    }
+                })
+                .catch(() => {
+                    if (referralPill) referralPill.className = 'avail-pill d-none';
+                    if (referralFeedback) {
+                        referralFeedback.className = 'field-feedback text-danger';
+                        referralFeedback.innerHTML = '<i class="fas fa-exclamation-triangle me-1"></i>নেটওয়ার্ক ত্রুটি হয়েছে, আবার চেষ্টা করুন।';
+                    }
+                })
+                .finally(() => {
+                    if (checkReferralBtn) checkReferralBtn.disabled = false;
+                });
+        };
+
+        // --- 2. Interactive Package Card Selection & Summary Sync ---
+        const stuRangeInput = document.getElementById('student_range_input');
+        const tchRangeInput = document.getElementById('teacher_range_input');
+        const summaryPkgName = document.getElementById('summaryPkgName');
+        const summaryPkgLimits = document.getElementById('summaryPkgLimits');
+        const summaryPkgPrice = document.getElementById('summaryPkgPrice');
+        const submitBtnText = document.getElementById('submitBtnText');
+        const applyCouponBtn = document.getElementById('applyCouponBtn');
+        const couponInput = document.getElementById('coupon_code');
+        const couponFeedback = document.getElementById('couponFeedback');
+        const discountInput = document.getElementById('applied_discount_percent');
+
+        window.syncSelectedPackage = function() {
+            const pkgCards = document.querySelectorAll('.pkg-select-card');
+            const selectedCard = document.querySelector('.pkg-select-card.selected');
+            if (!selectedCard) return;
+
+            const pkgName = selectedCard.getAttribute('data-pkg-name') || '';
+            const pkgPrice = parseFloat(selectedCard.getAttribute('data-pkg-price') || '0');
+            const stuLimit = selectedCard.getAttribute('data-stu-limit') || '';
+            const tchLimit = selectedCard.getAttribute('data-tch-limit') || '';
+
+            if (stuRangeInput) stuRangeInput.value = stuLimit;
+            if (tchRangeInput) tchRangeInput.value = tchLimit;
+
+            const couponDiscountPct = parseFloat(document.getElementById('applied_discount_percent')?.value || '0');
+            const refDiscountPct = parseFloat(document.getElementById('applied_referral_discount_percent')?.value || '0');
+            const discountPct = Math.max(couponDiscountPct, refDiscountPct);
+            let finalPrice = pkgPrice;
+            let formattedPriceHtml = SIGNUP_I18N.currency + pkgPrice.toLocaleString('en-IN') + SIGNUP_I18N.per_year;
+
+            if (discountPct > 0 && pkgPrice > 0) {
+                finalPrice = Math.max(0, Math.round(pkgPrice - (pkgPrice * discountPct / 100)));
+                formattedPriceHtml = '<span class="text-decoration-line-through text-muted small me-1">' + SIGNUP_I18N.currency + pkgPrice.toLocaleString('en-IN') + '</span> ' + SIGNUP_I18N.currency + finalPrice.toLocaleString('en-IN') + SIGNUP_I18N.per_year + ' <span class="badge bg-success ms-1">' + discountPct + SIGNUP_I18N.off_label + '</span>';
+            }
+
+            if (summaryPkgName) summaryPkgName.textContent = pkgName;
+            if (summaryPkgLimits) {
+                summaryPkgLimits.innerHTML = '<i class="fas fa-users text-success me-1"></i>' + SIGNUP_I18N.students_lbl + ' ' + stuLimit + ' | ' + SIGNUP_I18N.teachers_lbl + ' ' + tchLimit;
+            }
+            if (summaryPkgPrice) summaryPkgPrice.innerHTML = formattedPriceHtml;
+
+            if (submitBtnText) {
+                const priceBtnText = SIGNUP_I18N.currency + finalPrice.toLocaleString('en-IN') + SIGNUP_I18N.per_year;
+                submitBtnText.innerHTML = '<i class="fas fa-paper-plane me-2"></i> ' + SIGNUP_I18N.submit_step1_btn + ' - ' + pkgName + ' (' + priceBtnText + ')';
+            }
+
+            pkgCards.forEach(card => {
+                const btnLbl = card.querySelector('.pkg-btn-label');
+                if (btnLbl) {
+                    btnLbl.textContent = card.classList.contains('selected') ? SIGNUP_I18N.pkg_selected : SIGNUP_I18N.pkg_select;
+                }
+            });
+        };
+
+        window.selectPackageCard = function(cardEl, evt) {
+            if (evt && evt.target && evt.target.closest('.pkg-module-toggle')) {
+                return;
+            }
+            const col = cardEl.closest('.pkg-card-col');
+            if (col && col.classList.contains('d-none')) {
+                return;
+            }
+            const pkgCards = document.querySelectorAll('.pkg-select-card');
+            pkgCards.forEach(c => {
+                c.classList.remove('selected');
+                const r = c.querySelector('.pkg-radio-input');
+                if (r) r.checked = false;
+            });
+            cardEl.classList.add('selected');
+            const radio = cardEl.querySelector('.pkg-radio-input');
+            if (radio && !radio.disabled) radio.checked = true;
+            window.syncSelectedPackage();
+        };
+
+        // --- 2b. Country Filter: Hide & Block Mini/Standard for Non-Bangladesh Countries ---
+        window.handleCountryChange = function(countryVal) {
+            const val = String(countryVal || 'BD').toUpperCase();
+            const isBD = (val === 'BD' || val === 'BANGLADESH');
+
+            const mainCountrySel = document.getElementById('country');
+            const filterCountrySel = document.getElementById('packageCountryFilter');
+            if (mainCountrySel && mainCountrySel.value !== val) mainCountrySel.value = val;
+            if (filterCountrySel && filterCountrySel.value !== val) filterCountrySel.value = val;
+
+            const intlNotice = document.getElementById('intlPackageNotice');
+            if (intlNotice) {
+                intlNotice.classList.toggle('d-none', isBD);
+            }
+
+            let needReselect = false;
+            document.querySelectorAll('.pkg-card-col').forEach(col => {
+                const isBdOnly = col.getAttribute('data-bd-only') === '1';
+                const card = col.querySelector('.pkg-select-card');
+                const radio = col.querySelector('.pkg-radio-input');
+                if (!isBD && isBdOnly) {
+                    col.classList.add('d-none');
+                    if (card && card.classList.contains('selected')) {
+                        card.classList.remove('selected');
+                        needReselect = true;
+                    }
+                    if (radio) {
+                        if (radio.checked) needReselect = true;
+                        radio.checked = false;
+                        radio.disabled = true;
+                    }
+                } else {
+                    col.classList.remove('d-none');
+                    if (radio) radio.disabled = false;
+                }
+            });
+
+            const currentlySelected = document.querySelector('.pkg-card-col:not(.d-none) .pkg-select-card.selected');
+            if (needReselect || !currentlySelected) {
+                const firstVisibleCard = document.querySelector('.pkg-card-col:not(.d-none) .pkg-select-card');
+                if (firstVisibleCard) {
+                    window.selectPackageCard(firstVisibleCard);
+                }
+            } else {
+                window.syncSelectedPackage();
+            }
+        };
+
+        window.toggleModuleDrawer = function(btnEl, evt) {
+            if (evt) {
+                evt.stopPropagation();
+                evt.preventDefault();
+            }
+            const targetId = btnEl.getAttribute('data-drawer-target');
+            const drawer = document.getElementById(targetId);
+            if (drawer) {
+                drawer.classList.toggle('open');
+            }
+        };
+
+        if (applyCouponBtn && couponInput) {
+            applyCouponBtn.addEventListener('click', function () {
+                const code = couponInput.value.trim();
+                if (!code) {
+                    if (couponFeedback) couponFeedback.innerHTML = '<span class="text-danger">' + SIGNUP_I18N.enter_coupon + '</span>';
+                    return;
+                }
+                applyCouponBtn.disabled = true;
+                if (couponFeedback) couponFeedback.innerHTML = '<i class="fas fa-spinner fa-spin"></i> ' + SIGNUP_I18N.checking;
+
+                fetch('/ajax_check_coupon.php?code=' + encodeURIComponent(code) + '&price=100')
+                    .then(r => r.json())
+                    .then(data => {
+                        applyCouponBtn.disabled = false;
+                        if (data.valid) {
+                            if (discountInput) discountInput.value = data.discount_percent;
+                            if (couponFeedback) couponFeedback.innerHTML = '<span class="text-success fw-bold"><i class="fas fa-check-circle me-1"></i>' + data.message + '</span>';
+                            window.syncSelectedPackage();
+                        } else {
+                            if (discountInput) discountInput.value = '0';
+                            if (couponFeedback) couponFeedback.innerHTML = '<span class="text-danger fw-bold"><i class="fas fa-times-circle me-1"></i>' + data.message + '</span>';
+                            window.syncSelectedPackage();
+                        }
+                    })
+                    .catch(() => {
+                        applyCouponBtn.disabled = false;
+                        if (couponFeedback) couponFeedback.innerHTML = '<span class="text-danger">' + SIGNUP_I18N.coupon_err + '</span>';
+                    });
+            });
+        }
+
+        window.syncSelectedPackage();
+        if (document.getElementById('country')) {
+            window.handleCountryChange(document.getElementById('country').value);
+        }
+
+        // --- 3. Form Submit Validation Guard ---
+        const signupFormEl = document.getElementById('signupForm');
+        if (signupFormEl) {
+            signupFormEl.addEventListener('submit', function (e) {
+                const phoneEl = document.getElementById('phone');
+                const waEl = document.getElementById('whatsapp_number');
+                const countryEl = document.getElementById('country');
+                const isBDSubmit = !countryEl || String(countryEl.value || 'BD').toUpperCase() === 'BD';
+                const minPhoneLen = isBDSubmit ? 11 : 8;
+                if (phoneEl && phoneEl.value.trim().length < minPhoneLen) {
+                    e.preventDefault();
+                    (function(msg){ var box = document.getElementById("signupInlineErr"); if(!box){ box = document.createElement("div"); box.id="signupInlineErr"; box.className="alert alert-danger py-2 px-3 small mb-3"; var btn=document.getElementById("submitBtnText"); if(btn && btn.parentElement) btn.parentElement.parentElement.insertBefore(box, btn.parentElement); } box.textContent = msg; box.style.display="block"; })(SIGNUP_I18N.phone_invalid);
+                    phoneEl.focus();
+                    return;
+                }
+                if (waEl && waEl.value.trim().length < minPhoneLen) {
+                    e.preventDefault();
+                    (function(msg){ var box = document.getElementById("signupInlineErr"); if(!box){ box = document.createElement("div"); box.id="signupInlineErr"; box.className="alert alert-danger py-2 px-3 small mb-3"; var btn=document.getElementById("submitBtnText"); if(btn && btn.parentElement) btn.parentElement.parentElement.insertBefore(box, btn.parentElement); } box.textContent = msg; box.style.display="block"; })(SIGNUP_I18N.wa_invalid);
+                    waEl.focus();
+                    return;
+                }
+                if (slugAvailable === false && slugInput) {
+                    e.preventDefault();
+                    slugInput.focus();
+                    if (slugGroup) slugGroup.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    return;
+                }
+                if (usernameAvailable === false && usernameInput) {
+                    e.preventDefault();
+                    usernameInput.focus();
+                    if (usernameGroup) usernameGroup.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    return;
+                }
+                const selectedRadio = document.querySelector('.pkg-radio-input:checked:not(:disabled)');
+                if (!selectedRadio) {
+                    e.preventDefault();
+                    (function(msg){ var box = document.getElementById("signupInlineErr"); if(!box){ box = document.createElement("div"); box.id="signupInlineErr"; box.className="alert alert-danger py-2 px-3 small mb-3"; var btn=document.getElementById("submitBtnText"); if(btn && btn.parentElement) btn.parentElement.parentElement.insertBefore(box, btn.parentElement); } box.textContent = msg; box.style.display="block"; })(SIGNUP_I18N.select_pkg_alert);
+                    return;
+                }
+            });
+        }
+
+        
+    </script>
+
+    <!-- Floating WhatsApp Support Button (synced centrally from Super Admin Dashboard) -->
+    <a href="https://wa.me/8801708038157?text=Assalamu Alaikum, I want to know more about the LEADER MANAGEMENT."
+        class="whatsapp-float" target="_blank" rel="noopener noreferrer"
+        aria-label="WhatsApp Support" title="WhatsApp সাপোর্ট">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+<script>
+  (function() {
+    try {
+      var p = new URLSearchParams(window.location.search).get("package");
+      if (p) {
+        var card = document.querySelector('.pkg-select-card[data-pkg-id="' + p + '"]');
+        if (card && typeof window.selectPackageCard === "function") {
+          window.selectPackageCard(card);
+        }
+      }
+    } catch(e) {}
+  })();
+  </script>    <script src="/assets/js/pwa-install.js" defer></script>
+</body>
+
+</html>
