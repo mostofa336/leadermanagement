@@ -31,7 +31,7 @@ import {
   renderPwaInstallGuidePage,
 } from './server/pages.ts';
 
-const PORT = 3000;
+const PORT = Number(process.env.PORT) || 3000;
 const isProd = process.env.NODE_ENV === 'production';
 
 // Resolve public/site dir cleanly for both dev and prod builds
